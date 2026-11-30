@@ -1,0 +1,1 @@
+Publié le 27/11 (« La fin des smartphones ») : Tesson anti-numérique ; bulle IA (CoreWeave, Global Crossing) ; OpenWorks dealer d'IA ; question du jour crypto ; testostérone abonnement ; Mathis Clouet ; Figaro-OpenAI-Mistral ; Xavier Niel 60 millions ; espions Silicon Valley. Non publiés : Puy du Fou, sexualité des Britanniques.
