@@ -1,0 +1,101 @@
+{
+  "titre": "IPO d'Anthropic",
+  "source": "Newsletter Order & Chaos du 01/12/2026 — « La fin de l'épargne en France », sujet 1",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "L'IPO d'Anthropic a ==piégé== les retardataires",
+      "sous_titre": "La plus grosse introduction en Bourse de l'histoire",
+      "image": "images/couverture.jpg",
+      "image_alt": "Dario Amodei au Nasdaq",
+      "repli": {
+        "ticker": "ANTHROPIC · NASDAQ · 19.11.2026",
+        "points": [
+          { "y": 83, "valeur": "83 $" },
+          { "y": 111.5, "valeur": "111,50 $" },
+          { "y": 97.17, "valeur": "97,17 $" }
+        ]
+      }
+    },
+    {
+      "type": "contenu",
+      "titre": "Le 19 novembre, Anthropic débarque au Nasdaq",
+      "texte": "La plus grosse introduction en Bourse de l'histoire.\n\nUne belle première journée… mais ==pas l'envolée que certains espéraient==.",
+      "bloc": {
+        "type": "graph",
+        "points": [
+          { "y": 83, "valeur": "83 $", "label": "Prix d'introduction" },
+          { "y": 111.5, "valeur": "111,50 $", "label": "Ouverture (+34 %)", "fort": true },
+          { "y": 97.17, "valeur": "97,17 $", "label": "Clôture (+17 %)" }
+        ]
+      }
+    },
+    {
+      "type": "contenu",
+      "titre": "Ceux qui sont entrés trop tard ont trinqué",
+      "texte": "La plupart des investisseurs ==n'ont pas eu d'actions au prix d'introduction==.\n\nIls ont dû acheter à l'ouverture, autour de **111 $**… et ont perdu de l'argent **dès le premier jour**.",
+      "bloc": {
+        "type": "fleche",
+        "de": { "titre": "Achat à l'ouverture", "texte": "autour de **111 $**" },
+        "vers": { "titre": "Clôture du 1er jour", "texte": "**97,17 $**, soit environ **−13 %**", "fort": true }
+      }
+    },
+    {
+      "type": "contenu",
+      "titre": "Pourquoi ? Les banques ont choisi leurs clients",
+      "texte": "Elles auraient servi en priorité les fonds ==« long only »==, qui gardent leurs titres longtemps…\n\n…au détriment des **hedge funds**.",
+      "bloc": {
+        "type": "fleche",
+        "de": { "titre": "Fonds « long only »", "texte": "servis au prix d'intro : **83 $**", "fort": true },
+        "vers": { "titre": "Hedge funds", "texte": "obligés d'acheter à l'ouverture : **~111 $**" }
+      }
+    },
+    {
+      "type": "contenu",
+      "titre": "La prochaine épreuve : le 15 décembre",
+      "texte": "Les analystes visent en moyenne **150 $**.\n\nMais ce jour-là, ==les premiers actionnaires pourront revendre== une montagne d'actions.",
+      "bloc": {
+        "type": "date",
+        "mois": "DÉC.",
+        "jour": "15",
+        "valeur": "303 M",
+        "label": "d'actions qui pourront être revendues"
+      }
+    },
+    {
+      "type": "contenu",
+      "titre": "Dario et Daniela Amodei se sont dérisqués",
+      "texte": "Grâce au « **Long-Term Benefit Trust** », les cofondateurs gardent la main sur le conseil d'administration.\n\nEt ils ont ==encaissé au passage==.",
+      "bloc": {
+        "type": "stats",
+        "items": [
+          { "label": "Actions vendues chacun", "valeur": "3,38 M", "delta": "à 83 $" },
+          { "label": "Encaissé chacun", "valeur": "280 M$", "delta": "≈ 240 M€" },
+          { "label": "Ce qu'ils gardent", "valeur": "20 Md$", "delta": "chacun", "fort": true }
+        ]
+      }
+    },
+    {
+      "type": "contenu",
+      "titre": "La leçon : concentrer, puis diversifier",
+      "texte": "Pour faire fortune, mettez **tout votre focus et votre argent** sur un seul actif à fort rendement (business, immo…).\n\n==Sans concentration, pas de richesse. Sans diversification, pas de patrimoine.==",
+      "bloc": {
+        "type": "etapes",
+        "items": [
+          { "titre": "Concentrer", "texte": "un seul actif, tout votre focus" },
+          { "titre": "Diversifier", "texte": "une fois la fortune faite", "fort": true }
+        ]
+      }
+    },
+    {
+      "type": "cta",
+      "titre": "Coup d'avance :",
+      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi l'essentiel du **Business & de l'IA**, décrypté en 5 min.",
+      "mot_cle": "CHAOS",
+      "suite": "pour la recevoir gratuitement",
+      "newsletter_titre": "La fin de l'épargne en France",
+      "newsletter_meta": "ARTHUR DEKEYSER · 01.12.2026",
+      "newsletter_sujet": "Alors, ça donne quoi l'IPO d'Anthropic ?"
+    }
+  ]
+}
