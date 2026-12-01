@@ -1,0 +1,1 @@
+Publié le 01/12 (« La fin de l'épargne en France ») : IPO Anthropic ; France en récession / épargne / taux ; agents IA d'achat ; fermentation ; question du jour être clivant ; sondage crypto ; Sarkozy condamné en appel ; Trump freine Netanyahu ; labos IA captent le compute ; compte à suivre (mediaking) ; armée US loue ses bases. Non publié : SAP 10 000 postes.
