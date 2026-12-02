@@ -56,6 +56,8 @@ def load():
             except ValueError:
                 continue
             words = norm(r.get("titre_lien", ""))
+            if r.get("date", "") < "2026-08-21":  # avant : base d'abonnés différente, taux non comparables
+                continue
             rows.append({"titre": r.get("titre_lien", ""), "section": r.get("section", ""),
                          "domaine": r.get("domaine", ""), "taux": taux, "w": set(words), "th": themes(words)})
     return rows
@@ -68,6 +70,10 @@ def score(a_words, a_th, a_dom, r):
     if a_dom and a_dom == r["domaine"]:
         s += 0.1
     return s
+
+
+def fr(x):
+    return f"{x:.1f}".replace(".", ",")
 
 
 def verdict(m, base):
@@ -97,14 +103,14 @@ def main(path):
         sims = sorted(brefs, key=lambda r: score(words, th, dom, r), reverse=True)[:5]
         sims = [r for r in sims if score(words, th, dom, r) > 0.05]
         if len(sims) < 2:
-            out.append(f"📊 Potentiel : pas assez de liens comparables (médiane des brefs : {base:.1f} %).")
+            out.append(f"📊 Potentiel : pas assez de liens comparables (médiane des brefs : {fr(base)} %).")
             continue
         med = statistics.median(r["taux"] for r in sims)
-        ex = " ; ".join(f"« {r['titre'][:50]} » {r['taux']:.1f} %" for r in sims[:3])
-        out.append(f"📊 Potentiel : {verdict(med, base)} — liens similaires à {med:.1f} % de clic "
-                   f"(médiane des brefs : {base:.1f} %). Ex. : {ex}")
+        ex = " ; ".join(f"« {r['titre'][:50]} » {fr(r['taux'])} %" for r in sims[:3])
+        out.append(f"📊 Potentiel : {verdict(med, base)} — liens similaires à {fr(med)} % de clic "
+                   f"(médiane des brefs : {fr(base)} %). Ex. : {ex}")
     Path(path).write_text("\n".join(out), encoding="utf-8")
-    print(f"Potentiel ajouté (médiane brefs {base:.1f} %, {len(brefs)} liens d'historique)")
+    print(f"Potentiel ajouté (médiane brefs {fr(base)} %, {len(brefs)} liens d'historique)")
 
 
 if __name__ == "__main__":
