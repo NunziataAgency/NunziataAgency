@@ -115,3 +115,8 @@ b, strong { font-weight: 700; color: var(--noir); }
 .cartes.n3 .carte .val { font-size: 70px; }
 .cartes.n3 .carte { padding: 26px 22px; }
 .fleche .carte p b { font-weight: 800; }
+
+/* ---------- logos image (carrousels/marque) ---------- */
+.couverture .logo-img { position: absolute; top: 60px; left: 64px; height: 92px; width: auto; z-index: 2; }
+.signature { position: absolute; right: 64px; bottom: 60px; height: 64px; width: auto; }
+.cta .tel .barre .logo-tel { height: 46px; width: auto; }

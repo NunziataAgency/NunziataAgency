@@ -10,12 +10,30 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ICI = dirname(fileURLToPath(import.meta.url));
 const MOTEUR = resolve(ICI, '../moteur');
+const MARQUE = resolve(ICI, '../marque');
+const fichierMarque = n => existsSync(join(MARQUE, n)) ? 'file://' + join(MARQUE, n) : null;
 
 const args = process.argv.slice(2);
 const dossier = resolve(args.find(a => !a.startsWith('--')) || '.');
-const optSlides = (() => { const i = args.indexOf('--slides'); return i >= 0 ? args[i + 1].split(',').map(Number) : null; })();
+const opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : null; };
+const optSlides = opt('slides') ? opt('slides').split(',').map(Number) : null;
 const data = JSON.parse(readFileSync(join(dossier, 'carrousel.json'), 'utf8'));
 const marque = { nom: 'ORDER & CHAOS', court: 'O&C', ...(data.marque || {}) };
+const theme = opt('theme') || data.theme || 'jaune';
+const sortie = opt('sortie') || (opt('theme') ? theme : '');
+const LOGO = { noir: fichierMarque('logo-noir.png'), blanc: fichierMarque('logo-blanc.png'), hexagone: fichierMarque('hexagone.png'), coulures: fichierMarque('coulures-batiment.png') };
+const logoImg = (couleur, cls) => LOGO[couleur] ? `<img class="${cls}" src="${LOGO[couleur]}" alt="Order &amp; Chaos">` : null;
+
+// coulures de peinture jaune, générées (graine fixe = rendu identique à chaque fois)
+function coulures(W, H, n, graine = 7, x0 = 0, x1 = W) {
+  let g = graine; const rnd = () => (g = (g * 16807) % 2147483647) / 2147483647;
+  let d = '';
+  for (let k = 0; k < n; k++) {
+    const x = x0 + rnd() * (x1 - x0), w = 6 + rnd() * 26, l = H * (0.25 + rnd() * 0.75), t = w * (0.8 + rnd());
+    d += `M${x.toFixed(1)},0 L${(x + w).toFixed(1)},0 L${(x + w).toFixed(1)},${(l - t).toFixed(1)} Q${(x + w * 0.7).toFixed(1)},${(l - t * 0.3).toFixed(1)} ${(x + w * 0.45).toFixed(1)},${l.toFixed(1)} Q${(x + w * 0.1).toFixed(1)},${(l - t * 0.5).toFixed(1)} ${x.toFixed(1)},${(l - t * 1.1).toFixed(1)} Z `;
+  }
+  return `<svg class="coulures" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="#FED730"/></svg>`;
+}
 
 // ---------- texte : **gras**, ==surligné==, lignes vides = paragraphes ----------
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -75,24 +93,37 @@ function bloc(b) {
 
 function slideHTML(s, i, total) {
   const num = `<div class="compteur">${i + 1} / ${total}</div>`;
-  const badge = `<div class="badge"><span>${logo(marque.court)}</span></div>`;
+  const badge = logoImg('noir', 'signature') || `<div class="badge"><span>${logo(marque.court)}</span></div>`;
+  if (s.type === 'couverture' && theme === 'coulures') {
+    const photo = s.image && existsSync(join(dossier, s.image));
+    const visuel = photo ? `<img class="nb" src="${esc(s.image)}" alt="">${coulures(1080, 560, 16, 11, 200, 880)}` : `<img src="${LOGO.coulures}" alt="">`;
+    return `<section class="slide couverture">${logoImg('noir', 'logo-img') || ''}
+      <div class="haut"><h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre)}<span class="fl">▶</span></div>` : ''}</div>
+      <div class="visuel">${visuel}</div></section>`;
+  }
   if (s.type === 'couverture') {
     const visuel = s.image && existsSync(join(dossier, s.image)) ? image(s.image) : (s.repli ? repliCouverture(s.repli) : image(s.image, s.image_alt));
     return `<section class="slide couverture"><div class="visuel">${visuel}</div><div class="voile"></div>
-      <div class="logo">${logo(marque.nom)}</div>
+      ${logoImg('blanc', 'logo-img') || `<div class="logo">${logo(marque.nom)}</div>`}
       <div class="bas"><h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre)}<span class="fl">▶</span></div>` : ''}</div></section>`;
+  }
+  if (s.type === 'cta' && theme === 'coulures') {
+    return `<section class="slide cta">${num}${LOGO.hexagone ? `<img class="hexagone" src="${LOGO.hexagone}" alt="">` : ''}
+      <div class="zone"><div class="alerte">${inline(s.titre)}</div><div class="texte">${paras(s.texte)}</div>
+      <div class="commente">💬 Commente « <em>${esc(s.mot_cle)}</em> »${s.suite ? ' ' + inline(s.suite) : ''}</div></div></section>`;
   }
   if (s.type === 'cta') {
     return `<section class="slide cta">${num}<div class="zone"><div class="alerte">${inline(s.titre)}</div><div class="texte">${paras(s.texte)}</div>
       <div class="commente">💬 Commente « <em>${esc(s.mot_cle)}</em> »${s.suite ? ' ' + inline(s.suite) : ''}</div></div>
-      <div class="tel"><div class="ecran"><div class="barre">${logo(marque.nom)}</div><div class="corps">
+      <div class="tel"><div class="ecran"><div class="barre">${logoImg('blanc', 'logo-tel') || logo(marque.nom)}</div><div class="corps">
         <div class="t">${inline(s.newsletter_titre || '')}</div><div class="s">${esc(s.newsletter_meta || '')}</div>
         <div class="h">1/ ${esc(s.newsletter_sujet || '')}</div><div class="hl"></div>
         <div class="l"></div><div class="l"></div><div class="l c"></div><div class="h">2/ …</div><div class="l"></div><div class="l c"></div>
       </div></div></div></section>`;
   }
   const avecImage = !!s.image;
-  return `<section class="slide contenu ${avecImage ? 'avec-image' : ''}">${num}
+  const deco = theme === 'coulures' ? coulures(300, 118, 6, 3 + i * 5, 0, 280) : '';
+  return `<section class="slide contenu ${avecImage ? 'avec-image' : ''}">${deco}${num}
     <div class="zone">${s.titre ? `<h2>${inline(s.titre)}</h2>` : ''}<div class="texte">${paras(s.texte)}</div>${s.bloc ? `<div class="bloc">${bloc(s.bloc)}</div>` : ''}</div>
     ${avecImage ? `<div class="image">${image(s.image, s.image_alt)}</div>` : ''}${avecImage ? '' : badge}</section>`;
 }
@@ -105,7 +136,7 @@ function repliCouverture(r) {
   const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i)},${Y(p.y)}`).join(' ');
   const grille = Array.from({ length: 12 }, (_, k) => `<line x1="0" x2="${W}" y1="${k * 120}" y2="${k * 120}" stroke="#1E1E1E" stroke-width="2"/><line y1="0" y2="${H}" x1="${k * 120}" x2="${k * 120}" stroke="#1E1E1E" stroke-width="2"/>`).join('');
   return `<svg width="1080" height="1350" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#0A0A0A"/>${grille}
-    <text x="90" y="210" font-family="JetBrains Mono" font-size="30" fill="#F5C300" letter-spacing="3">${esc(r.ticker || '')}</text>
+    <text x="90" y="236" font-family="JetBrains Mono" font-size="30" fill="#F5C300" letter-spacing="3">${esc(r.ticker || '')}</text>
     <path d="${d} L${X(pts.length - 1)},760 L${X(0)},760 Z" fill="#F5C300" opacity=".14"/>
     <path d="${d}" stroke="#F5C300" stroke-width="9" fill="none" stroke-linejoin="round"/>
     ${pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="15" fill="#0A0A0A" stroke="#F5C300" stroke-width="7"/>
@@ -114,16 +145,18 @@ function repliCouverture(r) {
 }
 
 // ---------- assemblage ----------
-const css = readFileSync(join(MOTEUR, 'theme.css'), 'utf8').replace('{{POLICES}}', 'file://' + join(MOTEUR, 'polices'));
+const cssTheme = theme !== 'jaune' && existsSync(join(MOTEUR, `theme-${theme}.css`)) ? readFileSync(join(MOTEUR, `theme-${theme}.css`), 'utf8') : '';
+const css = (readFileSync(join(MOTEUR, 'theme.css'), 'utf8') + cssTheme).replace('{{POLICES}}', 'file://' + join(MOTEUR, 'polices'));
 const total = data.slides.length;
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(data.titre)}</title><style>${css}</style></head>
-<body class="apercu">${data.slides.map((s, i) => slideHTML(s, i, total).replace('<section ', `<section id="s${i + 1}" `)).join('\n')}</body></html>`;
-writeFileSync(join(dossier, 'apercu.html'), html);
+<body class="apercu theme-${theme}">${data.slides.map((s, i) => slideHTML(s, i, total).replace('<section ', `<section id="s${i + 1}" `)).join('\n')}</body></html>`;
+const nomApercu = sortie ? `apercu-${sortie}.html` : 'apercu.html';
+writeFileSync(join(dossier, nomApercu), html);
 
 const { chromium } = require('playwright');
 const navigateur = await chromium.launch();
 const page = await navigateur.newPage({ viewport: { width: 1080, height: 1350 } });
-await page.goto('file://' + join(dossier, 'apercu.html'));
+await page.goto('file://' + join(dossier, nomApercu));
 await page.evaluate(() => document.fonts.ready);
 
 // contrôle des débordements
@@ -142,7 +175,7 @@ const alertes = await page.evaluate(() => {
   return [...new Set(out)];
 });
 
-const exp = join(dossier, 'export'); mkdirSync(exp, { recursive: true });
+const exp = sortie ? join(dossier, 'export', sortie) : join(dossier, 'export'); mkdirSync(exp, { recursive: true });
 const fichiers = [];
 for (let i = 1; i <= total; i++) {
   if (optSlides && !optSlides.includes(i)) continue;
