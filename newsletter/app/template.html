@@ -98,6 +98,7 @@ details.doc[open] summary::after { content: " ▴" }
   <div class="views" role="tablist">
     <button class="view" data-v="tri" role="tab">Tri des sujets</button>
     <button class="view" data-v="num" role="tab">Mon numéro</button>
+    <button class="view" data-v="yt" role="tab">🎬 YouTube</button>
   </div>
   <div id="viewTri">
   <div class="tabs" role="tablist">
@@ -116,6 +117,10 @@ details.doc[open] summary::after { content: " ▴" }
     <button class="addbtn" type="submit">Ajouter</button>
   </form>
   <div class="list" id="list"></div>
+  </div>
+  <div id="viewYt" hidden>
+    <p class="note">Dernières vidéos des chaînes suivies, hors newsletters. Touchez pour garder ; par défaut en Rubrique.</p>
+    <div class="list" id="ytlist"></div>
   </div>
   <div id="viewNum" hidden>
     <nav class="jump"><a href="#rubs">Rubriques</a><a href="#brefs">Liens en bref</a><a href="#qdj">Question du jour</a></nav>
@@ -136,11 +141,12 @@ details.doc[open] summary::after { content: " ▴" }
 
 <script>
 const DATA = __DATA__;
+const YT = __YT__;
 const KEY = "oc-sel-" + document.querySelector(".sub").textContent.slice(0, 24);
 let sel = new Set(), tab = "R", mine = [];
 try { sel = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); mine = JSON.parse(localStorage.getItem(KEY + "-mine") || "[]"); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...sel])); localStorage.setItem(KEY + "-mine", JSON.stringify(mine)); } catch (e) {} };
-const order = id => ({ R: 0, B: 1000, F: 2000 }[id[0]]) + +id.slice(1);
+const order = id => ({ R: 0, B: 1000, F: 2000, Y: 3000 }[id[0]]) + +id.slice(1);
 const LABEL = { R: "Rubriques", B: "Liens en bref", F: "Fun" };
 let asBref = new Set();
 try { asBref = new Set(JSON.parse(localStorage.getItem(KEY + "-bref") || "[]")); } catch (e) {}
@@ -191,14 +197,25 @@ function render() {
         <div class="b">${esc(d.body)}</div>${linkLine(d.url)}
       </div>
     </div>`).join("");
-  const ids = [...sel].sort((a, b) => order(a) - order(b));
-  const n = ids.length + mine.length;
-  document.getElementById("sel").innerHTML = n ? `<b>${n}</b> · ${[...ids, ...(mine.length ? [`${mine.length} lien(s) perso`] : [])].join(", ")}` : "Touchez les sujets à garder";
+  document.getElementById("ytlist").innerHTML = YT.length ? YT.map(d => `
+    <div class="item ${sel.has(d.id) ? "on" : ""}" data-id="${d.id}" role="checkbox" tabindex="0" aria-checked="${sel.has(d.id)}">
+      <div class="box">${sel.has(d.id) ? "✓" : ""}</div>
+      <div style="min-width:0">
+        <div class="meta"><span class="id">${esc(d.chaine)}</span>${d.date ? `<span class="date">📅 ${d.date} · ${age(d.date)}</span>` : ""}</div>${sel.has(d.id) ? `<button class="tobref ${asBref.has(d.id) ? "on" : ""}" data-bref="${d.id}" type="button">${asBref.has(d.id) ? "✓ En Lien en bref" : "Passer en Lien en bref"}</button>` : ""}
+        <div class="t">${esc(d.title)}</div>
+        <div class="b">${esc(d.body)}</div>${linkLine(d.url)}
+      </div>
+    </div>`).join("") : '<p class="note">Aucune nouvelle vidéo.</p>';
+  const ids = [...sel].filter(id => id[0] !== "Y").sort((a, b) => order(a) - order(b));
+  const ny = [...sel].filter(id => id[0] === "Y").length;
+  const n = ids.length + mine.length + ny;
+  document.getElementById("sel").innerHTML = n ? `<b>${n}</b> · ${[...ids, ...(ny ? [`${ny} vidéo(s)`] : []), ...(mine.length ? [`${mine.length} lien(s) perso`] : [])].join(", ")}` : "Touchez les sujets à garder";
 }
 function exportText() {
-  const ids = [...sel].sort((a, b) => order(a) - order(b)).map(id => asBref.has(id) ? id + " (en bref)" : id).join(", ");
+  const ids = [...sel].filter(id => id[0] !== "Y").sort((a, b) => order(a) - order(b)).map(id => asBref.has(id) ? id + " (en bref)" : id).join(", ");
   const avis = [...sel].filter(id => id[0] === "R" && !asBref.has(id) && getAvis(id).trim()).map(id => `- ${id} — mon avis : ${getAvis(id).trim()}`);
-  const lines = mine.map(m => `- [${m.kind === "R" ? "Rubrique" : "Lien en bref"}] ${m.url}${m.note ? " — " + m.note : ""}`);
+  const lines = mine.map(m => `- [${m.kind === "R" ? "Rubrique" : "Lien en bref"}] ${m.url}${m.note ? " — " + m.note : ""}`)
+    .concat(YT.filter(d => sel.has(d.id)).map(d => `- [${asBref.has(d.id) ? "Lien en bref" : "Rubrique"}] ${d.url} — ${d.chaine} : ${d.title}`));
   return [ids, avis.length ? "Mes avis :\n" + avis.join("\n") : "", lines.length ? "Mes liens :\n" + lines.join("\n") : ""].filter(Boolean).join("\n");
 }
 document.getElementById("add").addEventListener("submit", e => {
@@ -211,7 +228,7 @@ document.getElementById("add").addEventListener("submit", e => {
   tab = kind; save(); render();
 });
 document.getElementById("list").addEventListener("input", e => { const t = e.target.closest("[data-avis]"); if (t) setAvis(t.dataset.avis, t.value); });
-document.getElementById("list").addEventListener("click", e => {
+for (const L of ["list", "ytlist"]) document.getElementById(L).addEventListener("click", e => {
   if (e.target.closest("a") || e.target.closest("textarea")) return;
   const tb = e.target.closest("[data-bref]");
   if (tb) { const id = tb.dataset.bref; if (asBref.has(id)) asBref.delete(id); else { asBref.add(id); sel.add(id); } saveBref(); save(); render(); return; }
@@ -220,7 +237,7 @@ document.getElementById("list").addEventListener("click", e => {
   const it = e.target.closest(".item[data-id]"); if (!it) return;
   const id = it.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); save(); render();
 });
-document.getElementById("list").addEventListener("keydown", e => {
+for (const L of ["list", "ytlist"]) document.getElementById(L).addEventListener("keydown", e => {
   if ((e.key === " " || e.key === "Enter") && e.target.classList.contains("item")) { e.preventDefault(); e.target.click(); }
 });
 for (const t of document.querySelectorAll(".tab")) t.addEventListener("click", () => { tab = t.dataset.k; render(); window.scrollTo(0, 0); });
@@ -299,7 +316,8 @@ function setView(v) {
   for (const b of document.querySelectorAll(".view")) b.setAttribute("aria-selected", b.dataset.v === v);
   document.getElementById("viewTri").hidden = v !== "tri";
   document.getElementById("viewNum").hidden = v !== "num";
-  document.getElementById("bar").hidden = v !== "tri";
+  document.getElementById("viewYt").hidden = v !== "yt";
+  document.getElementById("bar").hidden = v === "num";
 }
 for (const b of document.querySelectorAll(".view")) b.addEventListener("click", () => setView(b.dataset.v));
 setView(view);

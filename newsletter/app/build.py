@@ -59,7 +59,18 @@ for kind, folder in (("fiche", "fiches"), ("doc", "dossiers")):
             r["title"] = h1(body, rid)
 rubriques = sorted(rubs.values(), key=lambda r: (r["id"][0] != "R", int(r["id"][1:])))
 
+# Vidéos YouTube des chaînes suivies (rubrique à part) : dernier fichier brut *yt.md
+yt = []
+yf = latest("veille/brut/*yt.md")
+if yf:
+    for l in open(yf, encoding="utf-8"):
+        c = [x.strip() for x in l.split(" | ")]
+        if len(c) == 6 and c[0] == "R":
+            chaine, _, titre = c[2].replace("🎬 ", "").partition(" : ")
+            yt.append({"id": f"Y{len(yt)+1}", "kind": "Y", "chaine": chaine, "title": titre or c[2],
+                       "body": c[3], "url": c[4], "date": c[1]})
+
 tpl = open(os.path.join(here, "template.html"), encoding="utf-8").read()
-out = tpl.replace("__TITLE__", html.escape(title)).replace("__DATA__", json.dumps(items, ensure_ascii=False)).replace("__NUM__", json.dumps({"brefs": brefs, "questions": questions, "rubriques": rubriques}, ensure_ascii=False).replace("</", "<\\/"))
+out = tpl.replace("__TITLE__", html.escape(title)).replace("__DATA__", json.dumps(items, ensure_ascii=False)).replace("__YT__", json.dumps(yt, ensure_ascii=False).replace("</", "<\\/")).replace("__NUM__", json.dumps({"brefs": brefs, "questions": questions, "rubriques": rubriques}, ensure_ascii=False).replace("</", "<\\/"))
 open(os.path.join(here, "veille.html"), "w", encoding="utf-8").write(out)
-print(f"{len(items)} sujets, {len(brefs)} brefs, {len(questions)} questions, {len(rubriques)} rubriques → newsletter/app/veille.html")
+print(f"{len(items)} sujets, {len(yt)} vidéos, {len(brefs)} brefs, {len(questions)} questions, {len(rubriques)} rubriques → newsletter/app/veille.html")
