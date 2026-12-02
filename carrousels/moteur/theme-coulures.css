@@ -34,3 +34,9 @@ mark { background: linear-gradient(transparent 10%, var(--jaune) 10%, var(--jaun
 .cta .texte { margin-top: 26px; font-size: 38px; }
 .cta .commente { margin-top: 34px; box-shadow: 12px 12px 0 var(--jaune); }
 .cta .commente em { font-family: var(--titre); font-weight: 900; }
+
+/* signature « hexagone » : le logo banque en bas */
+.signature.hexa { height: 150px; right: 54px; bottom: 40px; mix-blend-mode: multiply; }
+.sig-hexagone .contenu .zone { bottom: 200px; }
+.sig-hexagone .cta .hexagone { top: auto; bottom: 30px; width: 520px; height: 520px; }
+.sig-hexagone .cta .zone { top: 150px; }

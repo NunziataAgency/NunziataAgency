@@ -20,8 +20,9 @@ const optSlides = opt('slides') ? opt('slides').split(',').map(Number) : null;
 const data = JSON.parse(readFileSync(join(dossier, 'carrousel.json'), 'utf8'));
 const marque = { nom: 'ORDER & CHAOS', court: 'O&C', ...(data.marque || {}) };
 const theme = opt('theme') || data.theme || 'jaune';
+const signature = opt('signature') || data.signature || 'texte';
 const sortie = opt('sortie') || (opt('theme') ? theme : '');
-const LOGO = { noir: fichierMarque('logo-noir.png'), blanc: fichierMarque('logo-blanc.png'), hexagone: fichierMarque('hexagone.png'), coulures: fichierMarque('coulures-batiment.png') };
+const LOGO = { noir: fichierMarque('logo-noir.png'), blanc: fichierMarque('logo-blanc.png'), hexagone: fichierMarque('hexagone.png'), hexaDetoure: fichierMarque('hexagone-detoure.png'), coulures: fichierMarque('coulures-batiment.png') };
 const logoImg = (couleur, cls) => LOGO[couleur] ? `<img class="${cls}" src="${LOGO[couleur]}" alt="Order &amp; Chaos">` : null;
 
 // coulures de peinture jaune, générées (graine fixe = rendu identique à chaque fois)
@@ -93,7 +94,7 @@ function bloc(b) {
 
 function slideHTML(s, i, total) {
   const num = `<div class="compteur">${i + 1} / ${total}</div>`;
-  const badge = logoImg('noir', 'signature') || `<div class="badge"><span>${logo(marque.court)}</span></div>`;
+  const badge = (signature === 'hexagone' && logoImg('hexaDetoure', 'signature hexa')) || logoImg('noir', 'signature') || `<div class="badge"><span>${logo(marque.court)}</span></div>`;
   if (s.type === 'couverture' && theme === 'coulures') {
     const photo = s.image && existsSync(join(dossier, s.image));
     const visuel = photo ? `<img class="nb" src="${esc(s.image)}" alt="">${coulures(1080, 560, 16, 11, 200, 880)}` : `<img src="${LOGO.coulures}" alt="">`;
@@ -149,7 +150,7 @@ const cssTheme = theme !== 'jaune' && existsSync(join(MOTEUR, `theme-${theme}.cs
 const css = (readFileSync(join(MOTEUR, 'theme.css'), 'utf8') + cssTheme).replace('{{POLICES}}', 'file://' + join(MOTEUR, 'polices'));
 const total = data.slides.length;
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(data.titre)}</title><style>${css}</style></head>
-<body class="apercu theme-${theme}">${data.slides.map((s, i) => slideHTML(s, i, total).replace('<section ', `<section id="s${i + 1}" `)).join('\n')}</body></html>`;
+<body class="apercu theme-${theme} sig-${signature}">${data.slides.map((s, i) => slideHTML(s, i, total).replace('<section ', `<section id="s${i + 1}" `)).join('\n')}</body></html>`;
 const nomApercu = sortie ? `apercu-${sortie}.html` : 'apercu.html';
 writeFileSync(join(dossier, nomApercu), html);
 
