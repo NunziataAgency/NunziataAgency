@@ -84,3 +84,25 @@ date;numero;section;titre_lien;url;domaine;clics_uniques;taux_clic;destinataires
 2026-11-10;L'art explose;Rubrique;Le marché de l'art explose ! (+70 % aux enchères);https://www.theartnewspaper.com/2026/07/10/auction-houses-made-significant-recoveries-in-2026-arttactic-report-finds;theartnewspaper.com;1;0.08;2591;1261
 2026-11-10;L'art explose;Lien en bref;Des hackers font chauffer les frigos de centaines de supermarchés;https://therecord.media/cyberattack-disrupts-refridgeration-in-france;therecord.media;1;0.08;2591;1261
 2026-11-10;L'art explose;Rubrique;Après le vibe coding, le vibe manufacturing (CAO);https://linkbim.ch/glossaire/cao-conception-assistee-par-ordinateur-definition-et-usages/;linkbim.ch;1;0.08;2591;1261
+2026-11-06;Anthropic s'effondre;Lien en bref;La musique IA qui rend accro les boomeuses;https://x.com/bfmtv/status/2118395773444321703/video/1?s=46;x.com;8;0.58;2596;1368
+2026-11-06;Anthropic s'effondre;Lien en bref;24 664 applis Lovable, zéro verrou : n'importe qui peut lire leurs données;https://www.techzine.eu/news/security/145550/thousands-of-lovable-apps-are-leaking-personal-data/;techzine.eu;7;0.51;2596;1368
+2026-11-06;Anthropic s'effondre;Lien en bref;Le tuto ultime pour lever des fonds;https://youtu.be/-tHuA_pmURw;youtu.be;5;0.37;2596;1368
+2026-11-06;Anthropic s'effondre;Rubrique;Anthropic joue gros (PayPal Mafia);https://www.reddit.com/r/startup/comments/1l2esjd/what_the_paypal_mafia_can_teach_every_startup/;reddit.com;6;0.44;2596;1368
+2026-11-06;Anthropic s'effondre;Lien en bref;Un laser guidé par IA abat les moustiques en vol, pour environ 1 000 €;https://www.gadgetreview.com/a-mosquito-zapping-laser-is-finally-for-sale-but-it-costs-1000;gadgetreview.com;3;0.22;2596;1368
+2026-11-06;Anthropic s'effondre;Rubrique;Anthropic joue gros (850 à 900 Md$ d'achats de calcul);https://www.reuters.com/business/anthropics-quarterly-loss-shrinks-revenue-jumps-ahead-blockbuster-ipo-2026-11-02/;reuters.com;2;0.15;2596;1368
+2026-11-06;Anthropic s'effondre;Lien en bref;Google coupe l'accès à Search aux écoles qui refusent l'IA pour les élèves;https://www.nbcnews.com/tech/tech-news/google-shut-search-schools-opt-ai-rcna607280;nbcnews.com;1;0.07;2596;1368
+2026-11-06;Anthropic s'effondre;Rubrique;La taxe lunaire sur les données (deux députés, tweet);https://x.com/cerfiafr/status/2116821799270818159;x.com;1;0.07;2596;1368
+2026-11-06;Anthropic s'effondre;Rubrique;Le monde post-AGI (flywheel);https://business.ladn.eu/experts-metiers/commercial/flywheel-modele-croissance-revenus-entreprises/;business.ladn.eu;1;0.07;2596;1368
+2026-11-03;La fin des SaaS;Rubrique;La fin des SaaS… (clones open source, Clone Wars);https://github.com/GorvGoyl/Clone-Wars;github.com;19;1.38;2607;1381
+2026-11-03;La fin des SaaS;Lien en bref;Nouvel effet Mandela : le drapeau de l'Union soviétique a changé;https://x.com/homi3kh/status/2115053648682308058;x.com;14;1.01;2607;1381
+2026-11-03;La fin des SaaS;Rubrique;La fin des SaaS… (Artcraft);https://getartcraft.com/;getartcraft.com;14;1.01;2607;1381
+2026-11-03;La fin des SaaS;Sponsor;BoursoBank : 260€ offerts;https://www.boursobank.com/landing/parrainage?code_parrain=ARDE6890&origine=868;boursobank.com;6;0.43;2607;1381
+2026-11-03;La fin des SaaS;Lien en bref;La nouvelle taxe sur les gigaoctets : 12 € de taxe pour télécharger GTA VI;https://www.businessbourse.com/2026/11/01/taxe-au-gigaoctet-55-centimes-par-go-votes-a-lassemblee-netflix-youtube-et-gta-vi-directement-menaces/;businessbourse.com;7;0.51;2607;1381
+2026-11-03;La fin des SaaS;Lien en bref;Trump menace d'une attaque nucléaire l'Iran;https://www.youtube.com/watch?v=42Wny2mbn8o;youtube.com;6;0.43;2607;1381
+2026-11-03;La fin des SaaS;Lien en bref;Les nouilles instantanées coréennes dépassent 1,5 Md$ d'exports en 2025;https://en.yna.co.kr/view/AEN20260109010100320;en.yna.co.kr;2;0.14;2607;1381
+2026-11-03;La fin des SaaS;Lien en bref;Anthropic pèse un tiers du chiffre d'affaires de SpaceX;https://thenextweb.com/news/anthropic-spacex-largest-customer-customer-b;thenextweb.com;2;0.14;2607;1381
+2026-11-03;La fin des SaaS;Rubrique;L'immobilier pro au bord du gouffre (6,6 M de m² de bureaux vides);https://www.jll.com/fr-fr/newsroom/cp-marche-locatif-bureaux-paris-t3-2026;jll.com;2;0.14;2607;1381
+2026-11-03;La fin des SaaS;Rubrique;La fin des SaaS… (Snowflake);https://www.snowflake.com/fr/;snowflake.com;1;0.07;2607;1381
+2026-11-03;La fin des SaaS;Rubrique;L'immobilier pro au bord du gouffre (Adam Neumann, WeWork);https://www.youtube.com/watch?v=RAHsF4A8GLM;youtube.com;1;0.07;2607;1381
+2026-11-03;La fin des SaaS;Rubrique;L'immobilier pro au bord du gouffre (coliving);https://www.youtube.com/watch?v=8CF-qKETW0I;youtube.com;1;0.07;2607;1381
+2026-11-03;La fin des SaaS;Rubrique;La fin des SaaS… (Datadog);https://www.datadoghq.com/;datadoghq.com;1;0.07;2607;1381
