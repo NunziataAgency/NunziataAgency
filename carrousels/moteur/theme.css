@@ -120,3 +120,5 @@ b, strong { font-weight: 700; color: var(--noir); }
 .couverture .logo-img { position: absolute; top: 60px; left: 64px; height: 92px; width: auto; z-index: 2; }
 .signature { position: absolute; right: 64px; bottom: 60px; height: 64px; width: auto; }
 .cta .tel .barre .logo-tel { height: 46px; width: auto; }
+
+h1, h2, .cta .alerte { text-wrap: balance; }

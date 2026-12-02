@@ -30,7 +30,7 @@ mark { background: linear-gradient(transparent 10%, var(--jaune) 10%, var(--jaun
 .cta { background: #FFFFFF; }
 .cta .hexagone { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); width: 560px; height: 560px; object-fit: contain; mix-blend-mode: multiply; }
 .cta .zone { top: 650px; }
-.cta .alerte { font-family: var(--titre); font-weight: 900; font-size: 76px; letter-spacing: -.025em; word-spacing: .1em; }
+.cta .alerte { font-family: var(--titre); font-weight: 900; font-size: 68px; line-height: 1.04; letter-spacing: -.025em; word-spacing: .1em; }
 .cta .texte { margin-top: 26px; font-size: 38px; }
 .cta .commente { margin-top: 34px; box-shadow: 12px 12px 0 var(--jaune); }
 .cta .commente em { font-family: var(--titre); font-weight: 900; }

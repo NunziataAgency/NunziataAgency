@@ -38,7 +38,7 @@ function coulures(W, H, n, graine = 7, x0 = 0, x1 = W) {
 
 // ---------- texte : **gras**, ==surligné==, lignes vides = paragraphes ----------
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const insec = s => s.replace(/ (?=(?:[$%€»:?!]|M\$|Md\$|M€|Md€|M\b))/g, '&nbsp;').replace(/« /g, '«&nbsp;').replace(/(\d) (\d{3})/g, '$1&nbsp;$2');
+const insec = s => s.replace(/ (?=(?:[$%€»:?!]|M\$|Md\$|M€|Md€|M\b))/g, '&nbsp;').replace(/« /g, '«&nbsp;').replace(/ &amp; /g, '&nbsp;&amp;&nbsp;').replace(/(\d) (\d{3})/g, '$1&nbsp;$2');
 const inline = s => insec(esc(s)).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 const paras = s => String(s ?? '').split(/\n\s*\n/).map(p => `<p>${inline(p.trim())}</p>`).join('');
 const logo = n => esc(n).replace('&amp;', '<i>&amp;</i>');

@@ -11,9 +11,18 @@
       "repli": {
         "ticker": "ANTHROPIC · NASDAQ · 19.11.2026",
         "points": [
-          { "y": 83, "valeur": "83 $" },
-          { "y": 111.5, "valeur": "111,50 $" },
-          { "y": 97.17, "valeur": "97,17 $" }
+          {
+            "y": 83,
+            "valeur": "83 $"
+          },
+          {
+            "y": 111.5,
+            "valeur": "111,50 $"
+          },
+          {
+            "y": 97.17,
+            "valeur": "97,17 $"
+          }
         ]
       }
     },
@@ -24,9 +33,22 @@
       "bloc": {
         "type": "graph",
         "points": [
-          { "y": 83, "valeur": "83 $", "label": "Prix d'introduction" },
-          { "y": 111.5, "valeur": "111,50 $", "label": "Ouverture (+34 %)", "fort": true },
-          { "y": 97.17, "valeur": "97,17 $", "label": "Clôture (+17 %)" }
+          {
+            "y": 83,
+            "valeur": "83 $",
+            "label": "Prix d'introduction"
+          },
+          {
+            "y": 111.5,
+            "valeur": "111,50 $",
+            "label": "Ouverture (+34 %)",
+            "fort": true
+          },
+          {
+            "y": 97.17,
+            "valeur": "97,17 $",
+            "label": "Clôture (+17 %)"
+          }
         ]
       }
     },
@@ -36,8 +58,15 @@
       "texte": "La plupart des investisseurs ==n'ont pas eu d'actions au prix d'introduction==.\n\nIls ont dû acheter à l'ouverture, autour de **111 $**… et ont perdu de l'argent **dès le premier jour**.",
       "bloc": {
         "type": "fleche",
-        "de": { "titre": "Achat à l'ouverture", "texte": "autour de **111 $**" },
-        "vers": { "titre": "Clôture du 1er jour", "texte": "**97,17 $**, soit environ **−13 %**", "fort": true }
+        "de": {
+          "titre": "Achat à l'ouverture",
+          "texte": "autour de **111 $**"
+        },
+        "vers": {
+          "titre": "Clôture du 1er jour",
+          "texte": "**97,17 $**, soit environ **−13 %**",
+          "fort": true
+        }
       }
     },
     {
@@ -46,8 +75,15 @@
       "texte": "Elles auraient servi en priorité les fonds ==« long only »==, qui gardent leurs titres longtemps…\n\n…au détriment des **hedge funds**.",
       "bloc": {
         "type": "fleche",
-        "de": { "titre": "Fonds « long only »", "texte": "servis au prix d'intro : **83 $**", "fort": true },
-        "vers": { "titre": "Hedge funds", "texte": "obligés d'acheter à l'ouverture : **~111 $**" }
+        "de": {
+          "titre": "Fonds « long only »",
+          "texte": "servis au prix d'intro : **83 $**",
+          "fort": true
+        },
+        "vers": {
+          "titre": "Hedge funds",
+          "texte": "obligés d'acheter à l'ouverture : **~111 $**"
+        }
       }
     },
     {
@@ -69,9 +105,22 @@
       "bloc": {
         "type": "stats",
         "items": [
-          { "label": "Actions vendues chacun", "valeur": "3,38 M", "delta": "à 83 $" },
-          { "label": "Encaissé chacun", "valeur": "280 M$", "delta": "≈ 240 M€" },
-          { "label": "Ce qu'ils gardent", "valeur": "20 Md$", "delta": "chacun", "fort": true }
+          {
+            "label": "Actions vendues chacun",
+            "valeur": "3,38 M",
+            "delta": "à 83 $"
+          },
+          {
+            "label": "Encaissé chacun",
+            "valeur": "280 M$",
+            "delta": "≈ 240 M€"
+          },
+          {
+            "label": "Ce qu'ils gardent",
+            "valeur": "20 Md$",
+            "delta": "chacun",
+            "fort": true
+          }
         ]
       }
     },
@@ -82,20 +131,29 @@
       "bloc": {
         "type": "etapes",
         "items": [
-          { "titre": "Concentrer", "texte": "un seul actif, tout votre focus" },
-          { "titre": "Diversifier", "texte": "une fois la fortune faite", "fort": true }
+          {
+            "titre": "Concentrer",
+            "texte": "un seul actif, tout votre focus"
+          },
+          {
+            "titre": "Diversifier",
+            "texte": "une fois la fortune faite",
+            "fort": true
+          }
         ]
       }
     },
     {
       "type": "cta",
-      "titre": "Coup d'avance :",
-      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi l'essentiel du **Business & de l'IA**, décrypté en 5 min.",
+      "titre": "Prenez un coup d'avance en Business & Tech",
+      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques**. 5 min de lecture, gratuit.",
       "mot_cle": "CHAOS",
-      "suite": "pour la recevoir gratuitement",
+      "suite": "pour les recevoir gratuitement",
       "newsletter_titre": "La fin de l'épargne en France",
       "newsletter_meta": "ARTHUR DEKEYSER · 01.12.2026",
       "newsletter_sujet": "Alors, ça donne quoi l'IPO d'Anthropic ?"
     }
-  ]
+  ],
+  "theme": "coulures",
+  "signature": "texte"
 }
