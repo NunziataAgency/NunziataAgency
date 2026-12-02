@@ -1,0 +1,78 @@
+{
+  "titre": "Test carrousel : IPO d'Anthropic (règles NBS)",
+  "source": "Newsletter Order & Chaos du 01/12/2026, sujet 1. Réécrit avec le guide carrousels-nbs (section 5).",
+  "theme": "coulures",
+  "signature": "texte",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Anthropic : l'IPO record qui a ==piégé== les retardataires",
+      "sous_titre": "Et le vrai test arrive le 15 décembre",
+      "image": "images/couverture.jpg",
+      "image_alt": "Dario Amodei"
+    },
+    {
+      "type": "contenu",
+      "titre": "19 novembre : le plus gros démarrage de l'histoire",
+      "texte": "Anthropic, le créateur de **Claude**, entre au Nasdaq.\n\nL'action s'envole de ==+34 % à l'ouverture==… puis retombe à +17 % le soir.",
+      "bloc": { "type": "graph", "points": [
+        { "y": 83, "valeur": "83 $", "label": "Prix d'introduction" },
+        { "y": 111.5, "valeur": "111,50 $", "label": "Ouverture", "fort": true },
+        { "y": 97.17, "valeur": "97,17 $", "label": "Clôture" } ] }
+    },
+    {
+      "type": "contenu",
+      "titre": "Le problème ? Presque personne n'a eu d'actions à 83 $",
+      "texte": "La plupart des investisseurs ont dû acheter **à l'ouverture**, autour de 111 $.\n\nRésultat : ==ils ont perdu de l'argent dès le premier jour.==",
+      "bloc": { "type": "fleche",
+        "de": { "titre": "Achat à l'ouverture", "texte": "autour de **111 $**" },
+        "vers": { "titre": "Le soir même", "texte": "**97,17 $**, soit environ **−13 %**", "fort": true } }
+    },
+    {
+      "type": "contenu",
+      "titre": "Mais alors pourquoi ? Les banques ont choisi leurs clients",
+      "texte": "Elles auraient servi en priorité les fonds ==« long only »==, ceux qui gardent leurs actions longtemps.\n\nLes **hedge funds**, eux, sont restés sur le quai.",
+      "bloc": { "type": "fleche",
+        "de": { "titre": "Fonds « long only »", "texte": "servis au prix d'intro : **83 $**", "fort": true },
+        "vers": { "titre": "Hedge funds", "texte": "obligés d'acheter à l'ouverture : **~111 $**" } }
+    },
+    {
+      "type": "contenu",
+      "titre": "Résultat : deux IPO dans la même journée",
+      "texte": "Même action, même jour… mais ==pas du tout le même résultat== selon le prix d'entrée.",
+      "bloc": { "type": "stats", "items": [
+        { "label": "Entrés à 83 $", "valeur": "+17 %", "delta": "le soir même", "fort": true },
+        { "label": "Entrés à ~111 $", "valeur": "−13 %", "delta": "le soir même", "negatif": true } ] }
+    },
+    {
+      "type": "contenu",
+      "titre": "Pendant ce temps, les fondateurs ont encaissé",
+      "texte": "**Dario et Daniela Amodei** ont vendu une partie de leurs actions au prix d'intro.\n\nEt grâce au « Long-Term Benefit Trust », ==ils gardent la main sur le conseil d'administration==.",
+      "bloc": { "type": "stats", "items": [
+        { "label": "Vendu chacun", "valeur": "3,38 M", "delta": "à 83 $" },
+        { "label": "Encaissé chacun", "valeur": "280 M$", "delta": "≈ 240 M€" },
+        { "label": "Gardé chacun", "valeur": "20 Md$", "delta": "en actions", "fort": true } ] }
+    },
+    {
+      "type": "contenu",
+      "titre": "Le vrai test : le 15 décembre",
+      "texte": "Les analystes visent en moyenne **150 $**.\n\nMais ce jour-là, ==les premiers actionnaires pourront revendre== une montagne d'actions.",
+      "bloc": { "type": "date", "mois": "DÉC.", "jour": "15", "valeur": "303 M", "label": "d'actions qui pourront être revendues" }
+    },
+    {
+      "type": "contenu",
+      "titre": "Ce que je retiens de cette IPO",
+      "texte": "Les Amodei viennent d'appliquer la règle de toutes les grandes fortunes : **tout miser sur un seul actif**, puis ==sécuriser une partie quand il explose==.\n\nSans concentration, pas de richesse. Sans diversification, pas de patrimoine.",
+      "bloc": { "type": "etapes", "items": [
+        { "titre": "Concentrer", "texte": "un seul actif, tout votre focus" },
+        { "titre": "Diversifier", "texte": "une fois la fortune faite", "fort": true } ] }
+    },
+    {
+      "type": "cta",
+      "titre": "Prenez un coup d'avance en Business & Tech",
+      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques**. 5 min de lecture, gratuit.",
+      "mot_cle": "CHAOS",
+      "suite": "pour les recevoir gratuitement"
+    }
+  ]
+}

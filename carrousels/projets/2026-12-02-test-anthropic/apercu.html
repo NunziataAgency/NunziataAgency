@@ -1,0 +1,202 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Test carrousel : IPO d'Anthropic (règles NBS)</title><style>/* Order & Chaos — thème des carrousels Instagram (1080 × 1350)
+   Structure inspirée du format « dossier » : couverture photo, slides claires, CTA final. */
+@font-face { font-family: "Anton"; src: url("file:///home/user/nunziataagency/carrousels/moteur/polices/Anton-Regular.woff2") format("woff2"); }
+
+:root {
+  --noir: #0A0A0A;
+  --jaune: #F5C300;
+  --jaune-fonce: #E0B200;
+  --blanc: #FFFFFF;
+  --fond: #F4F4F2;
+  --carte: #FFFFFF;
+  --texte: #1C1C1C;
+  --gris: #6B6B6B;
+  --trait: #E2E2DE;
+  --anton: "Anton", Impact, sans-serif;
+  --inter: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --marge: 84px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2a2a2a; font-family: var(--inter); -webkit-font-smoothing: antialiased; }
+.slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--fond); color: var(--texte); }
+.apercu .slide { margin: 0 auto 40px; }
+
+/* ---------- éléments communs ---------- */
+.compteur { position: absolute; top: 56px; right: var(--marge); font-family: var(--mono); font-size: 26px; color: var(--gris); letter-spacing: .04em; }
+.badge { position: absolute; right: 56px; bottom: 56px; min-width: 110px; height: 92px; padding: 0 16px; background: var(--noir); display: flex; align-items: center; justify-content: center; white-space: nowrap; font-family: var(--anton); color: var(--blanc); font-size: 38px; letter-spacing: .01em; line-height: 1; }
+.badge i { font-style: normal; color: var(--jaune); }
+mark { background: linear-gradient(transparent 12%, var(--jaune) 12%, var(--jaune) 92%, transparent 92%); color: var(--noir); padding: 0 6px; font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+b, strong { font-weight: 700; color: var(--noir); }
+
+/* ---------- couverture ---------- */
+.couverture { background: var(--noir); color: var(--blanc); }
+.couverture .visuel { position: absolute; inset: 0; }
+.couverture .visuel img { width: 100%; height: 100%; object-fit: cover; }
+.couverture .voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0) 30%, rgba(10,10,10,.55) 55%, rgba(10,10,10,.96) 82%); }
+.couverture .logo { position: absolute; top: 56px; left: 56px; background: var(--noir); border: 3px solid var(--blanc); padding: 12px 18px 10px; font-family: var(--anton); font-size: 40px; line-height: 1; letter-spacing: .01em; }
+.couverture .logo i { font-style: normal; color: var(--jaune); }
+.couverture .bas { position: absolute; left: var(--marge); right: var(--marge); bottom: 110px; }
+.couverture h1 { font-family: var(--anton); font-weight: 400; text-transform: uppercase; font-size: 112px; line-height: 1.1; letter-spacing: .005em; }
+.couverture h1 mark { padding: 0 12px; }
+.couverture .sous { margin-top: 34px; font-size: 38px; font-weight: 600; display: flex; align-items: center; gap: 18px; color: #EDEDED; }
+.couverture .sous .fl { width: 52px; height: 52px; border-radius: 50%; background: var(--jaune); color: var(--noir); display: grid; place-items: center; font-size: 26px; flex: none; }
+
+/* ---------- slide de contenu ---------- */
+.contenu .zone { position: absolute; left: var(--marge); right: var(--marge); top: 140px; bottom: 120px; display: flex; flex-direction: column; gap: 40px; }
+.contenu h2 { font-family: var(--anton); font-weight: 400; text-transform: uppercase; font-size: 84px; line-height: 1.14; color: var(--noir); }
+.contenu .texte { font-size: 42px; line-height: 1.38; color: var(--texte); display: flex; flex-direction: column; gap: 26px; }
+.contenu .bloc { margin: auto 0; }
+.contenu.avec-image .zone { bottom: 560px; }
+.contenu .image { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; }
+.contenu .image img { width: 100%; height: 100%; object-fit: cover; }
+
+/* emplacement photo vide */
+.emplacement { width: 100%; height: 100%; background: repeating-linear-gradient(45deg, #1b1b1b 0 22px, #222 22px 44px); display: grid; place-items: center; color: var(--jaune); font-family: var(--mono); font-size: 28px; text-align: center; letter-spacing: .06em; }
+.emplacement span { border: 3px dashed var(--jaune); padding: 22px 30px; max-width: 80%; }
+
+/* ---------- blocs visuels ---------- */
+.cartes { display: grid; gap: 22px; }
+.carte { background: var(--carte); border: 2px solid var(--trait); padding: 30px 28px; }
+.carte .lab { font-size: 26px; font-weight: 600; color: var(--gris); }
+.carte .val { white-space: nowrap; font-family: var(--anton); font-size: 84px; line-height: 1.05; color: var(--noir); margin-top: 8px; }
+.carte .delta { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 26px; font-weight: 700; background: var(--noir); color: var(--jaune); padding: 4px 10px; }
+.carte .delta.neg { background: #fff; color: var(--noir); border: 2px solid var(--noir); }
+.carte.forte { background: var(--noir); border-color: var(--noir); }
+.carte.forte .lab { color: #BDBDBD; }
+.carte.forte .val { color: var(--jaune); }
+
+.fleche { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: stretch; }
+.fleche .carte h3 { font-size: 34px; font-weight: 800; color: var(--noir); line-height: 1.2; }
+.fleche .carte p { margin-top: 14px; font-size: 30px; line-height: 1.35; color: var(--texte); }
+.fleche .carte.forte h3 { color: var(--jaune); }
+.fleche .carte.forte p { color: #EDEDED; }
+.fleche .sep { display: grid; place-items: center; }
+
+.date { display: flex; gap: 34px; align-items: center; }
+.date .cal { width: 250px; flex: none; background: var(--carte); border: 3px solid var(--noir); text-align: center; }
+.date .cal .m { background: var(--noir); color: var(--jaune); font-family: var(--anton); font-size: 44px; padding: 10px 0 6px; letter-spacing: .06em; }
+.date .cal .j { font-family: var(--anton); font-size: 140px; line-height: 1.08; color: var(--noir); }
+.date .info .val { font-family: var(--anton); font-size: 120px; line-height: 1; color: var(--noir); }
+.date .info .lab { font-size: 32px; line-height: 1.3; margin-top: 10px; }
+
+.etapes { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: stretch; }
+.etapes .carte .n { font-family: var(--anton); font-size: 64px; color: var(--jaune-fonce); line-height: 1; }
+.etapes .carte.forte .n { color: var(--jaune); }
+.etapes .carte h3 { font-family: var(--anton); font-weight: 400; text-transform: uppercase; font-size: 54px; margin-top: 10px; color: var(--noir); }
+.etapes .carte.forte h3 { color: var(--blanc); }
+.etapes .carte p { margin-top: 10px; font-size: 28px; line-height: 1.35; }
+.etapes .carte.forte p { color: #EDEDED; }
+.etapes .sep { display: grid; place-items: center; }
+
+.graph { background: var(--carte); border: 2px solid var(--trait); padding: 26px 24px 10px; }
+
+/* ---------- CTA ---------- */
+.cta { background: var(--jaune); }
+.cta .zone { position: absolute; left: var(--marge); right: var(--marge); top: 120px; text-align: center; }
+.cta .alerte { font-family: var(--anton); font-size: 92px; text-transform: uppercase; color: var(--noir); line-height: 1; }
+.cta .texte { margin-top: 40px; font-size: 42px; line-height: 1.35; color: var(--noir); }
+.cta .texte b { font-weight: 800; }
+.cta .commente { margin-top: 36px; display: inline-block; background: var(--noir); color: var(--blanc); font-size: 42px; font-weight: 700; padding: 22px 34px; box-shadow: 12px 12px 0 var(--blanc); }
+.cta .commente em { font-style: normal; color: var(--jaune); font-family: var(--anton); font-weight: 400; font-size: 50px; letter-spacing: .02em; }
+.cta .tel { position: absolute; left: 50%; bottom: -150px; transform: translateX(-50%) rotate(-4deg); width: 430px; height: 700px; background: var(--noir); border-radius: 58px; padding: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+.cta .tel .ecran { width: 100%; height: 100%; background: #fff; border-radius: 42px; overflow: hidden; }
+.cta .tel .barre { height: 92px; background: var(--noir); color: var(--blanc); font-family: var(--anton); font-size: 34px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+.cta .tel .barre i { font-style: normal; color: var(--jaune); }
+.cta .tel .corps { padding: 26px 26px; }
+.cta .tel .corps .t { font-family: var(--anton); text-transform: uppercase; font-size: 40px; line-height: 1.05; color: var(--noir); }
+.cta .tel .corps .s { margin-top: 12px; font-size: 18px; color: var(--gris); font-family: var(--mono); }
+.cta .tel .corps .l { height: 14px; background: #ECECEA; margin-top: 16px; border-radius: 3px; }
+.cta .tel .corps .l.c { width: 70%; }
+.cta .tel .corps .h { margin-top: 26px; font-weight: 800; font-size: 22px; color: var(--noir); }
+.cta .tel .corps .hl { display: inline-block; background: var(--jaune); height: 14px; width: 60%; margin-top: 14px; }
+
+.carte.forte b, .carte.forte strong { color: var(--jaune); }
+.cartes.n3 .carte .val { font-size: 70px; }
+.cartes.n3 .carte { padding: 26px 22px; }
+.fleche .carte p b { font-weight: 800; }
+
+/* ---------- logos image (carrousels/marque) ---------- */
+.couverture .logo-img { position: absolute; top: 60px; left: 64px; height: 92px; width: auto; z-index: 2; }
+.signature { position: absolute; right: 64px; bottom: 60px; height: 64px; width: auto; }
+.cta .tel .barre .logo-tel { height: 46px; width: auto; }
+
+h1, h2, .cta .alerte { text-wrap: balance; }
+
+/* ===== Thème « coulures » : blanc, noir grotesque, photo N&B, coulures jaunes ===== */
+:root { --jaune: #FED730; --jaune-fonce: #E9BE12; --fond: #FFFFFF; --titre: "Inter Display", "Inter", sans-serif; }
+.slide { background: #FFFFFF; }
+mark { background: linear-gradient(transparent 10%, var(--jaune) 10%, var(--jaune) 94%, transparent 94%); }
+.coulures { position: absolute; top: 0; pointer-events: none; }
+
+/* couverture */
+.couverture { background: #FFFFFF; color: var(--noir); }
+.couverture .logo-img { top: 64px; left: 72px; height: 84px; }
+.couverture .haut { position: absolute; left: 72px; right: 72px; top: 196px; z-index: 2; }
+.couverture h1 { font-family: var(--titre); font-weight: 900; text-transform: uppercase; font-size: 90px; line-height: 1; letter-spacing: -.03em; word-spacing: .08em; color: var(--noir); }
+.couverture h1 mark { padding: 0 10px; }
+.couverture .sous { margin-top: 30px; color: #333; font-size: 36px; }
+.couverture .visuel { top: auto; bottom: 0; height: 630px; }
+.couverture .visuel img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.couverture .visuel img.nb { filter: grayscale(1) contrast(1.2) brightness(.9); }
+.couverture .visuel .coulures { left: 0; }
+
+/* contenu */
+.contenu .coulures { right: 190px; }
+.contenu h2 { font-family: var(--titre); font-weight: 900; font-size: 80px; line-height: 1.04; letter-spacing: -.025em; word-spacing: .1em; }
+.contenu .zone { top: 150px; }
+.carte .val, .date .info .val, .date .cal .j, .etapes .carte h3 { font-family: var(--titre); font-weight: 900; letter-spacing: -.03em; }
+.date .cal .m { font-family: var(--titre); font-weight: 900; }
+.carte { border-color: #E6E6E6; background: #FAFAFA; }
+.graph { background: #FAFAFA; border-color: #E6E6E6; }
+
+/* CTA */
+.cta { background: #FFFFFF; }
+.cta .hexagone { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); width: 560px; height: 560px; object-fit: contain; mix-blend-mode: multiply; }
+.cta .zone { top: 650px; }
+.cta .alerte { font-family: var(--titre); font-weight: 900; font-size: 68px; line-height: 1.04; letter-spacing: -.025em; word-spacing: .1em; }
+.cta .texte { margin-top: 26px; font-size: 38px; }
+.cta .commente { margin-top: 34px; box-shadow: 12px 12px 0 var(--jaune); }
+.cta .commente em { font-family: var(--titre); font-weight: 900; }
+
+/* signature « hexagone » : le logo banque en bas */
+.signature.hexa { height: 150px; right: 54px; bottom: 40px; mix-blend-mode: multiply; }
+.sig-hexagone .contenu .zone { bottom: 200px; }
+.sig-hexagone .cta .hexagone { top: auto; bottom: 30px; width: 520px; height: 520px; }
+.sig-hexagone .cta .zone { top: 150px; }
+</style></head>
+<body class="apercu theme-coulures sig-texte"><section id="s1" class="slide couverture"><img class="logo-img" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos">
+      <div class="haut"><h1>Anthropic&nbsp;: l'IPO record qui a <mark>piégé</mark> les retardataires</h1><div class="sous">Et le vrai test arrive le 15 décembre<span class="fl">▶</span></div></div>
+      <div class="visuel"><img src="file:///home/user/nunziataagency/carrousels/marque/coulures-batiment.png" alt=""></div></section>
+<section id="s2" class="slide contenu "><svg class="coulures" width="300" height="118" viewBox="0 0 300 118"><path d="M0.0,0 L7.4,0 L7.4,22.7 Q5.2,30.2 3.3,33.5 Q0.8,28.1 0.0,21.6 Z M73.4,0 L98.9,0 L98.9,31.4 Q91.3,53.4 84.9,62.8 Q76.0,47.1 73.4,28.2 Z M121.6,0 L140.0,0 L140.0,17.9 Q134.5,30.2 129.9,35.5 Q123.5,26.7 121.6,16.2 Z M181.4,0 L194.6,0 L194.6,53.7 Q190.6,63.2 187.3,67.4 Q182.7,60.5 181.4,52.3 Z M103.4,0 L111.0,0 L111.0,25.3 Q108.7,32.4 106.8,35.5 Q104.1,30.4 103.4,24.3 Z M95.2,0 L114.0,0 L114.0,69.1 Q108.4,85.5 103.7,92.5 Q97.1,80.8 95.2,66.7 Z " fill="#FED730"/></svg><div class="compteur">2 / 9</div>
+    <div class="zone"><h2>19 novembre&nbsp;: le plus gros démarrage de l'histoire</h2><div class="texte"><p>Anthropic, le créateur de <b>Claude</b>, entre au Nasdaq.</p><p>L'action s'envole de <mark>+34&nbsp;% à l'ouverture</mark>… puis retombe à +17&nbsp;% le soir.</p></div><div class="bloc"><div class="graph"><svg width="100%" viewBox="0 0 860 360">
+    <path d="M20,231.12842557764642 L430,96.3621708758732 L840,164.12358946802794 L840,290 L20,290 Z" fill="#F5C300" opacity=".28"/>
+    <path d="M20,231.12842557764642 L430,96.3621708758732 L840,164.12358946802794" stroke="#0A0A0A" stroke-width="6" fill="none" stroke-linejoin="round"/><circle cx="20" cy="231.12842557764642" r="10" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="5"/>
+      <text x="20" y="203.12842557764642" text-anchor="start" font-family="Anton" font-size="46" fill="#0A0A0A">83 $</text>
+      <text x="20" y="334" text-anchor="start" font-family="Inter" font-weight="600" font-size="24" fill="#6B6B6B">Prix d'introduction</text><circle cx="430" cy="96.3621708758732" r="14" fill="#F5C300" stroke="#0A0A0A" stroke-width="5"/>
+      <text x="430" y="68.3621708758732" text-anchor="middle" font-family="Anton" font-size="46" fill="#0A0A0A">111,50 $</text>
+      <text x="430" y="334" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" fill="#6B6B6B">Ouverture</text><circle cx="840" cy="164.12358946802794" r="10" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="5"/>
+      <text x="840" y="136.12358946802794" text-anchor="end" font-family="Anton" font-size="46" fill="#0A0A0A">97,17 $</text>
+      <text x="840" y="334" text-anchor="end" font-family="Inter" font-weight="600" font-size="24" fill="#6B6B6B">Clôture</text></svg></div></div></div>
+    <img class="signature" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"></section>
+<section id="s3" class="slide contenu "><svg class="coulures" width="300" height="118" viewBox="0 0 300 118"><path d="M0.0,0 L24.5,0 L24.5,59.2 Q17.2,89.4 11.0,102.3 Q2.5,80.8 0.0,54.9 Z M259.3,0 L287.3,0 L287.3,38.1 Q278.9,70.0 271.9,83.6 Q262.1,60.9 259.3,33.6 Z M232.6,0 L242.6,0 L242.6,101.3 Q239.6,112.1 237.1,116.7 Q233.6,109.0 232.6,99.8 Z M224.7,0 L242.4,0 L242.4,61.2 Q237.1,82.1 232.7,91.0 Q226.5,76.1 224.7,58.2 Z M203.0,0 L211.6,0 L211.6,102.3 Q209.0,112.3 206.9,116.6 Q203.8,109.4 203.0,100.8 Z M119.6,0 L149.8,0 L149.8,60.6 Q140.7,79.5 133.2,87.6 Q122.7,74.1 119.6,57.9 Z " fill="#FED730"/></svg><div class="compteur">3 / 9</div>
+    <div class="zone"><h2>Le problème&nbsp;? Presque personne n'a eu d'actions à 83&nbsp;$</h2><div class="texte"><p>La plupart des investisseurs ont dû acheter <b>à l'ouverture</b>, autour de 111&nbsp;$.</p><p>Résultat&nbsp;: <mark>ils ont perdu de l'argent dès le premier jour.</mark></p></div><div class="bloc"><div class="fleche"><div class="carte "><h3>Achat à l'ouverture</h3><p>autour de <b>111&nbsp;$</b></p></div><div class="sep"><svg width="64" height="40" viewBox="0 0 64 40"><path d="M0 20 H54 M38 4 L56 20 L38 36" fill="none" stroke="#0A0A0A" stroke-width="7"/></svg></div><div class="carte forte"><h3>Le soir même</h3><p><b>97,17&nbsp;$</b>, soit environ <b>−13&nbsp;%</b></p></div></div></div></div>
+    <img class="signature" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"></section>
+<section id="s4" class="slide contenu "><svg class="coulures" width="300" height="118" viewBox="0 0 300 118"><path d="M0.0,0 L15.6,0 L15.6,66.3 Q10.9,77.8 7.0,82.7 Q1.6,74.5 0.0,64.6 Z M165.1,0 L195.6,0 L195.6,73.4 Q186.5,95.1 178.9,104.4 Q168.2,88.9 165.1,70.3 Z M63.7,0 L91.1,0 L91.1,77.9 Q82.9,100.0 76.0,109.4 Q66.4,93.6 63.7,74.7 Z M268.1,0 L290.2,0 L290.2,85.1 Q283.6,105.8 278.0,114.7 Q270.3,99.9 268.1,82.1 Z M22.6,0 L32.2,0 L32.2,99.6 Q29.3,106.4 26.9,109.3 Q23.6,104.5 22.6,98.7 Z M144.1,0 L159.5,0 L159.5,58.9 Q154.9,75.6 151.1,82.7 Q145.7,70.8 144.1,56.5 Z " fill="#FED730"/></svg><div class="compteur">4 / 9</div>
+    <div class="zone"><h2>Mais alors pourquoi&nbsp;? Les banques ont choisi leurs clients</h2><div class="texte"><p>Elles auraient servi en priorité les fonds <mark>«&nbsp;long only&nbsp;»</mark>, ceux qui gardent leurs actions longtemps.</p><p>Les <b>hedge funds</b>, eux, sont restés sur le quai.</p></div><div class="bloc"><div class="fleche"><div class="carte forte"><h3>Fonds «&nbsp;long only&nbsp;»</h3><p>servis au prix d'intro&nbsp;: <b>83&nbsp;$</b></p></div><div class="sep"><svg width="64" height="40" viewBox="0 0 64 40"><path d="M0 20 H54 M38 4 L56 20 L38 36" fill="none" stroke="#0A0A0A" stroke-width="7"/></svg></div><div class="carte "><h3>Hedge funds</h3><p>obligés d'acheter à l'ouverture&nbsp;: <b>~111&nbsp;$</b></p></div></div></div></div>
+    <img class="signature" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"></section>
+<section id="s5" class="slide contenu "><svg class="coulures" width="300" height="118" viewBox="0 0 300 118"><path d="M0.1,0 L6.7,0 L6.7,54.1 Q4.7,60.3 3.0,63.0 Q0.7,58.5 0.1,53.2 Z M71.0,0 L78.0,0 L78.0,27.0 Q75.9,33.8 74.1,36.8 Q71.7,31.9 71.0,26.0 Z M174.7,0 L193.6,0 L193.6,69.0 Q187.9,92.2 183.2,102.1 Q176.6,85.6 174.7,65.7 Z M31.4,0 L58.1,0 L58.1,23.6 Q50.1,42.0 43.4,49.8 Q34.1,36.7 31.4,21.0 Z M122.2,0 L132.8,0 L132.8,87.8 Q129.6,97.7 127.0,101.9 Q123.3,94.9 122.2,86.3 Z M168.6,0 L195.3,0 L195.3,45.8 Q187.3,68.3 180.6,77.9 Q171.3,61.8 168.6,42.6 Z " fill="#FED730"/></svg><div class="compteur">5 / 9</div>
+    <div class="zone"><h2>Résultat&nbsp;: deux IPO dans la même journée</h2><div class="texte"><p>Même action, même jour… mais <mark>pas du tout le même résultat</mark> selon le prix d'entrée.</p></div><div class="bloc"><div class="cartes n2" style="grid-template-columns:repeat(2,1fr)"><div class="carte forte"><div class="lab">Entrés à 83&nbsp;$</div><div class="val">+17 %</div><span class="delta ">le soir même</span></div><div class="carte "><div class="lab">Entrés à ~111&nbsp;$</div><div class="val">−13 %</div><span class="delta neg">le soir même</span></div></div></div></div>
+    <img class="signature" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"></section>
+<section id="s6" class="slide contenu "><svg class="coulures" width="300" height="118" viewBox="0 0 300 118"><path d="M0.1,0 L23.8,0 L23.8,4.4 Q16.7,31.7 10.8,43.4 Q2.4,23.9 0.1,0.5 Z M256.9,0 L266.3,0 L266.3,50.0 Q263.5,55.3 261.1,57.6 Q257.8,53.8 256.9,49.2 Z M5.7,0 L16.1,0 L16.1,80.8 Q13.0,90.6 10.4,94.8 Q6.7,87.8 5.7,79.4 Z M74.8,0 L105.9,0 L105.9,22.6 Q96.6,58.2 88.8,73.5 Q77.9,48.1 74.8,17.5 Z M221.8,0 L233.4,0 L233.4,75.2 Q229.9,88.8 227.0,94.6 Q223.0,84.9 221.8,73.3 Z M193.1,0 L205.1,0 L205.1,62.8 Q201.5,69.9 198.5,73.0 Q194.3,67.9 193.1,61.8 Z " fill="#FED730"/></svg><div class="compteur">6 / 9</div>
+    <div class="zone"><h2>Pendant ce temps, les fondateurs ont encaissé</h2><div class="texte"><p><b>Dario et Daniela Amodei</b> ont vendu une partie de leurs actions au prix d'intro.</p><p>Et grâce au «&nbsp;Long-Term Benefit Trust&nbsp;», <mark>ils gardent la main sur le conseil d'administration</mark>.</p></div><div class="bloc"><div class="cartes n3" style="grid-template-columns:repeat(3,1fr)"><div class="carte "><div class="lab">Vendu chacun</div><div class="val">3,38 M</div><span class="delta ">à 83 $</span></div><div class="carte "><div class="lab">Encaissé chacun</div><div class="val">280 M$</div><span class="delta ">≈ 240 M€</span></div><div class="carte forte"><div class="lab">Gardé chacun</div><div class="val">20 Md$</div><span class="delta ">en actions</span></div></div></div></div>
+    <img class="signature" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"></section>
+<section id="s7" class="slide contenu "><svg class="coulures" width="300" height="118" viewBox="0 0 300 118"><path d="M0.1,0 L14.9,0 L14.9,98.3 Q10.5,108.1 6.8,112.2 Q1.6,105.3 0.1,97.0 Z M162.8,0 L174.6,0 L174.6,64.1 Q171.1,74.1 168.1,78.4 Q164.0,71.3 162.8,62.7 Z M116.7,0 L144.7,0 L144.7,61.2 Q136.3,79.6 129.3,87.5 Q119.5,74.4 116.7,58.6 Z M118.1,0 L127.8,0 L127.8,84.8 Q124.9,93.4 122.5,97.1 Q119.1,90.9 118.1,83.5 Z M41.4,0 L54.0,0 L54.0,74.6 Q50.2,83.5 47.1,87.3 Q42.7,80.9 41.4,73.3 Z M217.6,0 L240.8,0 L240.8,33.1 Q233.8,57.6 228.0,68.1 Q219.9,50.6 217.6,29.6 Z " fill="#FED730"/></svg><div class="compteur">7 / 9</div>
+    <div class="zone"><h2>Le vrai test&nbsp;: le 15 décembre</h2><div class="texte"><p>Les analystes visent en moyenne <b>150&nbsp;$</b>.</p><p>Mais ce jour-là, <mark>les premiers actionnaires pourront revendre</mark> une montagne d'actions.</p></div><div class="bloc"><div class="date"><div class="cal"><div class="m">DÉC.</div><div class="j">15</div></div><div class="info"><div class="val">303 M</div><div class="lab">d'actions qui pourront être revendues</div></div></div></div></div>
+    <img class="signature" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"></section>
+<section id="s8" class="slide contenu "><svg class="coulures" width="300" height="118" viewBox="0 0 300 118"><path d="M0.1,0 L32.0,0 L32.0,53.3 Q22.5,80.8 14.5,92.6 Q3.3,73.0 0.1,49.4 Z M68.6,0 L83.0,0 L83.0,76.3 Q78.7,92.3 75.1,99.2 Q70.1,87.8 68.6,74.0 Z M227.7,0 L247.2,0 L247.2,50.3 Q241.3,71.2 236.5,80.2 Q229.7,65.2 227.7,47.3 Z M161.5,0 L175.6,0 L175.6,19.1 Q171.4,28.3 167.8,32.3 Q162.9,25.7 161.5,17.8 Z M141.0,0 L154.6,0 L154.6,61.7 Q150.6,74.5 147.2,79.9 Q142.4,70.8 141.0,59.9 Z M242.1,0 L250.6,0 L250.6,53.4 Q248.0,60.3 245.9,63.2 Q242.9,58.3 242.1,52.4 Z " fill="#FED730"/></svg><div class="compteur">8 / 9</div>
+    <div class="zone"><h2>Ce que je retiens de cette IPO</h2><div class="texte"><p>Les Amodei viennent d'appliquer la règle de toutes les grandes fortunes&nbsp;: <b>tout miser sur un seul actif</b>, puis <mark>sécuriser une partie quand il explose</mark>.</p><p>Sans concentration, pas de richesse. Sans diversification, pas de patrimoine.</p></div><div class="bloc"><div class="etapes"><div class="carte "><div class="n">01</div><h3>Concentrer</h3><p>un seul actif, tout votre focus</p></div><div class="sep"><svg width="64" height="40" viewBox="0 0 64 40"><path d="M0 20 H54 M38 4 L56 20 L38 36" fill="none" stroke="#0A0A0A" stroke-width="7"/></svg></div><div class="carte forte"><div class="n">02</div><h3>Diversifier</h3><p>une fois la fortune faite</p></div></div></div></div>
+    <img class="signature" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"></section>
+<section id="s9" class="slide cta"><div class="compteur">9 / 9</div><img class="hexagone" src="file:///home/user/nunziataagency/carrousels/marque/hexagone.png" alt="">
+      <div class="zone"><div class="alerte">Prenez un coup d'avance en Business&nbsp;&amp;&nbsp;Tech</div><div class="texte"><p><b>+11&nbsp;000 fondateurs</b> reçoivent chaque mardi et vendredi <b>nos rapports stratégiques</b>. 5 min de lecture, gratuit.</p></div>
+      <div class="commente">💬 Commente « <em>CHAOS</em> » pour les recevoir gratuitement</div></div></section></body></html>
