@@ -72,6 +72,7 @@ button:focus-visible, .item:focus-visible { outline: 3px solid var(--accent); ou
 .bref a { color: var(--accent) }
 .note { font-size: .85rem; color: var(--muted); overflow-wrap: anywhere }
 .note a { color: var(--accent) }
+.pot { font-size: .85rem; font-weight: 600; margin: 4px 0 }
 .small { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 8px; padding: 7px 10px; font: 600 .85rem var(--body); cursor: pointer; justify-self: start }
 .q { cursor: pointer }
 .q.on { border-color: var(--accent); background: var(--accent-soft) }
@@ -271,6 +272,7 @@ document.getElementById("brefs").innerHTML = NUM.brefs.map((b, i) => `
   <div class="card">
     <div class="status"><span class="pill ${b.ok ? "" : "warn"}">${b.ok ? "✅ vérifié" : "⚠️ à relire"}</span><span>${esc(b.head)}</span></div>
     ${b.lines.map((l, j) => { const u = (l.match(/\]\((https?:[^)]+)\)/) || [])[1]; return `<div class="bref">${linkify(l)}</div>${u ? linkLine(u) : ""}<button class="small" data-copy="${i}-${j}" type="button">Copier</button>`; }).join("")}
+    ${b.pot ? `<div class="pot">${esc(b.pot)}</div>` : ""}
     ${b.note ? `<div class="note">${linkify(b.note)}</div>` : ""}
   </div>`).join("") || '<p class="note">Aucun bref rédigé pour l\'instant.</p>';
 document.getElementById("brefs").addEventListener("click", e => {

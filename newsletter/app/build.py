@@ -31,7 +31,8 @@ if bf:
         head, _, body = sec.partition("\n")
         lines = [l.replace("Variante : ", "").strip() for l in body.splitlines() if "[Lien](" in l]
         note = " ".join(l.strip() for l in body.splitlines() if l.startswith("Vérif"))
-        brefs.append({"head": head.strip(), "ok": "✅" in head, "lines": lines, "note": note})
+        pot = " ".join(l.strip() for l in body.splitlines() if l.startswith("📊 Potentiel"))
+        brefs.append({"head": head.strip(), "ok": "✅" in head, "lines": lines, "note": note, "pot": pot})
 
 questions = []
 qf = os.path.join(here, "..", "questions", "actu.md")

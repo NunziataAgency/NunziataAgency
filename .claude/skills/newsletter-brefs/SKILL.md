@@ -27,6 +27,12 @@ Une version par sujet, au format exact de `newsletter/style.md` :
 - uniquement des faits vérifiés ; pas de question, pas d'appel à l'action.
 - **Titres courts et punchy (5 à 10 mots), proches du titre de la veille** : l'auteur préfère ces titres d'origine aux versions rallongées. Ne retravaille pas le titre qu'il donne pour ses propres liens (corrige seulement l'orthographe). Les chiffres et nuances vont dans « Vérif », pas dans le titre.
 
+## 3 bis. Potentiel de clic (données passées)
+
+Après avoir écrit le fichier, lance `python3 newsletter/app/potentiel.py newsletter/brefs/AAAA-MM-JJ.md`.
+Le script compare chaque bref aux liens déjà publiés (`newsletter/data/clics_liens.csv`, clics beehiiv) et ajoute sous chaque bref une ligne « 📊 Potentiel : … » (🔥 fort / 👍 au-dessus / 😐 moyenne / 🧊 en dessous, avec 3 exemples passés). C'est un indice, pas une prédiction : signale-le si l'historique est maigre.
+Pour rafraîchir l'historique (une fois par semaine environ) : relire les clics par lien des derniers numéros beehiiv (`list_post_clicks`) et compléter le CSV.
+
 ## 3. Livrer
 
 Écris `newsletter/brefs/AAAA-MM-JJ.md` :
