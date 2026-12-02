@@ -1,6 +1,6 @@
 # Les carrousels de The Next Big Sh*t : analyse et guide de production
 
-Base analysée : **122 carrousels** publiés entre le 28 août et le 30 novembre 2026, soit **906 slides** lues une par une.
+Base analysée : **122 carrousels** publiés entre le 28 août et le 30 novembre 2026, soit **906 slides** lues une par une. Chaque carrousel a sa fiche détaillée dans `fiches-carrousels-nbs.md`.
 Les données sont dans `carrousels/base-nbs/` : `carrousels-nbs.csv` (une ligne par carrousel, texte de chaque slide) et `posts.jsonl` (données complètes). Les images des slides sont dans le dossier du projet `carrousels/base-nbs/slides/<code>/`.
 
 > Réserve : les likes ont été relevés le 2 décembre. Un post de septembre a eu 3 mois pour en accumuler, un post de fin novembre quelques jours. Les comparaisons entre périodes sont donc à prendre avec précaution. Les comparaisons de format, de sujet et d'heure restent valables.
@@ -74,7 +74,30 @@ Les 15 derniers du classement (52 à 113 likes) sont presque tous :
 - **des tendances molles sans enjeu** : croisières de luxe, parmesan, marché des bébés, jeu mobile ;
 - **des titres sans nom connu ni chiffre** (« Overdose d'IA », « Faut-il dire NON aux patrons ? »).
 
-## 5. Ce qu'on en tire pour Order & Chaos
+## 5. Ce que montre la lecture des 122 carrousels, un par un
+
+Chaque carrousel a sa fiche (sujet, accroche, structure slide par slide, chiffres, visuel, raison du score) dans `fiches-carrousels-nbs.md`. Ce qui en ressort :
+
+**1. Un carrousel sur cinq est une pub, et c'est ce qui tire la moyenne vers le bas.**
+26 carrousels sur 122 sont des collaborations commerciales (VAWorld, Limova, Dibsteur, Ramify, Enky, Online Asset, Richard Group Investment, Immo Insolite, QS, InvestorX, eToro). Médiane : **161 likes**, contre **358** pour les carrousels éditoriaux. Les pubs qui démarrent par un vrai sujet (rembourser ses études seulement quand on gagne assez : 513 ; la tournée de Céline Dion : 336) font 2 à 3 fois mieux que celles qui parlent du produit dès la couverture (52 à 113). Leurs commentaires viennent du mot-clé (« Commentez MBA », « DIBSTEUR »), pas d'un débat.
+
+**2. Le titre gagnant contient un nom propre.** Les 10 premiers en ont tous un : Lego, Xavier Niel, a16z et HEC, l'Inde, LVMH et Nike, ChatGPT, le Kazakhstan, Dubaï, le Maroc, l'Europe. Les titres sans nom finissent en bas : « Overdose d'IA » (364), « Quel futur pour le commerce mondial ? » (211), « Faut-il dire NON aux patrons ? » (70).
+
+**3. Les meilleurs thèmes** (médiane des carrousels éditoriaux) : géo-économie d'un pays (~500), la France qui va mal (~500), société et générations (~420). L'IA est le thème le plus fréquent (38 carrousels) mais seulement ~290 de médiane : le sujet est saturé, il faut un angle contre-intuitif (Lego qui refuse l'IA, l'IA qui *crée* du travail pour les consultants).
+
+**4. Le récit avance par questions.** Les relances les plus utilisées en première ligne de slide : « Pourquoi ? / Mais alors pourquoi ? » (38 fois), « Et si… » (23), « Le problème : » (22), « Résultat : » (18), « Concrètement : » (9), « Pause. » (6). Les listes numérotées « 1) 2) 3) » servent les dangers, raisons ou exemples (1 slide par point).
+
+**5. L'avant-dernière slide est une opinion à la première personne.** « Je pense que… », « Je vous parie que… », « Je suis très bullish sur… », « Donc vous me voyez venir » : la conclusion donne un avis tranché ou une idée de business concrète (« créer un Netflix de l'expérience physique », « les formations cognitives pour adultes »). Les carrousels qui s'arrêtent sur un fait sans avis performent moins.
+
+**6. La couverture : un visage ou un objet-marque, jamais une illustration.** Photo de dirigeant ou de chef d'État (Musk, Xi, Macron, Arnault, Huang), logo en volume (Ikea, Vinted, Accenture), objet iconique (sac Shein, bague Oura). Les couvertures en illustration ou en avatar 3D (#90, #94, #110, #122) sont toutes en bas du classement.
+
+**7. Plus long marche mieux quand l'histoire est riche.** 9 slides : médiane 625 ; 10 slides : 858 (peu de cas) ; 6 slides : 206. Mais étirer ne sert à rien : le carrousel à 11 slides avec la même photo répétée fait 70.
+
+**8. NBS a changé de format en novembre.** Début novembre : titre court sans sous-ligne, crédit photo « archives » sous le titre, légende réduite à la pub de la newsletter, plus de slide « Si tu as apprécié » ni « ALERTE PÉPITE ». Fin novembre, retour du CTA (« 100.000 entrepreneurs ») et d'une légende qui finit par « Commentez NBS », plus des compteurs « 2/7 » et des petits schémas maison. Les carrousels éditoriaux avec CTA ont une médiane de 389, ceux sans CTA de 294 (à nuancer : ce sont aussi les plus récents).
+
+**9. Deux carrousels NBS sur l'IPO d'Anthropic, deux scores faibles.** « L'IPO d'Anthropic cache un piège à 800 milliards $ » (195 likes, publié à 11h42) et « Cette semaine, Anthropic entre en bourse » (101 likes, 11h, sans CTA, annonce sans tension). Pour notre carrousel Anthropic : un angle à tension pour le lecteur (« ce que ça change pour vous », un chiffre-choc, un parallèle avec une entreprise française), 8-9 slides, publication vers 18h.
+
+## 6. Ce qu'on en tire pour Order & Chaos
 
 1. **Même gabarit, ton identité** : couverture photo plein cadre et titre gras, slides texte en haut / photo en bas, une slide « leçon », puis « Commente CHAOS ». C'est la structure que le moteur produit déjà.
 2. **7 à 9 slides, 40 mots maximum par slide**, une première ligne en gras qui relance, et les chiffres en couleur.
@@ -82,4 +105,5 @@ Les 15 derniers du classement (52 à 113 likes) sont presque tous :
 4. **Choisir les sujets avec un grand nom ou un pays et un angle contre-intuitif.** Dans ta réserve, les meilleurs candidats sont : « OpenAI paie 8 000 $/mois pour rendre les commerçants accros », « L'IA est une bulle, et c'est génial », « Comment la Chine a pris la couronne du jeu mobile » (avec un angle Tencent/Riot plus fort que le leur), « Le luxe français s'effondre », « Mistral vs OVH ».
 5. **Une vraie légende éditoriale** (3-5 paragraphes), pas seulement la promo de la newsletter.
 6. **Garder les sponsors hors des carrousels**, ou les rendre vraiment éditoriaux : c'est ce qui fait le moins de likes chez eux.
-7. **Le « commente » ne fait pas de commentaires en masse sur les carrousels** (6 en médiane). Le carrousel sert à être enregistré et partagé. Pour la collecte d'abonnés, les posts image « carte d'actu » font mieux (2 600 likes et 339 commentaires sur « L'économie US cartonne »).
+7. **Finir par un avis personnel ou une idée de business** sur l'avant-dernière slide (« Je parie que… »), relancer chaque slide par une question, et toujours une vraie photo en couverture (visage ou objet-marque), jamais une illustration.
+8. **Le « commente » ne fait pas de commentaires en masse sur les carrousels** (6 en médiane). Le carrousel sert à être enregistré et partagé. Pour la collecte d'abonnés, les posts image « carte d'actu » font mieux (2 600 likes et 339 commentaires sur « L'économie US cartonne »).
