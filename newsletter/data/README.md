@@ -1,0 +1,6 @@
+# Historique des clics par lien (Order & Chaos)
+- `clics_liens.csv` : un lien cliqué par ligne (581 liens, 57 numéros du 2026-05-19 au 2026-12-01), séparateur « ; », UTF-8 ; colonnes date, numero, section (Rubrique / Lien en bref / Sponsor / Pub interne / Question / Edito), titre_lien, url (sans utm), domaine, clics_uniques, taux_clic (% = clics uniques / ouvreurs uniques, tel que fourni par beehiiv), destinataires (total_sent), ouvertures_uniques.
+- Source : API beehiiv (publication Order & Chaos) via list_posts, get_post_stats, list_post_clicks (clics e-mail uniquement) et get_post_content pour retrouver le titre et la section de chaque lien.
+- Exclus : liens techniques (désabonnement/préférences, sondages, profil auteur, partage, lien « voir en ligne », powered-by beehiiv, page d'accueil) ; les liens sans aucun clic e-mail n'apparaissent pas (beehiiv ne les remonte pas).
+- Limites : plusieurs liens d'une même rubrique portent le titre de la rubrique + le texte d'ancrage entre parenthèses ; la fenêtre de clics de beehiiv peut sous-estimer les derniers numéros ; certains liens de The Hustle sont des trackers tronqués.
+- Mis à jour le 2026-12-02 (extraction du plus récent au plus ancien : 57 posts traités sur 57).
