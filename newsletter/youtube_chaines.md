@@ -8,6 +8,7 @@ Pour trouver le channel_id d'une chaîne : `python3 newsletter/app/youtube.py --
 ## Choisies par l'auteur
 - Silicon Carne | UCt11zYNefnunOkgCrsO9UYg | fr | actif
 - The Flares | UCtdK13rLR52BcsxwsMTLJSg | fr | test
+- Victor Ferry | UCcueC-4NWGuPFQKzQWn5heA | fr | actif
 
 ## Propositions (talk-shows tech et business)
 - TBPN | UC-DRzaGnL_vtBUpCFH5M0tg | en | test
