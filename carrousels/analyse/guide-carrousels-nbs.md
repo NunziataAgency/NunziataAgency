@@ -107,3 +107,23 @@ Chaque carrousel a sa fiche (sujet, accroche, structure slide par slide, chiffre
 6. **Garder les sponsors hors des carrousels**, ou les rendre vraiment éditoriaux : c'est ce qui fait le moins de likes chez eux.
 7. **Finir par un avis personnel ou une idée de business** sur l'avant-dernière slide (« Je parie que… »), relancer chaque slide par une question, et toujours une vraie photo en couverture (visage ou objet-marque), jamais une illustration.
 8. **Le « commente » ne fait pas de commentaires en masse sur les carrousels** (6 en médiane). Le carrousel sert à être enregistré et partagé. Pour la collecte d'abonnés, les posts image « carte d'actu » font mieux (2 600 likes et 339 commentaires sur « L'économie US cartonne »).
+
+## 7. Formats d'image des slides NBS (mesure automatique des 918 slides, 08/12/2026)
+
+Méthode : chaque slide est réduite en 108×135 px, puis on mesure, ligne par ligne, la part de pixels qui ne sont pas du fond gris clair. Un bloc d'au moins 12 lignes chargées est compté comme visuel. Le visuel est « pleine largeur » s'il couvre plus de 92 % de la largeur. Les résultats ont été vérifiés à l'œil sur des échantillons. La frontière entre « texte + petit élément » et « texte seul » reste approximative.
+
+| Position | Format | Part |
+|---|---|---|
+| Couverture (134) | Photo plein cadre + titre blanc en bas | ~100 % (montage 2 visages ou visage + marque fréquent) |
+| Slides du milieu (540) | Texte en haut + photo pleine largeur en bas | 72 % (391) |
+| | Texte + visuel encadré (capture d'article, logo, graphique, produit détouré) | 14 % (73) |
+| | Texte + petit élément (schéma fléché, chiffre clé, petit graphique) ou texte seul | 10 % (54) |
+| | Photo plein cadre | 4 % (22) |
+| Avant-dernière (122) | Texte centré sans photo (conclusion + « si tu as apprécié… ») | 67 % |
+| Dernière (122) | CTA texte + mockup téléphone | ~83 % |
+
+- La photo du bas commence à 51 % de la hauteur (médiane), touche le bord bas et fait toute la largeur : la slide est coupée en deux moitiés.
+- Le visuel encadré fait ~37 % de la hauteur, avec des marges.
+- Il n'y a pas d'alternance stricte. La mise en page reste la même, et c'est le sujet de la photo qui alterne (visage, logo, lieu, produit, document). 37 carrousels sur 122 n'ont que des slides « texte + photo en bas ». Un visuel encadré arrive souvent en slide 2 ou 3.
+- Plus il y a de photos, mieux ça marche. Avec moins de 60 % de slides photo, la médiane est de 194 likes. Entre 60 et 85 %, elle est de 317 likes, et au-dessus de 85 %, de 332 likes. Le top 20 a 76 % de slides photo.
+- Règle O&C : couverture photo plein cadre, puis texte en haut et photo en bas sur ~4 slides sur 5, un visuel encadré pour une capture ou un graphique, l'avant-dernière slide en texte centré, et le CTA avec le téléphone. Le moteur `outils/rendu-nbs.mjs` applique ces proportions (photo = 662 px sur 1350, encadré = 500 px).

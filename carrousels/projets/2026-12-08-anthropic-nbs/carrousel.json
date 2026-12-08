@@ -6,37 +6,60 @@
       "type": "couverture",
       "titre": "L'IPO record d'Anthropic a piégé ceux qui sont arrivés trop tard",
       "sous_titre": "Et le vrai test arrive le 15 décembre",
-      "image": { "description": "Dario Amodei (patron d'Anthropic) en gros plan, sur scène ou en interview", "source": "Wikimedia Commons, « Dario Amodei at TechCrunch Disrupt 2023 » (libre de droits avec crédit)" }
+      "image": {
+        "description": "Dario Amodei (patron d'Anthropic) en gros plan, sur scène ou en interview",
+        "source": "Wikimedia Commons, « Dario Amodei at TechCrunch Disrupt 2023 » (libre de droits avec crédit)"
+      }
     },
     {
       "type": "texte_image",
       "texte": "**Le 19 novembre, Anthropic, le créateur de Claude, entre au Nasdaq.**\n\n→ Prix d'introduction : **83 $**\n\n→ À l'ouverture : ==111,50 $ (+34 %)==\n\n→ À la clôture : **97,17 $** (+17 %)",
-      "image": { "description": "Le logo Anthropic sur les écrans géants du Nasdaq à Times Square, le jour de l'IPO", "source": "photo de presse du 19/11 (Nasdaq, Reuters, AFP)" }
+      "image": {
+        "description": "Le logo Anthropic sur les écrans géants du Nasdaq à Times Square, le jour de l'IPO",
+        "source": "photo de presse du 19/11 (Nasdaq, Reuters, AFP)"
+      }
     },
     {
       "type": "texte_image",
       "texte": "Le problème ?\n\n**Presque personne n'a eu d'actions à 83 $.**\n\nLa plupart des investisseurs ont dû acheter à l'ouverture, autour de 111 $.\n\nLe soir même, ils perdaient déjà ==environ 13 %==.",
-      "image": { "description": "Un trader devant des écrans de cotation, l'air tendu", "source": "banque d'images (Unsplash, Pexels)" }
+      "image": {
+        "description": "Un trader devant des écrans de cotation, l'air tendu",
+        "source": "banque d'images (Unsplash, Pexels)"
+      }
     },
     {
       "type": "texte_image",
       "texte": "**Pourquoi ?**\n\nLes banques qui ont organisé l'IPO ont choisi qui servir.\n\nPriorité aux fonds ==« long only »==, ceux qui gardent leurs actions pendant des années.\n\nLes **hedge funds**, eux, sont restés sur le quai.",
-      "image": { "description": "Une salle de marché de Wall Street (Goldman Sachs, Morgan Stanley)", "source": "banque d'images ou photo de presse" }
+      "image": {
+        "description": "Une salle de marché de Wall Street (Goldman Sachs, Morgan Stanley)",
+        "source": "banque d'images ou photo de presse"
+      }
     },
     {
       "type": "texte_image",
       "texte": "**Résultat : deux IPO dans la même journée.**\n\n→ Entrés à 83 $ : ==+17 %== le soir même\n\n→ Entrés à ~111 $ : ==−13 %== le soir même\n\nMême action, même jour… mais pas du tout le même résultat.",
-      "image": { "description": "Capture du cours de l'action Anthropic le 19 novembre (pic à l'ouverture puis baisse)", "source": "capture d'écran Google Finance ou Yahoo Finance" }
+      "image": {
+        "description": "Capture du cours de l'action Anthropic le 19 novembre (pic à l'ouverture puis baisse)",
+        "source": "capture d'écran Google Finance ou Yahoo Finance",
+        "format": "encadre"
+      }
     },
     {
       "type": "texte_image",
       "texte": "Et pendant ce temps-là ?\n\n**Dario et Daniela Amodei** ont vendu 3,38 millions d'actions chacun, au prix d'intro.\n\nSoit ==environ 280 M$ chacun==.\n\nIls gardent encore ~20 Md$ d'actions… et la main sur le conseil d'administration.",
-      "image": { "description": "Dario et Daniela Amodei ensemble (frère et sœur, cofondateurs)", "source": "photo de presse ou site d'Anthropic", "legende": "Dario et Daniela Amodei, cofondateurs d'Anthropic." }
+      "image": {
+        "description": "Dario et Daniela Amodei ensemble (frère et sœur, cofondateurs)",
+        "source": "photo de presse ou site d'Anthropic",
+        "legende": "Dario et Daniela Amodei, cofondateurs d'Anthropic."
+      }
     },
     {
       "type": "texte_image",
       "texte": "**Et c'est là que ça devient intéressant.**\n\nLe 15 décembre, ==303 millions d'actions== pourront être revendues par les premiers actionnaires.\n\nLes analystes visent en moyenne **150 $**.\n\nMais si tout le monde vend en même temps…",
-      "image": { "description": "La façade de Wall Street ou du Nasdaq, ambiance sombre / orageuse", "source": "banque d'images" }
+      "image": {
+        "description": "La façade de Wall Street ou du Nasdaq, ambiance sombre / orageuse",
+        "source": "banque d'images"
+      }
     },
     {
       "type": "texte",

@@ -28,8 +28,9 @@ function visuel(img, sombre) {
   if (!img) return '';
   const src = img.src && existsSync(join(dossier, img.src)) ? img.src : null;
   const leg = img.legende ? `<div class="legende">${esc(img.legende)}</div>` : '';
-  if (src) return `<div class="visuel" style="${img.position ? `--pos:${img.position}` : ''}"><img src="${esc(src)}" alt="">${leg}</div>`;
-  return `<div class="visuel vide${sombre ? ' sombre' : ''}"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>${esc(img.description)}</b>${img.source ? `<em>Où la trouver : ${esc(img.source)}</em>` : ''}</div>${leg}</div>`;
+  const cls = img.format === 'encadre' ? ' encadre' : '';
+  if (src) return `<div class="visuel${cls}" style="${img.position ? `--pos:${img.position}` : ''}"><img src="${esc(src)}" alt="">${leg}</div>`;
+  return `<div class="visuel${cls} vide${sombre ? ' sombre' : ''}"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>${esc(img.description)}</b>${img.source ? `<em>Où la trouver : ${esc(img.source)}</em>` : ''}</div>${leg}</div>`;
 }
 
 function slide(s, i, n) {
@@ -81,7 +82,11 @@ b{font-weight:700}
 .txt p{font-size:36px;line-height:1.42;font-weight:500;margin-bottom:30px}
 .txt p:last-child{margin-bottom:0}
 .txt p.puce{margin-bottom:18px}
-.texte-image .txt{padding:96px 90px 64px}
+.texte-image .txt{padding:90px 90px 0;flex:1;min-height:0}
+/* mesuré sur 391 slides NBS : la photo démarre à 51 % de la hauteur et va jusqu'en bas, pleine largeur */
+.texte-image .visuel{flex:none;height:662px;min-height:0}
+/* visuel encadré (capture, graphique, logo) : ~37 % de la hauteur, avec marges */
+.texte-image .visuel.encadre{height:500px;margin:0 90px 120px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);background-color:#fff}
 /* texte seul */
 .texte-seul{justify-content:center;text-align:center;padding:90px 110px}
 .texte-seul .txt p{font-weight:600}
@@ -111,7 +116,7 @@ await page.goto('file://' + join(dossier, 'apercu.html'));
 await page.evaluate(() => document.fonts.ready);
 const alertes = await page.evaluate(() => [...document.querySelectorAll('.slide')].flatMap((sl, i) => {
   const out = []; const r = sl.getBoundingClientRect();
-  const v = sl.querySelector('.texte-image .visuel'); if (v && v.getBoundingClientRect().height < 421) out.push(`slide ${i + 1} : texte trop long, photo écrasée`);
+  const t = sl.querySelector('.texte-image .txt'); if (t && t.scrollHeight > t.clientHeight + 2) out.push(`slide ${i + 1} : texte trop long pour la moitié haute`);
   sl.querySelectorAll('.txt,.bas,.tel').forEach(e => { if (e.getBoundingClientRect().bottom > r.bottom - 10) out.push(`slide ${i + 1} : déborde en bas`); });
   return out;
 }));
