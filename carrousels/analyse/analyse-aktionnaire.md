@@ -92,3 +92,47 @@ Ils ajoutent aussi des petites annotations manuscrites sur les photos (« Mark Z
 8. **Les reels ne sont pas une priorité.**
 9. **Le sponsorisé passe mieux s'il est déguisé en contenu utile** (une question du jour, un vrai sujet), avec la mention « Collaboration commerciale ».
 10. **Publier vers 9 h-10 h ou 17 h**, pas à l'heure du déjeuner.
+
+## 6. Lecture détaillée des 451 posts
+
+Chaque post a sa fiche dans `fiches-aktionnaire.md` : sujet, accroche, structure, chiffres, visuel et pourquoi ça marche ou pas. Voici ce qui ressort de la lecture complète.
+
+### Les feuilletons font l'audience
+- **Jensen Huang / Nvidia** : 57 posts en 4 semaines (27 statiques, 18 reels, 12 carrousels), soit **20 % de tous les likes de la période**. Chaque rebondissement a eu son post : démission, espionne, 2e relation, Trump propose Tim Cook, le parieur qui a gagné 928 000 $, retour, excuses, audition. La médiane des statiques de ce feuilleton est de 4 608 likes, presque 2 fois la médiane générale.
+- **Anthropic** : 27 posts (9 % des likes), de « IPO prévue en novembre » au cours du 2e jour, en passant par les impôts payés à la Californie.
+- **Lagarde** (départ de la BCE puis Davos), **budget 2027**, **Lula**, **BHV** et **Gifi** : même logique sur des feuilletons plus courts.
+- La légende assume le feuilleton : « Ne rangez pas le pop-corn… », « Don Jhuang a encore frappé… », « Le retooooouuuuur ».
+
+**Pour O&C** : choisir 1 ou 2 histoires par mois et les suivre à chaque épisode, plutôt que de traiter 30 sujets isolés.
+
+### L'accroche : la 1re ligne de légende est une punchline
+- 88 statiques sur 149 commencent leur légende par une phrase courte, suivie de « • », puis par les faits. Exemples : « Raté », « Coup dur », « Historique », « La Revolut mafia ? », « Bienvenue à tarif City », « Cyberflop ». Ces posts font une médiane de 2 520 likes, contre 2 229 pour les autres.
+- Les 6 statiques à légende vide sont parmi les plus faibles (médiane 1 191).
+- Jeux de mots et références pop : Avengers, Uno, Reine des neiges, Twingo, « DJ Double A », Rocket League, « To the moooon ».
+- La structure de la légende est toujours la même : punchline • « Dans les faits : » • « Pourquoi ? » ou « Pour rappel : » • une conclusion courte.
+
+### Les statiques
+- BREAKING : 24 posts, médiane 2 975 likes, contre 2 342 pour les autres statiques.
+- Les 2 meilleurs posts de toute la période sont des statiques : la mort de Buffett (20 334) et Mbappé chez On (20 276). Une star mondiale, une phrase, une photo.
+- Les sujets qui marchent : un visage connu, de l'argent (fortunes, amendes, records), des marques que tout le monde utilise (Vinted, Revolut, Outlook, Livret A, Gifi), un scandale.
+- Les sujets qui ne marchent pas : une info sans tension (OPA Fnac Darty, taux BCE inchangés, Disney streaming) et la publicité pure (Trade Republic : 295 likes, le plus faible).
+
+### Les carrousels
+- **Les intertitres qui marchent le mieux.** « Pourquoi ? » (médiane 3 352), « Flashback » (3 311), « Un peu de recul. » (3 174), « Concrètement » (3 112) et « Dans les faits » (2 963) sont au-dessus des carrousels qui ne les utilisent pas. Ce sont les carrousels « explication », pas les récaps.
+- **Les classements** (top 10 cash, pays endettés, patrons les mieux payés, CAC 40) ont une médiane de 2 886 likes. Ils ont souvent 12 slides et le même titre en haut de chaque slide.
+- **Les séries récurrentes sont un socle stable mais moyen.** Top/flop du dimanche : 1 683 de médiane. Récap entreprises du vendredi : environ 2 000. Agenda des résultats : 1 834. Elles servent à remplir le calendrier et à placer les sponsors.
+- **Les sponsorisés** (27 carrousels, médiane 1 984) gardent un vrai contenu (classement, chiffres clés) et n'amènent le partenaire qu'aux 2 dernières slides.
+- **Le ton est complice.** On y lit : « Smart move », « Raté », « Dura lex, sed lex », « RIP Kyky », « Vous avez envie de vous faire plaisir à Noël ? Raté ».
+
+### Les reels
+- 2 extraits viraux font tout : Huang reçoit un appel de Trump en pleine interview (18 479) et la liesse des employés au retour de Huang (6 496). Ce sont des moments filmés par d'autres, sous-titrés et repris vite.
+- Les reportages terrain (« On est allé voir » : Bouillons, escalade, BHV, iPhone Duo) ont une médiane de 2 440 likes. Ce sont eux qui font le plus de commentaires (jusqu'à 492 sur Canal+).
+- Les séries documentaires (« Succession » EssilorLuxottica, Mango, Lacoste) ont un bon épisode 1, puis l'audience chute de 2 à 4 fois sur les épisodes 2 et 3.
+- Les plus faibles : la pédagogie sponsorisée (Trade Republic, BNP AM : médiane 345), les interviews de ministres et d'événements (320 à 380) et les teasers YouTube (550).
+
+### Ce que ça change pour O&C (en plus de la section 5)
+1. **Un feuilleton à la fois**, suivi épisode par épisode en statique, avec un carrousel d'explication quand l'histoire est mûre.
+2. **Une punchline en 1re ligne de légende**, toujours. Jamais de légende vide.
+3. **Pour les carrousels d'explication**, utiliser la structure Aktionnaire : couverture question → « Dans les faits » → « Pourquoi ? » → « Un peu de recul. » → « Bref. » → CTA newsletter.
+4. **Un classement par semaine** en 10 à 12 slides (top 10 chiffré, avec le même titre fixe en haut de chaque slide).
+5. **Si on fait de la vidéo**, reprendre des extraits viraux sous-titrés ou faire des micro-reportages terrain, pas de pédagogie face caméra.
