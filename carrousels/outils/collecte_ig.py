@@ -20,7 +20,7 @@ import argparse, csv, json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.normpath(os.path.join(ICI, '..', 'base-nbs'))
+BASE = os.environ.get('BASE') or os.path.normpath(os.path.join(ICI, '..', 'base-nbs'))
 JSONL = os.path.join(BASE, 'posts.jsonl')
 IMAGES = os.environ.get('IMAGES', '/mnt/project-files/carrousels/base-nbs/slides')
 GRAPH = 'https://graph.facebook.com/v21.0'
@@ -132,7 +132,11 @@ def lire_embed(code):
     if not sm: return None
     cap = sm.get('edge_media_to_caption', {}).get('edges') or []
     enfants = [e['node'] for e in (sm.get('edge_sidecar_to_children') or {}).get('edges', [])] or [sm]
-    slides = [{'id': n.get('id'), 'video': n.get('is_video', False), 'url': n.get('display_url'),
+    def taille(n):  # version ~1080 px de large si dispo (plus léger que l'original)
+        rs = sorted(n.get('display_resources') or [], key=lambda r: r.get('config_width', 0))
+        ok = [r for r in rs if r.get('config_width', 0) >= 1080]
+        return (ok[0] if ok else (rs[-1] if rs else {})).get('src') or n.get('display_url')
+    slides = [{'id': n.get('id'), 'video': n.get('is_video', False), 'url': taille(n),
                'alt': n.get('accessibility_caption')} for n in enfants]
     typ = {'GraphSidecar': 'CAROUSEL_ALBUM', 'GraphVideo': 'VIDEO', 'GraphImage': 'IMAGE'}.get(sm['__typename'], sm['__typename'])
     return dict(type_embed=typ, legende=cap[0]['node']['text'] if cap else None,
