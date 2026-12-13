@@ -62,11 +62,11 @@ def chercher(q, n):
 PIXABAY_KEY = os.environ.get('PIXABAY_KEY', '').strip()
 
 
-def chercher_pixabay(q, n):
+def chercher_pixabay(q, n, orientation='all'):
     """Banque Pixabay (licence libre, usage commercial OK, sans attribution). Clé gratuite dans PIXABAY_KEY."""
     if not PIXABAY_KEY:
         return []
-    p = {'key': PIXABAY_KEY, 'q': q[:100], 'image_type': 'photo', 'per_page': str(max(3, min(n, 50))), 'safesearch': 'true', 'order': 'popular'}
+    p = {'key': PIXABAY_KEY, 'q': q[:100], 'image_type': 'photo', 'per_page': '40', 'safesearch': 'true', 'orientation': orientation}
     txt = curl('https://pixabay.com/api/?' + urllib.parse.urlencode(p))
     if not txt:
         return []
@@ -74,6 +74,8 @@ def chercher_pixabay(q, n):
     for hit in json.loads(txt).get('hits', []):
         if hit.get('imageWidth', 0) < 1000 or not hit.get('largeImageURL'):
             continue
+        if re.search(r'\bai[- ]generated\b|\bgenerated\b|\bai art\b|\bdigital art\b|\brender', hit.get('tags', ''), re.I):
+            continue  # pas d'images générées par IA
         out.append({'url': hit['largeImageURL'], 'page': hit.get('pageURL', ''), 'auteur': propre(hit.get('user', '')) + ' / Pixabay', 'licence': 'Licence Pixabay'})
     return out[:n]
 
@@ -92,7 +94,8 @@ def main():
         reqs = [x.strip() for x in (img.get('recherche') or img.get('description') or '').split('|') if x.strip()]
         # on alterne les requêtes pour varier les sujets (q1, q2, q3, q1, q2…)
         # Pixabay d'abord (rapide, beau), Wikimedia Commons en complément (personnes, lieux, archives)
-        par_q = [chercher_pixabay(q, n) for q in reqs]
+        orient = 'vertical' if s.get('type') in ('couverture', 'citation') else 'horizontal'  # photo plein cadre = verticale, sinon nette
+        par_q = [chercher_pixabay(q, n, orient) for q in reqs]
         if sum(len(r) for r in par_q) < n:  # pas assez sur Pixabay (personnes, lieux précis) : complément Commons
             par_q = [a + chercher(q, n) for a, q in zip(par_q, reqs)]
         trouves, vus = [], set()
