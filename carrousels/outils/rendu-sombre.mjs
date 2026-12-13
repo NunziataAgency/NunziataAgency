@@ -50,11 +50,10 @@ function slide(s) {
     }
     case 'citation':
       return `<section class="slide citation">${photo(s.image, 'plein')}<div class="voile"></div>
-        ${s.texte ? `<div class="txt haut">${paras(s.texte)}</div>` : ''}
-        <div class="cit"><blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
+        <div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
     case 'cta':
       return `<section class="slide cta${(s.fond || 'blanc') === 'blanc' ? ' blanc' : ''}"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
-        <div class="tel"><div class="ecran">${ECRAN ? `<img src="file://${ECRAN}" alt="">` : ''}</div></div>${MARQUE}</section>`;
+        <div class="tel"><div class="ecran">${ECRAN ? `<img src="file://${ECRAN}" alt="">` : ''}</div></div></section>`;
   }
   throw new Error('type inconnu : ' + s.type);
 }
@@ -105,11 +104,12 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .texte.blanc{display:flex;flex-direction:column}
 .texte.blanc .photo.net{position:relative;flex:1;height:auto}
 /* citation */
-.citation .txt.haut{position:absolute;top:0;left:0;right:0;z-index:3;padding:96px 90px 0}
+.citation .cit .txt{margin-bottom:34px}
+.citation .cit .txt p{font-size:34px}
 .citation .cit{position:absolute;left:90px;right:90px;bottom:150px;z-index:3}
 .citation blockquote{font-family:Caladea,serif;font-style:italic;font-weight:700;font-size:96px;line-height:1.05}
 .citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
-.citation .voile{background:linear-gradient(180deg,rgba(0,0,0,.75) 0,rgba(0,0,0,.15) 34%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.9) 100%)}
+.citation .voile{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.95) 100%)}
 /* cta */
 .cta.blanc{background:#fff;color:#111}
 .cta.blanc .txt p{color:#333}
@@ -137,9 +137,7 @@ const alertes = await page.evaluate(() => [...document.querySelectorAll('.slide'
   if (t && ph && t.getBoundingClientRect().bottom > ph.getBoundingClientRect().top + ph.getBoundingClientRect().height * 0.3) out.push(`slide ${i + 1} : texte trop long, il mange la photo`);
   const tel = sl.querySelector('.tel'), ct = sl.querySelector('.cta .txt');
   if (tel && ct && ct.getBoundingClientRect().bottom > tel.getBoundingClientRect().top - 20) out.push(`slide ${i + 1} : texte qui touche le téléphone`);
-  const c = sl.querySelector('.cit'), h = sl.querySelector('.citation .txt.haut');
-  if (c && h && h.getBoundingClientRect().bottom > c.getBoundingClientRect().top - 30) out.push(`slide ${i + 1} : texte qui touche la citation`);
-  sl.querySelectorAll('.bas,.cit').forEach(e => { if (e.getBoundingClientRect().top < r.top + 160) out.push(`slide ${i + 1} : titre trop long`); });
+    sl.querySelectorAll('.bas,.cit').forEach(e => { if (e.getBoundingClientRect().top < r.top + 160) out.push(`slide ${i + 1} : titre trop long`); });
   return out;
 }));
 const exp = join(dossier, 'export'); mkdirSync(exp, { recursive: true });
