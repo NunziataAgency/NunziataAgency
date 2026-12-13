@@ -78,9 +78,12 @@
     },
     {
       "type": "cta",
-      "texte": "**11 000 lecteurs** reçoivent chaque mardi et vendredi nos **rapports stratégiques** en business & IA.\n\n👉 **Lien en bio** pour y avoir accès gratuitement.",
+      "texte": "Nos **rapports stratégiques** décryptent ce qui se passe vraiment. Déjà **11 000 lecteurs**… et vous ?",
       "une": "1/ Le business le plus scandaleux d'Internet",
-      "etiquette": "À ne pas rater :"
+      "etiquette": "Gratuit · mardi & vendredi",
+      "titre": "Le business et l'IA, ==sans langue de bois==",
+      "bouton": "👉 Lien en bio",
+      "sous_bouton": "Le lien est dans la bio"
     }
   ],
   "fond_defaut": "blanc"

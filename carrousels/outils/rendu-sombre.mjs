@@ -60,8 +60,9 @@ function slide(s) {
       return `<section class="slide citation">${photo(s.image, 'plein')}<div class="voile"></div>
         <div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
     case 'cta':
-      // Dernière slide façon NBS : étiquette, texte aligné à gauche, téléphone entier en bas, pas de logo
-      return `<section class="slide cta">${s.etiquette ? `<div class="eti"><span>${inline(s.etiquette)}</span></div>` : ''}<div class="txt">${paras(s.texte)}</div>
+      // Dernière slide : titre, texte, bouton d'action, téléphone entier en bas, pas de logo
+      return `<section class="slide cta">${s.etiquette ? `<div class="eti">${inline(s.etiquette)}</div>` : ''}${s.titre ? `<h2>${inline(s.titre)}</h2>` : ''}<div class="txt">${paras(s.texte)}</div>
+        ${s.bouton ? `<div class="bt"><span>${inline(s.bouton)}</span>${s.sous_bouton ? `<small>${inline(s.sous_bouton)}</small>` : ''}</div>` : ''}
         <div class="tel"><div class="encoche"></div><div class="ecran">${ecran(s.une)}</div></div></section>`;
   }
   throw new Error('type inconnu : ' + s.type);
@@ -125,13 +126,17 @@ img.marque{left:50%;right:auto;transform:translateX(-50%);height:54px;filter:dro
 .citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
 .citation .voile{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.95) 100%)}
 /* cta */
-.cta{background:#fff;color:#111}
-.cta .eti{text-align:center;padding-top:96px}
-.cta .eti span{font-size:60px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;background:linear-gradient(transparent 58%,#FED730 58%,#FED730 92%,transparent 92%);padding:0 6px}
-.cta .txt{padding:60px 100px 0;text-align:left}
-.cta .txt p{font-size:42px;line-height:1.5;color:#111;margin-bottom:46px}
-.cta .txt b{font-weight:800}
-.tel{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:330px;height:620px;border-radius:52px;background:#111;padding:13px;box-shadow:0 28px 60px rgba(0,0,0,.22)}
+.cta{background:#fff;color:#111;text-align:center}
+.cta .eti{display:inline-block;margin:84px auto 0;font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:#111;color:#FED730;padding:10px 20px;border-radius:40px}
+.cta h2{font-size:66px;line-height:1.08;font-weight:900;letter-spacing:-.02em;padding:30px 90px 0}
+.cta h2 em.j{color:#111;background:linear-gradient(transparent 60%,#FED730 60%,#FED730 94%,transparent 94%);font-style:normal}
+.cta .txt{padding:30px 110px 0}
+.cta .txt p{font-size:36px;line-height:1.45;color:#444}
+.cta .txt b{color:#111;font-weight:800}
+.cta .bt{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cta .bt span{background:#FED730;color:#111;font-size:36px;font-weight:800;padding:20px 42px;border-radius:60px;box-shadow:0 10px 0 #111}
+.cta .bt small{font-size:24px;color:#777}
+.tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-70px;width:370px;height:740px;border-radius:52px;background:#111;padding:13px;box-shadow:0 28px 60px rgba(0,0,0,.22)}
 .encoche{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#111;z-index:2}
 .ecran{width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden}
 .ecran{padding:46px 22px 0}
@@ -154,7 +159,7 @@ const alertes = await page.evaluate(() => [...document.querySelectorAll('.slide'
   const out = []; const r = sl.getBoundingClientRect();
   const t = sl.querySelector('.texte .txt'), ph = sl.querySelector('.texte .photo');
   if (t && ph && t.getBoundingClientRect().bottom > ph.getBoundingClientRect().top + ph.getBoundingClientRect().height * 0.3) out.push(`slide ${i + 1} : texte trop long, il mange la photo`);
-  const tel = sl.querySelector('.tel'), ct = sl.querySelector('.cta .txt');
+  const tel = sl.querySelector('.tel'), ct = sl.querySelector('.cta .bt') || sl.querySelector('.cta .txt');
   if (tel && ct && ct.getBoundingClientRect().bottom > tel.getBoundingClientRect().top - 20) out.push(`slide ${i + 1} : texte qui touche le téléphone`);
     sl.querySelectorAll('.bas,.cit').forEach(e => { if (e.getBoundingClientRect().top < r.top + 160) out.push(`slide ${i + 1} : titre trop long`); });
   return out;
