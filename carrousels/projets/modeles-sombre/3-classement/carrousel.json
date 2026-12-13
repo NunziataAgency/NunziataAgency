@@ -1,0 +1,77 @@
+{
+  "titre": "Style sombre · Modèle 3 · Les plus gros yachts de Saint-Barth",
+  "source": "Newsletter O&C du 11 décembre 2026, sujet 4/.",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Pourquoi les milliardaires fêtent tous le Nouvel An en France ?",
+      "sous_titre": "On t'explique →",
+      "image": {
+        "description": "Vue aérienne de Gustavia pleine de superyachts",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte",
+      "texte": "Chaque fin d'année, les plus grandes fortunes se donnent rendez-vous… **à Saint-Barthélemy**, une île française d'environ 10 000 habitants.\n\nPour le 31, elle devient **le plus grand rassemblement de yachts de luxe de la planète**.",
+      "image": {
+        "description": "Plage de Saint-Barth avec yachts au large",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "citation",
+      "texte": "Le 31 décembre dernier, on comptait autour de l'île :",
+      "citation": "226 superyachts",
+      "source": "Contre 170 un an plus tôt.",
+      "image": {
+        "description": "Rangée de yachts illuminés de nuit",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte",
+      "intertitre": "Le podium",
+      "texte": "→ **Dragonfly**, de Sergey Brin (Google) : ≈ 142 m\n\n→ **Rising Sun**, de David Geffen (DreamWorks) : ≈ 138 m\n\n→ **Koru**, de Jeff Bezos : ≈ 125 m",
+      "image": {
+        "description": "Le yacht Dragonfly",
+        "source": "photo de presse",
+        "annotation": "Dragonfly, le plus gros du port"
+      }
+    },
+    {
+      "type": "texte",
+      "fond": "blanc",
+      "intertitre": "Dans le détail",
+      "texte": "Une vingtaine de ces bateaux valent **plus de 200 M$ pièce**.\n\nEt le port de Gustavia comptait **3 384 marins** pour seulement 1 810 passagers.",
+      "image": {
+        "description": "Équipage en uniforme sur un pont",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "citation",
+      "texte": "Sur les 226, 155 sont à louer. Pour les plus gros, comptez :",
+      "citation": "3 M$ la semaine",
+      "source": "Hors carburant et équipage. Une bagatelle.",
+      "image": {
+        "description": "Pont arrière d'un yacht avec piscine",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "texte",
+      "intertitre": "Bref.",
+      "texte": "Le plus grand rassemblement de milliardaires de la planète se fait **chez nous**.\n\nPas à Courchevel. À Saint-Barth.",
+      "image": {
+        "description": "Coucher de soleil sur Gustavia",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "cta",
+      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+    }
+  ]
+}

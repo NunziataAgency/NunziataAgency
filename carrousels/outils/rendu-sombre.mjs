@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// Rendu « éditorial sombre » des carrousels O&C, inspiré de la mise en page d'Aktionnaire :
+// fonds noirs, photos qui se fondent dans le noir, texte blanc avec mots-clés en gras,
+// gros chiffres et citations en italique serif, intertitres (« Dans les faits », « Bref. »),
+// mot-marque ORDER & CHAOS en bas au centre.
+// Usage : node carrousels/outils/rendu-sombre.mjs carrousels/projets/<dossier>
+// Types : couverture (titre, sous_titre = « On t'explique → », etiquette, image)
+//         texte (intertitre, texte, image, fond:"blanc")
+//         citation (texte au-dessus, citation, source, image plein cadre)
+//         cta (titre, texte) : téléphone avec la vraie newsletter
+// Texte : **gras**, ==jaune==, lignes vides = paragraphes, "→ " = puce.
+// image : { src, description, source, annotation, position } ; sans src → encart « PHOTO À AJOUTER ».
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+
+const dossier = resolve(process.argv[2] || '.');
+const data = JSON.parse(readFileSync(join(dossier, 'carrousel.json'), 'utf8'));
+const n = data.slides.length;
+const ECRAN = (() => { const f = new URL('../marque/newsletter-mobile.png', import.meta.url).pathname; return existsSync(f) ? f : null; })();
+
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const insec = s => s.replace(/≈ /g, '≈&nbsp;').replace(/ ≈/g, '&nbsp;≈').replace(/ (?=[$%€»:?!…])/g, '&nbsp;').replace(/« /g, '«&nbsp;').replace(/(\d) (\d{3})/g, '$1&nbsp;$2');
+const inline = s => insec(esc(s)).replace(/==(.+?)==/g, '<em class="j">$1</em>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const paras = s => s ? String(s).split(/\n\s*\n/).map(p => {
+  const t = p.trim();
+  return t.startsWith('→') ? `<p class="puce">${inline(t.replace(/^→\s*/, ''))}</p>` : `<p>${inline(t)}</p>`;
+}).join('') : '';
+
+const MARQUE = `<div class="marque">ORDER &amp; CHAOS</div>`;
+function photo(img, cls = '') {
+  if (!img) return '';
+  const src = img.src && existsSync(join(dossier, img.src)) ? img.src : null;
+  const ann = img.annotation ? `<div class="annot">${esc(img.annotation)} ↓</div>` : '';
+  if (src) return `<div class="photo ${cls}"><img src="${esc(src)}" style="${img.position ? `object-position:${img.position}` : ''}" alt="">${ann}</div>`;
+  return `<div class="photo vide ${cls}">${ann}<div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>${esc(img.description)}</b>${img.source ? `<em>Où la trouver : ${esc(img.source)}</em>` : ''}</div></div>`;
+}
+
+function slide(s) {
+  switch (s.type) {
+    case 'couverture':
+      return `<section class="slide couverture">${photo(s.image, 'plein')}<div class="voile"></div><div class="carre">O<i>&amp;</i>C</div>
+        <div class="bas">${s.etiquette ? `<div class="etiquette">${esc(s.etiquette)}</div>` : ''}<h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre).replace('→', '<span class="fl">→</span>')}</div>` : ''}</div></section>`;
+    case 'texte': {
+      const blanc = s.fond === 'blanc';
+      return `<section class="slide texte${blanc ? ' blanc' : ''}"><div class="txt">${s.intertitre ? `<h2>${inline(s.intertitre)}</h2>` : ''}${paras(s.texte)}</div>
+        ${photo(s.image, blanc ? 'net' : 'fondu')}${MARQUE}</section>`;
+    }
+    case 'citation':
+      return `<section class="slide citation">${photo(s.image, 'plein')}<div class="voile"></div>
+        ${s.texte ? `<div class="txt haut">${paras(s.texte)}</div>` : ''}
+        <div class="cit"><blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
+    case 'cta':
+      return `<section class="slide cta"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
+        <div class="tel"><div class="ecran">${ECRAN ? `<img src="file://${ECRAN}" alt="">` : ''}</div></div>${MARQUE}</section>`;
+  }
+  throw new Error('type inconnu : ' + s.type);
+}
+
+const css = `
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a1a;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#000;color:#fff;margin-bottom:40px}
+b{font-weight:800}
+em.j{font-style:normal;color:#FED730;font-weight:800}
+.txt p{font-size:36px;line-height:1.42;font-weight:400;margin-bottom:30px}
+.txt p:last-child{margin-bottom:0}
+.txt p.puce{padding-left:40px;position:relative}
+.txt p.puce::before{content:'•';position:absolute;left:6px;font-weight:800}
+.txt h2{font-size:48px;font-weight:800;line-height:1.15;margin-bottom:28px}
+.marque{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:20px;letter-spacing:.32em;font-weight:500;color:#fff;z-index:6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* photos */
+.photo{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#111}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.plein{top:0}
+.photo.fondu{height:58%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28%);mask-image:linear-gradient(to bottom,transparent 0,#000 28%)}
+.photo.net{height:52%}
+.vide{background:repeating-linear-gradient(135deg,#1d1d1f 0 26px,#18181a 26px 52px);display:grid;place-items:center}
+.encart{max-width:760px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;border:3px dashed #777;border-radius:16px;padding:30px 40px;color:#ddd;background:rgba(0,0,0,.4)}
+.encart .tag{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.08em;color:#FED730}
+.encart b{font-size:32px;line-height:1.3}
+.encart em{font-size:22px;color:#999}
+.plein .encart{margin-top:-260px}
+.annot{position:absolute;right:120px;top:22%;z-index:4;font-family:Caladea,serif;font-style:italic;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+/* couverture */
+.voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 64%,rgba(0,0,0,.92) 100%);z-index:2}
+.carre{position:absolute;top:56px;right:56px;z-index:3;width:92px;height:92px;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;letter-spacing:.02em}
+.carre i{font-style:normal;color:#FED730}
+.couverture .bas{position:absolute;left:80px;right:80px;bottom:110px;z-index:3}
+.couverture h1{font-size:74px;line-height:1.14;font-weight:800;letter-spacing:-.01em}
+.couverture .sous{margin-top:40px;text-align:right;font-family:Caladea,serif;font-style:italic;font-size:40px}
+.fl{font-family:Inter,sans-serif;font-style:normal}
+.etiquette{display:inline-block;background:#FED730;color:#000;font-weight:800;font-size:28px;letter-spacing:.12em;padding:8px 16px;margin-bottom:28px}
+/* texte */
+.texte .txt{position:relative;z-index:3;padding:96px 90px 0}
+.texte.blanc .txt{background:#fff;color:#111;padding:90px 90px 70px;min-height:48%}
+.texte.blanc{display:flex;flex-direction:column}
+.texte.blanc .photo.net{position:relative;flex:1;height:auto}
+/* citation */
+.citation .txt.haut{position:absolute;top:0;left:0;right:0;z-index:3;padding:96px 90px 0}
+.citation .cit{position:absolute;left:90px;right:90px;bottom:150px;z-index:3}
+.citation blockquote{font-family:Caladea,serif;font-style:italic;font-weight:700;font-size:96px;line-height:1.05}
+.citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
+.citation .voile{background:linear-gradient(180deg,rgba(0,0,0,.75) 0,rgba(0,0,0,.15) 34%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.9) 100%)}
+/* cta */
+.cta .txt{padding:110px 100px 0;text-align:center}
+.cta h2{font-size:62px;margin-bottom:34px}
+.cta .txt p{font-size:34px;color:#ddd}
+.tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-40px;width:400px;height:700px;border-radius:56px;background:#222;padding:14px;box-shadow:0 0 0 2px #444,0 30px 80px rgba(254,215,48,.12)}
+.ecran{width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden}
+.ecran img{width:100%;display:block;padding-top:34px}
+`;
+const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(data.titre)}</title><style>${css}</style></head><body>${data.slides.map((s, i) => slide(s).replace('<section ', `<section id="s${i + 1}" `)).join('\n')}</body></html>`;
+writeFileSync(join(dossier, 'apercu.html'), html);
+
+const { chromium } = require('playwright');
+const nav = await chromium.launch();
+const page = await nav.newPage({ viewport: { width: 1080, height: 1350 } });
+await page.goto('file://' + join(dossier, 'apercu.html'));
+await page.evaluate(() => document.fonts.ready);
+const alertes = await page.evaluate(() => [...document.querySelectorAll('.slide')].flatMap((sl, i) => {
+  const out = []; const r = sl.getBoundingClientRect();
+  const t = sl.querySelector('.texte .txt'), ph = sl.querySelector('.texte .photo');
+  if (t && ph && t.getBoundingClientRect().bottom > ph.getBoundingClientRect().top + ph.getBoundingClientRect().height * 0.3) out.push(`slide ${i + 1} : texte trop long, il mange la photo`);
+  const tel = sl.querySelector('.tel'), ct = sl.querySelector('.cta .txt');
+  if (tel && ct && ct.getBoundingClientRect().bottom > tel.getBoundingClientRect().top - 20) out.push(`slide ${i + 1} : texte qui touche le téléphone`);
+  const c = sl.querySelector('.cit'), h = sl.querySelector('.citation .txt.haut');
+  if (c && h && h.getBoundingClientRect().bottom > c.getBoundingClientRect().top - 30) out.push(`slide ${i + 1} : texte qui touche la citation`);
+  sl.querySelectorAll('.bas,.cit').forEach(e => { if (e.getBoundingClientRect().top < r.top + 160) out.push(`slide ${i + 1} : titre trop long`); });
+  return out;
+}));
+const exp = join(dossier, 'export'); mkdirSync(exp, { recursive: true });
+for (let i = 1; i <= n; i++) await page.locator(`#s${i}`).screenshot({ path: join(exp, `slide-${String(i).padStart(2, '0')}.png`) });
+const cols = Math.min(5, n), lig = Math.ceil(n / cols), w = 324, h = 405, g = 20;
+await page.setViewportSize({ width: cols * w + (cols + 1) * g, height: lig * h + (lig + 1) * g });
+await page.setContent(`<body style="margin:0;background:#1a1a1a;padding:${g}px;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:${g}px">${Array.from({ length: n }, (_, i) => `<img src="file://${join(exp, `slide-${String(i + 1).padStart(2, '0')}.png`)}" style="width:${w}px;height:${h}px">`).join('')}</body>`);
+await page.waitForTimeout(400);
+await page.screenshot({ path: join(exp, 'planche.png') });
+await nav.close();
+console.log(`✔ ${n} slides → ${exp}`);
+console.log(alertes.length ? '⚠ ' + alertes.join('\n⚠ ') : '✔ Aucun débordement');

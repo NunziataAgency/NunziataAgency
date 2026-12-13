@@ -1,0 +1,66 @@
+{
+  "titre": "Style sombre · Modèle 2 · Les 5 news de la semaine (7-13 décembre)",
+  "source": "Newsletters O&C du 8 et du 11 décembre 2026.",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Les 5 news business & tech à retenir cette semaine",
+      "sous_titre": "Du 7 au 13 décembre →",
+      "image": {
+        "description": "Elon Musk, plein cadre",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte",
+      "intertitre": "1. Le Bitcoin plonge",
+      "texte": "Après une alerte de la NSA sur la cryptographie, il perd **plus d'un quart de sa valeur en 3 jours** et passe sous les 41 000 $.\n\nSon record : 126 000 $, en octobre 2025.",
+      "image": {
+        "description": "Pièce de Bitcoin",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "texte",
+      "intertitre": "2. Tesla et SpaceX, c'est fini",
+      "texte": "Le projet de fusion pesait **3 400 milliards de dollars**, 10 fois le précédent record.\n\nTesla avait pris 19 % sur la rumeur. Tout reperdu en une séance.",
+      "image": {
+        "description": "Elon Musk sur scène",
+        "source": "photo de presse",
+        "annotation": "Elon Musk, des deux côtés de la table"
+      }
+    },
+    {
+      "type": "texte",
+      "intertitre": "3. Claude résout un mystère de 1859",
+      "texte": "L'hypothèse de Riemann, l'un des plus grands problèmes des maths, a été démontrée **par un chercheur d'Anthropic avec Claude**, en 40 jours.",
+      "image": {
+        "description": "Tableau noir couvert d'équations",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "texte",
+      "intertitre": "4. Saint-Barth, le repaire des milliardaires",
+      "texte": "Le 31 décembre dernier, **226 superyachts** mouillaient autour de l'île, contre 170 un an plus tôt.\n\nLes plus gros se louent 3 M$ la semaine.",
+      "image": {
+        "description": "Port de Gustavia plein de yachts",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte",
+      "intertitre": "5. L'IA divise",
+      "texte": "Seuls **17 %** des gens veulent l'accélérer. **60 %** préfèreraient la freiner.\n\nEt toi, tu es dans quel camp ?",
+      "image": {
+        "description": "Foule devant un écran géant",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "cta",
+      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+    }
+  ]
+}

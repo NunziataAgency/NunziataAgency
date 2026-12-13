@@ -1,0 +1,29 @@
+{
+  "titre": "Style sombre · Modèle 4 · Tesla et SpaceX abandonnent",
+  "source": "Newsletter O&C du 11 décembre 2026, sujet 2/.",
+  "slides": [
+    {
+      "type": "couverture",
+      "etiquette": "BREAKING",
+      "titre": "Tesla et SpaceX ne fusionneront pas",
+      "sous_titre": "On t'explique →",
+      "image": {
+        "description": "Elon Musk, l'air contrarié",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte",
+      "texte": "Le projet pesait **3 400 milliards de dollars**, près de 10 fois le précédent record.\n\nMusk a été **écarté des négociations** pour éviter le conflit d'intérêts.\n\nSur la rumeur, Tesla avait pris **19 %**. Tout reperdu en une séance.",
+      "image": {
+        "description": "Une Tesla et une fusée SpaceX",
+        "source": "photos de presse"
+      }
+    },
+    {
+      "type": "cta",
+      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+    }
+  ]
+}
