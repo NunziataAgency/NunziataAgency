@@ -19,10 +19,14 @@ const require = createRequire(import.meta.url);
 const dossier = resolve(process.argv[2] || '.');
 const data = JSON.parse(readFileSync(join(dossier, 'carrousel.json'), 'utf8'));
 const n = data.slides.length;
-const ECRAN = (() => { const f = new URL('../marque/newsletter-mobile.png', import.meta.url).pathname; return existsSync(f) ? f : null; })();
+const BANNIERE = (() => { const f = new URL('../marque/banniere-metro.png', import.meta.url).pathname; return existsSync(f) ? f : null; })();
+// écran du téléphone : bannière de la newsletter, titre d'article lisible, puis lignes de texte illisibles
+const ligne = w => `<div class="l" style="width:${w}%"></div>`;
+const puce = ws => `<div class="pu"><i></i><div>${ws.map(ligne).join('')}</div></div>`;
+const ecran = une => `${BANNIERE ? `<img class="ban" src="file://${BANNIERE}" alt="">` : ''}<div class="nl-t">${esc(une || '1/ Le business le plus scandaleux d\'Internet')}</div>${puce([100, 96, 100, 62])}${puce([100, 92, 70])}${puce([98, 100, 88, 45])}${puce([100, 80])}`;
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const insec = s => s.replace(/≈ /g, '≈&nbsp;').replace(/ ≈/g, '&nbsp;≈').replace(/ (?=[$%€»:?!…])/g, '&nbsp;').replace(/« /g, '«&nbsp;').replace(/(\d) (\d{3})/g, '$1&nbsp;$2');
+const insec = s => s.replace(/ &amp; /g, '&nbsp;&amp;&nbsp;').replace(/≈ /g, '≈&nbsp;').replace(/ ≈/g, '&nbsp;≈').replace(/ (?=[$%€»:?!…])/g, '&nbsp;').replace(/« /g, '«&nbsp;').replace(/(\d) (\d{3})/g, '$1&nbsp;$2');
 const inline = s => insec(esc(s)).replace(/==(.+?)==/g, '<em class="j">$1</em>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 const paras = s => s ? String(s).split(/\n\s*\n/).map(p => {
   const t = p.trim();
@@ -53,7 +57,7 @@ function slide(s) {
         <div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
     case 'cta':
       return `<section class="slide cta${(s.fond || 'blanc') === 'blanc' ? ' blanc' : ''}"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
-        <div class="tel"><div class="ecran">${ECRAN ? `<img src="file://${ECRAN}" alt="">` : ''}</div></div></section>`;
+        <div class="tel"><div class="ecran">${ecran(s.une)}</div></div></section>`;
   }
   throw new Error('type inconnu : ' + s.type);
 }
@@ -121,7 +125,13 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .cta .txt p{font-size:34px;color:#ddd}
 .tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-40px;width:400px;height:700px;border-radius:56px;background:#222;padding:14px;box-shadow:0 0 0 2px #444,0 30px 80px rgba(254,215,48,.12)}
 .ecran{width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden}
-.ecran img{width:100%;display:block;padding-top:34px}
+.ecran{padding:46px 22px 0}
+.ecran .ban{width:100%;display:block}
+.nl-t{font-family:'Instrument Sans',Inter,sans-serif;font-weight:700;font-size:23px;line-height:1.3;color:#030712;margin:22px 0 14px}
+.pu{display:flex;gap:10px;margin-bottom:14px}
+.pu i{flex:none;width:6px;height:6px;border-radius:50%;background:#030712;margin-top:5px}
+.pu div{flex:1}
+.l{height:10px;background:#D9D9DE;border-radius:5px;margin-bottom:8px}
 `;
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(data.titre)}</title><style>${css}</style></head><body>${data.slides.map((s, i) => slide(s).replace('<section ', `<section id="s${i + 1}" `)).join('\n')}</body></html>`;
 writeFileSync(join(dossier, 'apercu.html'), html);

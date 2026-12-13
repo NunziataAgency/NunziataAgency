@@ -60,8 +60,9 @@
     },
     {
       "type": "cta",
-      "titre": "Rejoignez les ==11 000 lecteurs== d'Order & Chaos",
-      "texte": "Nos **rapports stratégiques en business & IA**, sélectionnés et décryptés par nos soins. Chaque mardi et vendredi, 5 min de lecture.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien."
+      "titre": "Recevez nos ==rapports stratégiques== en business & IA",
+      "texte": "Gratuitement, chaque mardi et vendredi.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.",
+      "une": "4/ Les milliardaires se ruent sur la France pour fêter le réveillon"
     }
   ],
   "fond_defaut": "blanc"
