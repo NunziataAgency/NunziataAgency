@@ -66,12 +66,9 @@
     },
     {
       "type": "cta",
-      "texte": "Nos **rapports stratégiques** décryptent ce qui se passe vraiment. Déjà **11 000 lecteurs**… et vous ?",
+      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès.",
       "une": "2/ Tesla et SpaceX ont rompu",
-      "etiquette": "Gratuit · mardi & vendredi",
-      "titre": "Le business et l'IA, ==sans langue de bois==",
-      "bouton": "💬 Commentez « CHAOS »",
-      "sous_bouton": "et on vous envoie le lien en message"
+      "titre": "Prends un coup d'avance en ==Business & IA=="
     }
   ],
   "fond_defaut": "blanc"
