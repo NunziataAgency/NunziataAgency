@@ -10,7 +10,10 @@
       "rubrique": "Du 7 au 13 décembre",
       "titre": "Les 5 news ==business & tech== de la semaine",
       "sous_titre": "Ce que tu as raté pendant que tu bossais.",
-      "image": {"description": "Elon Musk en noir & blanc (la semaine Tesla / SpaceX)", "source": "photo de presse"}
+      "image": {
+        "description": "Elon Musk en noir & blanc (la semaine Tesla / SpaceX)",
+        "source": "photo de presse"
+      }
     },
     {
       "type": "point",
@@ -18,7 +21,10 @@
       "rubrique": "Crypto",
       "titre": "Le Bitcoin passe sous ==41 000 $==",
       "texte": "Après une alerte de la NSA sur la cryptographie, il perd plus d'un quart de sa valeur en 3 jours. Son record : **126 000 $** en octobre 2025.",
-      "image": {"description": "Pièce de Bitcoin ou courbe du cours en chute", "source": "banque d'images ou capture TradingView"}
+      "image": {
+        "description": "Pièce de Bitcoin ou courbe du cours en chute",
+        "source": "banque d'images ou capture TradingView"
+      }
     },
     {
       "type": "point",
@@ -26,7 +32,10 @@
       "rubrique": "Business",
       "titre": "Tesla et SpaceX ==ne fusionneront pas==",
       "texte": "Le deal le plus gros de l'histoire, environ **3 400 Md$**, est tombé à l'eau le 7 décembre. Tesla avait pris +19 % sur la rumeur. Effacés en une séance.",
-      "image": {"description": "Une Tesla et une fusée SpaceX côte à côte", "source": "photos de presse"}
+      "image": {
+        "description": "Une Tesla et une fusée SpaceX côte à côte",
+        "source": "photos de presse"
+      }
     },
     {
       "type": "point",
@@ -34,7 +43,10 @@
       "rubrique": "IA",
       "titre": "Claude résout ==un mystère de 1859==",
       "texte": "L'hypothèse de Riemann, l'un des plus grands problèmes des maths, démontrée par un chercheur d'Anthropic avec Claude. En **40 jours**.",
-      "image": {"description": "Tableau noir couvert d'équations", "source": "banque d'images"}
+      "image": {
+        "description": "Tableau noir couvert d'équations",
+        "source": "banque d'images"
+      }
     },
     {
       "type": "point",
@@ -42,7 +54,10 @@
       "rubrique": "Argent",
       "titre": "Saint-Barth, ==226 superyachts== au Nouvel An",
       "texte": "Contre 170 un an plus tôt. Les plus gros se louent **3 M$ la semaine**. Une bagatelle.",
-      "image": {"description": "Port de Gustavia rempli de yachts", "source": "photo de presse ou Instagram (avec crédit)"}
+      "image": {
+        "description": "Port de Gustavia rempli de yachts",
+        "source": "photo de presse ou Instagram (avec crédit)"
+      }
     },
     {
       "type": "point",
@@ -50,13 +65,15 @@
       "rubrique": "Société",
       "titre": "Seuls ==17 %== veulent accélérer l'IA",
       "texte": "**60 %** préfèrent ralentir. Et toi, tu es dans quel camp ? Dis-le en commentaire.",
-      "image": {"description": "Foule de dos regardant un écran géant", "source": "banque d'images"}
+      "image": {
+        "description": "Foule de dos regardant un écran géant",
+        "source": "banque d'images"
+      }
     },
     {
       "type": "cta",
-      "titre": "Commente ==« CHAOS »==",
-      "texte": "Et reçois chaque news en version longue. 5 min, mardi et vendredi.",
-      "une": "Tesla et SpaceX abandonnent"
+      "titre": "Rejoins les ==11 000 lecteurs==",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. Gratuit, en 5 min.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
     }
   ]
 }

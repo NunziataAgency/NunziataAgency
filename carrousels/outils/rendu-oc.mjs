@@ -43,6 +43,7 @@ function coulures(W, H, nb, graine = 7, x0 = 0, x1 = W) {
   return `<svg class="coulures" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="#FED730"/></svg>`;
 }
 
+const ECRAN = (() => { const f = new URL('../marque/newsletter-mobile.png', import.meta.url).pathname; return existsSync(f) ? f : null; })();
 const LOGO = `<span class="logo">ORDER <i>&amp;</i> CHAOS</span>`;
 const haut = (droite, gauche = '') => `<header class="haut">${LOGO}${gauche ? `<span class="mono milieu">${esc(gauche)}</span>` : ''}<span class="mono">${esc(droite)}</span></header>`;
 const pos = i => `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
@@ -92,9 +93,7 @@ function slide(s, i) {
     case 'cta':
       return `<section class="slide cta">${haut(pos(i))}
         <div class="corps"><h2>${inline(s.titre)}</h2><div class="txt">${paras(s.texte)}</div></div>
-        <div class="tel"><div class="ecran"><div class="nl-tete">ORDER <i>&amp;</i> CHAOS</div>${coulures(270, 60, 6, 9, 10, 250)}
-          <div class="nl-date">Mardi · 5 min de lecture</div><div class="nl-t">${esc(s.une || 'Le rapport stratégique de la semaine')}</div>
-          ${'<div class="l"></div>'.repeat(3)}<div class="l c"></div><div class="nl-s">1/ LE SIGNAL DE LA SEMAINE</div>${'<div class="l"></div>'.repeat(3)}<div class="l c"></div></div></div>
+        <div class="tel"><div class="ecran">${ECRAN ? `<img src="file://${ECRAN}" alt="">` : `<div class="nl-tete">ORDER <i>&amp;</i> CHAOS</div>`}</div></div>
         ${pied(i, true)}</section>`;
   }
   throw new Error('type inconnu : ' + s.type);
@@ -185,11 +184,11 @@ h1 mark,h2 mark{padding:0 .1em;background:linear-gradient(transparent 13%,${J} 1
 /* cta */
 .cta{background:${J}}
 .cta .corps{flex:none;padding:56px 72px 0;text-align:center}
-.cta h2{font-size:118px;margin-bottom:28px}
+.cta h2{font-size:100px;margin-bottom:24px}
 .cta h2 mark{color:${J}}
-.cta .txt p{font-size:34px;font-weight:600}
-.tel{margin:40px auto 0;width:330px;flex:1;min-height:0;border-radius:52px 52px 0 0;background:${N};padding:16px 16px 0;box-shadow:16px 0 0 rgba(0,0,0,.15)}
-.ecran{width:100%;height:100%;border-radius:38px 38px 0 0;background:#fff;padding:46px 26px;overflow:hidden;position:relative}
+.cta .txt p{font-size:34px;font-weight:500}
+.tel{margin:44px auto 0;width:400px;flex:1;min-height:0;border-radius:52px 52px 0 0;background:${N};padding:16px 16px 0;box-shadow:16px 0 0 rgba(0,0,0,.15)}
+.ecran{width:100%;height:100%;border-radius:38px 38px 0 0;background:#fff;overflow:hidden;position:relative}\n.ecran img{width:100%;display:block;padding-top:30px}
 .ecran .coulures{position:absolute;left:30px;top:84px;width:270px;height:60px}
 .nl-tete{font-family:Anton,Impact,sans-serif;font-size:32px;text-align:center;padding-bottom:6px;border-bottom:3px solid ${N}}
 .nl-date{font-size:15px;color:#888;text-align:center;margin:40px 0 18px}
