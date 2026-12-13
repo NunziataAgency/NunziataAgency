@@ -1,0 +1,18 @@
+{
+  "titre": "Test 1 · Carte d'actu statique · Bitcoin sous les 41 000 $",
+  "source": "Newsletter O&C du 8 décembre 2026, sujet 2/. À publier dans l'heure sur une grosse actu.",
+  "fond_defaut": "blanc",
+  "legende": "Le Bitcoin passe sous les 41 000 $ 📉\n\nL'alerte : vos connexions, vos paiements et vos bitcoins sont protégés par des « courbes elliptiques », un problème mathématique censé être impossible à résoudre. Sauf que le 2 décembre, la NSA annonce que des labos d'IA ont trouvé des raccourcis pour le résoudre. Lesquels ? C'est top secret !\n\nUne pensée affectueuse aux crypto bros : le Bitcoin repose sur les mêmes courbes elliptiques. Et pour changer de chiffrement, il doit trouver un consensus dans toute sa communauté. Ça peut prendre des années.\n\nÇa décroche fort : 30 % des bitcoins ont déjà leur clé exposée. Résultat, plus d'un quart de sa valeur perdu en trois jours, loin de son record de 126 000 $ en octobre 2025.\n\n👉 Nos rapports stratégiques en business & IA, gratuitement chaque mardi et vendredi : commentez « CHAOS ».",
+  "slides": [
+    {
+      "type": "couverture",
+      "etiquette": "BREAKING",
+      "titre": "Le Bitcoin passe sous les 41 000 $ après une alerte de la NSA",
+      "sous_titre": "Explications en légende ↓",
+      "image": {
+        "description": "Pièce de Bitcoin fissurée ou trader devant un écran rouge",
+        "source": "banque d'images ou photo de presse"
+      }
+    }
+  ]
+}

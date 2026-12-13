@@ -46,7 +46,7 @@ function slide(s) {
   switch (s.type) {
     case 'couverture':
       return `<section class="slide couverture">${photo(s.image, 'plein')}<div class="voile"></div><div class="carre">O<i>&amp;</i>C</div>
-        <div class="bas">${s.etiquette ? `<div class="etiquette">${esc(s.etiquette)}</div>` : ''}<h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre).replace('→', '<span class="fl">→</span>')}</div>` : ''}</div></section>`;
+        <div class="bas">${s.etiquette ? `<div class="etiquette">${esc(s.etiquette)}</div>` : ''}<h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre).replace(/([→↓])/g, '<span class="fl">$1</span>')}</div>` : ''}</div></section>`;
     case 'texte': {
       const blanc = (s.fond || data.fond_defaut || 'noir') === 'blanc';
       return `<section class="slide texte${blanc ? ' blanc' : ''}"><div class="txt">${s.intertitre ? `<h2>${inline(s.intertitre)}</h2>` : ''}${paras(s.texte)}</div>
