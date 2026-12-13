@@ -79,7 +79,10 @@
     {
       "type": "cta",
       "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n👉 **Lien en bio** pour y avoir accès.",
-      "une": "1/ Le business le plus scandaleux d'Internet",
+      "une": [
+        "1/ Qui gagne vraiment la guerre de l'IA ?",
+        "2/ Le business le plus scandaleux d'Internet"
+      ],
       "titre": "Prends un coup d'avance en ==Business & IA=="
     }
   ],

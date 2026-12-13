@@ -23,7 +23,12 @@ const BANNIERE = (() => { const f = new URL('../marque/banniere-metro.png', impo
 // écran du téléphone : bannière de la newsletter, titre d'article lisible, puis lignes de texte illisibles
 const ligne = w => `<div class="l" style="width:${w}%"></div>`;
 const puce = ws => `<div class="pu"><i></i><div>${ws.map(ligne).join('')}</div></div>`;
-const ecran = une => `${BANNIERE ? `<img class="ban" src="file://${BANNIERE}" alt="">` : ''}<div class="nl-t">${esc(une || '1/ Le business le plus scandaleux d\'Internet')}</div>${puce([100, 96, 100, 62])}${puce([100, 92, 70])}${puce([98, 100, 88, 45])}${puce([100, 80])}`;
+const ecran = une => {
+  // une : un titre ou une liste de titres d'articles ("1/ …", "2/ …"), chacun suivi de lignes illisibles
+  const titres = Array.isArray(une) ? une : [une || '1/ Le business le plus scandaleux d\'Internet'];
+  const blocs = [[[100, 96, 100, 62], [100, 92, 70]], [[98, 100, 88, 45], [100, 80]]];
+  return `${BANNIERE ? `<img class="ban" src="file://${BANNIERE}" alt="">` : ''}` + titres.map((t, i) => `<div class="nl-t">${esc(t)}</div>${(titres.length > 1 ? blocs[i % 2] : [...blocs[0], ...blocs[1]]).map(puce).join('')}`).join('');
+};
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const insec = s => s.replace(/ &amp; /g, '&nbsp;&amp;&nbsp;').replace(/≈ /g, '≈&nbsp;').replace(/ ≈/g, '&nbsp;≈').replace(/ (?=[$%€»:?!…])/g, '&nbsp;').replace(/« /g, '«&nbsp;').replace(/(\d) (\d{3})/g, '$1&nbsp;$2');

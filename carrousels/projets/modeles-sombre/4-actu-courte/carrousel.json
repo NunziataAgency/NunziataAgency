@@ -25,7 +25,10 @@
     {
       "type": "cta",
       "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès.",
-      "une": "2/ Tesla et SpaceX ont rompu",
+      "une": [
+        "1/ Qui gagne vraiment la guerre de l'IA ?",
+        "2/ Le business le plus scandaleux d'Internet"
+      ],
       "titre": "Prends un coup d'avance en ==Business & IA=="
     }
   ],
