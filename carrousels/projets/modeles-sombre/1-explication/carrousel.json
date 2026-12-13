@@ -22,7 +22,6 @@
     },
     {
       "type": "texte",
-      "fond": "blanc",
       "intertitre": "Dans les faits",
       "texte": "Effacer sa réputation est devenu **un vrai métier**.\n\nL'e-réputation pèse aujourd'hui environ **7 milliards**.",
       "image": {
@@ -65,7 +64,8 @@
       "image": {
         "description": "Portrait de Machiavel (tableau)",
         "source": "domaine public"
-      }
+      },
+      "fond": "noir"
     },
     {
       "type": "citation",
@@ -88,7 +88,8 @@
     {
       "type": "cta",
       "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
-      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+      "texte": "Nos **rapports stratégiques en business & IA**, chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
     }
-  ]
+  ],
+  "fond_defaut": "blanc"
 }

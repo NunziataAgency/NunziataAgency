@@ -37,7 +37,8 @@
       "image": {
         "description": "Tableau noir couvert d'équations",
         "source": "banque d'images"
-      }
+      },
+      "fond": "noir"
     },
     {
       "type": "texte",
@@ -60,7 +61,8 @@
     {
       "type": "cta",
       "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
-      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+      "texte": "Nos **rapports stratégiques en business & IA**, chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
     }
-  ]
+  ],
+  "fond_defaut": "blanc"
 }

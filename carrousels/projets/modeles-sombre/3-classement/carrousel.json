@@ -41,7 +41,6 @@
     },
     {
       "type": "texte",
-      "fond": "blanc",
       "intertitre": "Dans le détail",
       "texte": "Une vingtaine de ces bateaux valent **plus de 200 M$ pièce**.\n\nEt le port de Gustavia comptait **3 384 marins** pour seulement 1 810 passagers.",
       "image": {
@@ -66,12 +65,14 @@
       "image": {
         "description": "Coucher de soleil sur Gustavia",
         "source": "photo de presse"
-      }
+      },
+      "fond": "noir"
     },
     {
       "type": "cta",
       "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
-      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+      "texte": "Nos **rapports stratégiques en business & IA**, chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
     }
-  ]
+  ],
+  "fond_defaut": "blanc"
 }

@@ -7,7 +7,8 @@
 // Types : couverture (titre, sous_titre = « On t'explique → », etiquette, image)
 //         texte (intertitre, texte, image, fond:"blanc")
 //         citation (texte au-dessus, citation, source, image plein cadre)
-//         cta (titre, texte) : téléphone avec la vraie newsletter
+//         cta (titre, texte, fond : blanc par défaut) : téléphone avec la vraie newsletter
+// data.fond_defaut:"blanc" → les slides texte sont blanches sauf fond:"noir"
 // Texte : **gras**, ==jaune==, lignes vides = paragraphes, "→ " = puce.
 // image : { src, description, source, annotation, position } ; sans src → encart « PHOTO À AJOUTER ».
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -43,7 +44,7 @@ function slide(s) {
       return `<section class="slide couverture">${photo(s.image, 'plein')}<div class="voile"></div><div class="carre">O<i>&amp;</i>C</div>
         <div class="bas">${s.etiquette ? `<div class="etiquette">${esc(s.etiquette)}</div>` : ''}<h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre).replace('→', '<span class="fl">→</span>')}</div>` : ''}</div></section>`;
     case 'texte': {
-      const blanc = s.fond === 'blanc';
+      const blanc = (s.fond || data.fond_defaut || 'noir') === 'blanc';
       return `<section class="slide texte${blanc ? ' blanc' : ''}"><div class="txt">${s.intertitre ? `<h2>${inline(s.intertitre)}</h2>` : ''}${paras(s.texte)}</div>
         ${photo(s.image, blanc ? 'net' : 'fondu')}${MARQUE}</section>`;
     }
@@ -52,7 +53,7 @@ function slide(s) {
         ${s.texte ? `<div class="txt haut">${paras(s.texte)}</div>` : ''}
         <div class="cit"><blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
     case 'cta':
-      return `<section class="slide cta"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
+      return `<section class="slide cta${(s.fond || 'blanc') === 'blanc' ? ' blanc' : ''}"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
         <div class="tel"><div class="ecran">${ECRAN ? `<img src="file://${ECRAN}" alt="">` : ''}</div></div>${MARQUE}</section>`;
   }
   throw new Error('type inconnu : ' + s.type);
@@ -81,6 +82,12 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .encart .tag{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.08em;color:#FED730}
 .encart b{font-size:32px;line-height:1.3}
 .encart em{font-size:22px;color:#999}
+.blanc .vide{background:repeating-linear-gradient(135deg,#ECECEE 0 26px,#E4E4E7 26px 52px)}
+.blanc .encart{color:#222;border-color:#999;background:rgba(255,255,255,.8)}
+.blanc .encart em{color:#666}
+.blanc .encart .tag{color:#111}
+.blanc .annot{color:#111;text-shadow:none}
+.blanc .marque{color:#111;text-shadow:none}
 .plein .encart{margin-top:-260px}
 .annot{position:absolute;right:120px;top:22%;z-index:4;font-family:Caladea,serif;font-style:italic;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 /* couverture */
@@ -104,6 +111,11 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
 .citation .voile{background:linear-gradient(180deg,rgba(0,0,0,.75) 0,rgba(0,0,0,.15) 34%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.9) 100%)}
 /* cta */
+.cta.blanc{background:#fff;color:#111}
+.cta.blanc .txt p{color:#333}
+.cta.blanc em.j{color:#111;background:linear-gradient(transparent 55%,#FED730 55%)}
+.cta.blanc .tel{background:#111;box-shadow:0 30px 70px rgba(0,0,0,.22)}
+.cta.blanc .marque{color:#111;text-shadow:none}
 .cta .txt{padding:110px 100px 0;text-align:center}
 .cta h2{font-size:62px;margin-bottom:34px}
 .cta .txt p{font-size:34px;color:#ddd}
