@@ -61,7 +61,7 @@ function slide(s) {
         <div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
     case 'cta':
       const blancCta = (s.fond || 'blanc') === 'blanc', logoCta = blancCta ? LOGO_N : LOGO_B;
-      return `<section class="slide cta${blancCta ? ' blanc' : ''}"><div class="txt">${logoCta ? `<img class="logo-cta" src="${logoCta}" alt="Order &amp; Chaos">` : ''}<h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
+      return `<section class="slide cta${blancCta ? ' blanc' : ''}"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
         <div class="tel"><div class="ecran">${ecran(s.une)}</div></div></section>`;
   }
   throw new Error('type inconnu : ' + s.type);
