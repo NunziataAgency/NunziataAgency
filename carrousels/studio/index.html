@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio carrousel</title>
+<meta name="claude:search" content="Studio pour monter des carrousels Instagram 1080×1350 : on choisit une slide, on modifie titres et textes en direct, on colle ou glisse une photo, on la recadre, puis on exporte les slides en PNG ou en zip. Interface sombre avec une pellicule de slides à gauche, un grand aperçu au centre et un panneau de réglages à droite. Éditeur de carrousel, outil de mise en page pour posts Instagram.">
+<style>
+@font-face{font-family:Inter;src:url(f/inter.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:Inter;src:url(f/inter-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:block}
+@font-face{font-family:Caladea;src:url(f/caladea-400i.woff2) format('woff2');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:Caladea;src:url(f/caladea-700i.woff2) format('woff2');font-weight:700;font-style:italic;font-display:block}
+@font-face{font-family:'Instrument Sans';src:url(f/instrument-700.woff2) format('woff2');font-weight:700;font-display:block}
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#111);--pan:light-dark(#fff,#1b1b1b);--ink:light-dark(#151515,#eee);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdad4,#2c2c2c);--fld:light-dark(#f6f5f2,#232323);--j:#FED730}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:9px 14px;min-height:40px}
+button:hover{border-color:var(--mut)}
+button.p{background:var(--j);color:#111;border-color:var(--j);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--j);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px;background:#0b0b0b;color:#fff;border-bottom:3px solid var(--j)}
+header h1{font-size:19px;margin:0 12px 0 0;font-weight:800;letter-spacing:-.01em}
+header h1 i{font-style:normal;color:var(--j)}
+header select{background:#1f1f1f;color:#fff;border:1px solid #3a3a3a;border-radius:10px;padding:8px 10px;min-height:40px;max-width:340px}
+header button{background:#1f1f1f;color:#fff;border-color:#3a3a3a}
+header .sp{flex:1}
+#etat{font-size:13px;color:#aaa}
+main{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:0;height:calc(100vh - 67px)}
+#films{overflow-y:auto;padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.th{position:relative;width:162px;height:202.5px;border-radius:8px;overflow:hidden;cursor:pointer;outline:3px solid transparent;flex:none;background:#000}
+.th.on{outline-color:var(--j)}
+.th .sc{transform:scale(.15);transform-origin:0 0;width:1080px;height:1350px;pointer-events:none}
+.th b{position:absolute;left:6px;top:6px;background:#000c;color:#fff;font-size:12px;padding:1px 7px;border-radius:6px;z-index:9}
+.th em{position:absolute;right:6px;top:6px;background:var(--j);color:#111;font-size:11px;font-style:normal;font-weight:700;padding:1px 6px;border-radius:6px;z-index:9}
+#ajout{display:flex;flex-direction:column;gap:6px;width:162px}
+#ajout select{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--pan);min-height:40px}
+#stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px;gap:12px;overflow:auto}
+#cadre{position:relative;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 18px 50px #0004}
+#cadre .sc{transform-origin:0 0;width:1080px;height:1350px}
+#cadre.drop{outline:4px dashed var(--j);outline-offset:4px}
+#bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#alerte{font-size:14px;color:#b45309;min-height:20px;text-align:center}
+#panel{overflow-y:auto;padding:16px 18px 40px;border-left:1px solid var(--line);background:var(--pan)}
+#panel h2{font-size:16px;margin:4px 0 10px}
+#panel h3{font-size:13px;margin:22px 0 8px;color:var(--mut);font-weight:700}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input[type=text],textarea,select.f{width:100%;border:1px solid var(--line);background:var(--fld);border-radius:10px;padding:10px 12px;font-size:16px}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+.aide{font-size:12.5px;color:var(--mut);margin-top:6px}
+.aide code{background:var(--fld);padding:1px 5px;border-radius:4px}
+.rang{display:flex;gap:8px;flex-wrap:wrap}
+.rang button{flex:1 1 auto}
+#zone{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;background:var(--fld)}
+#zone.drop{border-color:var(--j);background:light-dark(#fff8d6,#2a2610)}
+#zone b{display:block;font-size:15px;color:var(--ink)}
+#zone span{font-size:13px;color:var(--mut)}
+.liens{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.liens a{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--pan)}
+.liens a:hover{border-color:var(--j)}
+input[type=range]{width:100%;accent-color:#d4a900}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:10px}
+.chk input{width:20px;height:20px;accent-color:#d4a900}
+.cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.cands button{padding:0;border:3px solid transparent;border-radius:8px;overflow:hidden;aspect-ratio:4/5;min-height:0;background:#000}
+.cands button.on{border-color:var(--j)}
+.cands img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
+.cands.couleur img{filter:none}
+#ia{background:light-dark(#fffbe6,#1f1c0d);border:1px solid light-dark(#f1df8a,#4a4220);border-radius:14px;padding:12px 12px 14px;margin-bottom:6px}
+#ia h2{margin:0 0 8px;font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.seg button{flex:1;border:0;border-radius:0;min-height:38px;background:var(--pan);font-size:14px}
+.seg button.on{background:#111;color:var(--j);font-weight:700}
+#iaq{min-height:70px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:20px}
+#iaout{font-size:13px;color:var(--mut);margin-top:8px;white-space:pre-wrap;max-height:120px;overflow:auto}
+#nav{display:flex;align-items:center;gap:8px}
+#nav span{font-size:14px;color:var(--mut);min-width:90px;text-align:center}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.on{display:flex}
+#modal div{background:var(--pan);border-radius:14px;padding:20px;width:min(720px,100%)}
+#modal textarea{min-height:300px;font-family:ui-monospace,monospace;font-size:13px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;border-left:4px solid var(--j);opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90vw}
+#toast.on{opacity:1}
+#off{position:fixed;left:-30000px;top:0}
+.vide-etat{padding:40px;text-align:center;color:var(--mut)}
+@media(max-width:1100px){main{grid-template-columns:150px minmax(0,1fr);height:auto}#panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.th{width:120px;height:150px}.th .sc{transform:scale(.1111)}#ajout{width:120px}}
+@media(max-width:640px){main{grid-template-columns:1fr}#films{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* ===== slides (rendu O&C, 1080×1350) ===== */
+.sl{width:1080px;height:1350px;position:relative;overflow:hidden;background:#000;color:#fff;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;line-height:normal;text-align:left}
+.sl *{margin:0;padding:0;box-sizing:border-box}
+.sl b{font-weight:800}
+.sl em.j{font-style:normal;color:#FED730;font-weight:800}
+.sl .txt p{font-size:36px;line-height:1.42;font-weight:400;margin-bottom:30px}
+.sl .txt p:last-child{margin-bottom:0}
+.sl .txt p.puce{padding-left:40px;position:relative}
+.sl .txt p.puce::before{content:'•';position:absolute;left:6px;font-weight:800}
+.sl .txt h2{font-size:48px;font-weight:800;line-height:1.15;margin-bottom:28px}
+.sl img.marque{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;height:54px;z-index:6;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.sl .logo-couv{position:absolute;top:52px;right:56px;z-index:3;height:84px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.5))}
+.sl .credit{position:absolute;left:24px;bottom:14px;z-index:5;font-size:15px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.8);max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl .plein .credit{bottom:auto;top:18px}
+.sl .photo{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#111}
+.sl .photo .ph{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.sl .photo.plein{top:0}
+.sl .photo.fondu{height:58%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28%);mask-image:linear-gradient(to bottom,transparent 0,#000 28%)}
+.sl .photo.net{height:52%}
+.sl .vide{background:repeating-linear-gradient(135deg,#1d1d1f 0 26px,#18181a 26px 52px);display:grid;place-items:center}
+.sl .encart{max-width:760px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;border:3px dashed #777;border-radius:16px;padding:30px 40px;color:#ddd;background:rgba(0,0,0,.4)}
+.sl .encart .tag{font-size:22px;letter-spacing:.08em;color:#FED730;font-weight:700}
+.sl .encart b{font-size:32px;line-height:1.3}
+.sl .encart em{font-size:22px;color:#999}
+.sl.blanc .vide{background:repeating-linear-gradient(135deg,#ECECEE 0 26px,#E4E4E7 26px 52px)}
+.sl.blanc .encart{color:#222;border-color:#999;background:rgba(255,255,255,.8)}
+.sl.blanc .encart em{color:#666}
+.sl.blanc .encart .tag{color:#111}
+.sl.blanc .annot{color:#111;text-shadow:none}
+.sl .plein .encart{margin-top:-260px}
+.sl .annot{position:absolute;right:120px;top:22%;z-index:4;font-family:Caladea,serif;font-style:italic;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.sl .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 64%,rgba(0,0,0,.92) 100%);z-index:2}
+.sl.couverture .bas{position:absolute;left:80px;right:80px;bottom:110px;z-index:3}
+.sl.couverture h1{font-size:74px;line-height:1.14;font-weight:800;letter-spacing:-.01em}
+.sl.couverture .sous{margin-top:40px;text-align:right;font-family:Caladea,serif;font-style:italic;font-size:40px}
+.sl .fl{font-family:Inter,sans-serif;font-style:normal}
+.sl .etiquette{display:inline-block;background:#FED730;color:#000;font-weight:800;font-size:28px;letter-spacing:.12em;padding:8px 16px;margin-bottom:28px}
+.sl.texte .txt{position:relative;z-index:3;padding:96px 90px 0}
+.sl.texte.blanc .txt{background:#fff;color:#111;padding:90px 90px 70px;min-height:48%}
+.sl.texte.blanc{display:flex;flex-direction:column}
+.sl.texte.blanc .photo.net{position:relative;flex:1;height:auto}
+.sl.citation .cit .txt{margin-bottom:34px}
+.sl.citation .cit .txt p{font-size:34px}
+.sl.citation .cit{position:absolute;left:90px;right:90px;bottom:150px;z-index:3}
+.sl.citation blockquote{font-family:Caladea,serif;font-style:italic;font-weight:700;font-size:96px;line-height:1.05}
+.sl.citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
+.sl.citation .voile{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.95) 100%)}
+.sl.cta{background:#fff;color:#111;text-align:center}
+.sl.cta h2{font-size:66px;line-height:1.12;font-weight:900;letter-spacing:-.02em;padding:90px 90px 0}
+.sl.cta h2 em.j{color:#111;background:linear-gradient(transparent 60%,#FED730 60%,#FED730 94%,transparent 94%)}
+.sl.cta .txt{padding:30px 110px 0}
+.sl.cta .txt p{font-size:36px;line-height:1.45;color:#333;margin-bottom:26px}
+.sl.cta .txt b{color:#111}
+.sl .tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;width:370px;height:740px;border-radius:52px;background:#111;padding:13px;box-shadow:0 28px 60px rgba(0,0,0,.22)}
+.sl .encoche{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#111;z-index:2}
+.sl .ecran{width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden;padding:46px 22px 0;text-align:center}
+.sl .ecran .ban{width:100%;display:block}
+.sl .nl-t{font-family:'Instrument Sans',Inter,sans-serif;font-weight:700;font-size:23px;line-height:1.3;color:#030712;margin:22px 0 14px}
+.sl .pu{display:flex;gap:10px;margin-bottom:14px}
+.sl .pu i{flex:none;width:6px;height:6px;border-radius:50%;background:#030712;margin-top:5px}
+.sl .pu div{flex:1}
+.sl .l{height:10px;background:#D9D9DE;border-radius:5px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio carrousel · Order <i>&amp;</i> Chaos</h1>
+  <select id="choix" aria-label="Carrousel"></select>
+  <button id="nouveau">+ Nouveau</button>
+  <button id="importer">Coller un JSON</button>
+  <span class="sp"></span>
+  <span id="etat">Chargement…</span>
+  <button id="annuler" title="Ctrl+Z">↶ Annuler</button>
+  <button id="toutdl" class="p">Tout télécharger (.zip)</button>
+</header>
+<main>
+  <aside id="films"><div id="liste"></div>
+    <div id="ajout"><select id="typeAjout" aria-label="Type de slide"><option value="texte">Slide texte + photo</option><option value="citation">Gros chiffre / citation</option><option value="couverture">Couverture</option><option value="cta">Dernière slide</option></select><button id="ajouter">+ Ajouter une slide</button></div>
+  </aside>
+  <section id="stage">
+    <div id="cadre"></div>
+    <div id="alerte"></div>
+    <div id="nav" hidden><button id="prev" aria-label="Photo précédente">‹</button><span id="navn"></span><button id="next" aria-label="Photo suivante">›</button></div>
+    <div id="bar">
+      <button id="monter">↑ Monter</button><button id="descendre">↓ Descendre</button><button id="dupliquer">Dupliquer</button><button id="suppr">Supprimer</button><button id="dl1" class="p">Télécharger cette slide</button>
+    </div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div>
+  <h2 id="mt" style="margin:0 0 8px;font-size:18px">Coller un carrousel (JSON)</h2>
+  <p class="aide" style="margin:0 0 10px">Colle le JSON que Claude t'a donné : il s'ouvre comme un nouveau carrousel.</p>
+  <textarea id="mjson" spellcheck="false"></textarea>
+  <div class="rang" style="margin-top:12px"><button id="mok" class="p">Ouvrir</button><button id="mcopie">Copier le JSON actuel</button><button id="mferme">Fermer</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<div id="off"></div>
+<input type="file" id="fichier" accept="image/*" hidden>
+<script src="lib/html-to-image.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const insec = s => s.replace(/ &amp; /g,'&nbsp;&amp;&nbsp;').replace(/≈ /g,'≈&nbsp;').replace(/ (?=[$%€»:?!…])/g,'&nbsp;').replace(/« /g,'«&nbsp;').replace(/(\d) (\d{3})/g,'$1&nbsp;$2');
+const inline = s => insec(esc(s)).replace(/==(.+?)==/g,'<em class="j">$1</em>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const paras = s => s ? String(s).split(/\n\s*\n/).map(p => { const t = p.trim(); return t.startsWith('→') ? `<p class="puce">${inline(t.replace(/^→\s*/,''))}</p>` : `<p>${inline(t)}</p>`; }).join('') : '';
+const okId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const LOGO = 'img/logo-blanc.png', BAN = 'img/banniere.jpg';
+const tmpUrls = {}; // photos pas encore enregistrées (clé = slide uid)
+const expUrls = {}; // versions N&B calculées pour l'export
+const okCand = f => typeof f === 'string' && /^[A-Za-z0-9_-]+-\d{2}\.jpg$/.test(f);
+const cands = {};   // id carrousel -> { uid: [{f, credit, licence, page}] }
+const aPhoto = s => !!(s && s.image && (s.image.asset || tmpUrls[s.uid] || okCand(s.image.cand)));
+let sample = null, iaPortee = 'slide', iaCtl = null;
+
+// ---------- rendu d'une slide ----------
+function photo(s, cls){
+  const img = s.image; if (!img) return '';
+  const ann = img.annotation ? `<div class="annot">${esc(img.annotation)} ↓</div>` : '';
+  const cred = img.credit ? `<div class="credit">${esc(img.credit)}</div>` : '';
+  const cand = okCand(img.cand) && cur ? `cand/${cur}/${img.cand}` : '';
+  const url = expUrls[s.uid] || tmpUrls[s.uid] || (okId(img.asset) ? '/_blob/' + img.asset : '') || cand;
+  if (url){
+    const x = clamp(+img.x || 50,0,100), y = clamp(+img.y || 50,0,100), z = clamp(+img.zoom || 1,1,3);
+    const gris = !expUrls[s.uid] && !tmpUrls[s.uid] && !img.asset && cand && img.nb !== false ? 'filter:grayscale(1);' : '';
+    return `<div class="photo ${cls}"><div class="ph" style="${gris}background-image:url('${url}');background-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%"></div>${ann}${cred}</div>`;
+  }
+  return `<div class="photo vide ${cls}">${ann}<div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>${esc(img.description || 'Photo')}</b>${img.source ? `<em>Où la trouver : ${esc(img.source)}</em>` : ''}</div></div>`;
+}
+const ligne = w => `<div class="l" style="width:${w}%"></div>`;
+const puce = ws => `<div class="pu"><i></i><div>${ws.map(ligne).join('')}</div></div>`;
+function ecran(une){
+  const t = (Array.isArray(une) ? une : String(une || '').split('\n')).map(x => String(x).trim()).filter(Boolean);
+  const bl = [[[100,96,100,62],[100,92,70]],[[98,100,88,45],[100,80]]];
+  return `<img class="ban" src="${BAN}" alt="">` + (t.length ? t : ['1/ …']).map((x,i) => `<div class="nl-t">${esc(x)}</div>${(t.length > 1 ? bl[i%2] : [...bl[0],...bl[1]]).map(puce).join('')}`).join('');
+}
+const MARQUE = `<img class="marque" src="${LOGO}" alt="">`;
+function slideHTML(s, d){
+  switch (s.type){
+    case 'couverture': return `<div class="sl couverture">${photo(s,'plein')}<div class="voile"></div><img class="logo-couv" src="${LOGO}" alt=""><div class="bas">${s.etiquette ? `<div class="etiquette">${esc(s.etiquette)}</div>` : ''}<h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre).replace(/([→↓])/g,'<span class="fl">$1</span>')}</div>` : ''}</div></div>`;
+    case 'texte': { const blanc = (s.fond || d.fond_defaut || 'noir') === 'blanc';
+      return `<div class="sl texte${blanc ? ' blanc' : ''}"><div class="txt">${s.intertitre ? `<h2>${inline(s.intertitre)}</h2>` : ''}${paras(s.texte)}</div>${photo(s, blanc ? 'net' : 'fondu')}${MARQUE}</div>`; }
+    case 'citation': return `<div class="sl citation">${photo(s,'plein')}<div class="voile"></div><div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</div>`;
+    case 'cta': return `<div class="sl cta">${s.titre ? `<h2>${inline(s.titre)}</h2>` : ''}<div class="txt">${paras(s.texte)}</div><div class="tel"><div class="encoche"></div><div class="ecran">${ecran(s.une)}</div></div></div>`;
+  }
+  return `<div class="sl"></div>`;
+}
+
+// ---------- état ----------
+let db = null, assets = null, dls = null;
+let liste = [];          // [{id, titre}]
+let cur = null;          // id du carrousel ouvert
+let data = null;         // carrousel ouvert
+let sel = 0;             // slide choisie
+let hist = [], burst = false, burstT = 0;
+let saveT = 0, chain = Promise.resolve(), lastLocal = 0, mode = 'attente';
+const uid = () => Math.random().toString(36).slice(2, 10);
+const LS = 'oc-studio-v1';
+
+function norm(d){
+  d = JSON.parse(JSON.stringify(d || {}));
+  d.titre = d.titre || 'Carrousel sans titre';
+  d.fond_defaut = d.fond_defaut || 'blanc';
+  d.slides = Array.isArray(d.slides) ? d.slides : [];
+  d.slides.forEach(s => { s.uid = s.uid || uid(); if (s.image && typeof s.image !== 'object') s.image = {}; if ((s.type === 'texte' || s.type === 'couverture' || s.type === 'citation') && !s.image) s.image = { description: 'Photo' }; });
+  return d;
+}
+const clean = () => { const c = JSON.parse(JSON.stringify(data)); return c; };
+
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3200); }
+function setEtat(m){ $('#etat').textContent = m; }
+
+// ---------- sauvegarde ----------
+function snap(){ if (!burst){ hist.push(JSON.stringify(data)); if (hist.length > 60) hist.shift(); } burst = true; clearTimeout(burstT); burstT = setTimeout(() => burst = false, 900); }
+function changed(){ lastLocal = Date.now(); setEtat('Modifié…'); clearTimeout(saveT); saveT = setTimeout(save, 800); }
+function save(){
+  if (!data || !cur) return;
+  const body = clean(); body.maj = Date.now();
+  if (mode === 'db'){
+    chain = chain.then(() => db.doc('carrousels/' + cur).set(body)).then(() => setEtat('Enregistré ✓')).catch(e => { setEtat('Pas enregistré'); toast('Enregistrement impossible : ' + (e && e.message || e)); });
+  } else {
+    try { const all = JSON.parse(localStorage.getItem(LS) || '{}'); all[cur] = body; localStorage.setItem(LS, JSON.stringify(all)); setEtat('Enregistré sur cet appareil'); } catch { setEtat('Non enregistré'); }
+  }
+}
+
+// ---------- affichage ----------
+function renderChoix(){
+  const c = $('#choix');
+  c.innerHTML = liste.length ? liste.map(x => `<option value="${esc(x.id)}"${x.id === cur ? ' selected' : ''}>${esc(x.titre)}</option>`).join('') : '<option>Aucun carrousel</option>';
+}
+function renderFilms(){
+  if (!data){ $('#liste').innerHTML = ''; return; }
+  $('#liste').innerHTML = data.slides.map((s,i) => `<div class="th${i === sel ? ' on' : ''}" data-i="${i}" role="button" tabindex="0" aria-label="Slide ${i+1}"><b>${i+1}</b>${s.image && !aPhoto(s) ? '<em>photo</em>' : ''}<div class="sc">${slideHTML(s, data)}</div></div>`).join('');
+}
+function majThumb(i){
+  const th = document.querySelector(`.th[data-i="${i}"]`); if (!th || !data) return;
+  const s = data.slides[i];
+  th.querySelector('.sc').innerHTML = slideHTML(s, data);
+  const em = th.querySelector('em'), manque = s.image && !aPhoto(s);
+  if (manque && !em) th.insertAdjacentHTML('beforeend','<em>photo</em>'); else if (!manque && em) em.remove();
+}
+function echelle(){
+  const st = $('#stage'); const w = st.clientWidth - 36, h = window.innerHeight - 67 - 190;
+  return clamp(Math.min(w / 1080, (window.innerWidth > 1100 ? h : 99) / 1350), .2, 1);
+}
+function renderStage(){
+  const c = $('#cadre');
+  if (!data || !data.slides.length){ c.style.width = 'auto'; c.style.height = 'auto'; c.innerHTML = `<div class="vide-etat">${data ? 'Ce carrousel est vide : ajoute une slide à gauche.' : 'Aucun carrousel ouvert. Crée-en un, colle un JSON, ou demande à Claude d’en préparer un.'}</div>`; $('#alerte').textContent = ''; return; }
+  const k = echelle();
+  c.style.width = 1080 * k + 'px'; c.style.height = 1350 * k + 'px';
+  c.innerHTML = `<div class="sc" style="transform:scale(${k})">${slideHTML(data.slides[sel], data)}</div>`;
+  verif(); majNav();
+}
+function verif(){
+  const sl = $('#cadre .sl'); if (!sl) return;
+  let m = '';
+  const t = sl.querySelector('.texte .txt, .sl.texte > .txt'), ph = sl.querySelector('.photo');
+  if (sl.classList.contains('texte') && t && ph){ const a = t.getBoundingClientRect(), b = ph.getBoundingClientRect(); if (a.bottom > b.top + b.height * .3) m = '⚠ Texte trop long : il mange la photo. Raccourcis un peu.'; }
+  const r = sl.getBoundingClientRect();
+  sl.querySelectorAll('.bas,.cit').forEach(e => { if (e.getBoundingClientRect().top < r.top + r.height * .12) m = '⚠ Titre trop long : il sort par le haut.'; });
+  const tel = sl.querySelector('.tel'), ct = sl.querySelector('.cta .txt') || sl.querySelector('.txt');
+  if (tel && ct && ct.getBoundingClientRect().bottom > tel.getBoundingClientRect().top - 6) m = '⚠ Le texte touche le téléphone.';
+  $('#alerte').textContent = m;
+}
+function rafraichir(){ renderStage(); majThumb(sel); }
+const listeCands = s => (s && s.image && s.uid && cands[cur] && cands[cur][s.uid]) || [];
+function majNav(){
+  const s = data && data.slides[sel], L = listeCands(s), n = $('#nav');
+  if (!L.length){ n.hidden = true; return; }
+  n.hidden = false; const i = L.findIndex(c => c.f === s.image.cand);
+  $('#navn').textContent = i < 0 ? `${L.length} photos ←→` : `Photo ${i+1} / ${L.length}`;
+}
+function choisirCand(i){
+  const s = data.slides[sel], L = listeCands(s); if (!L.length) return;
+  const c = L[(i + L.length) % L.length]; snap();
+  s.image.cand = c.f; s.image.credit = c.credit || ''; s.image.x = 50; s.image.y = 50; s.image.zoom = 1;
+  delete s.image.asset; if (tmpUrls[s.uid]){ URL.revokeObjectURL(tmpUrls[s.uid]); delete tmpUrls[s.uid]; }
+  rafraichir(); renderPanel(); changed();
+  document.querySelector('.cands button.on')?.scrollIntoView({ block: 'nearest' });
+}
+function cycler(d){ const s = data && data.slides[sel], L = listeCands(s); if (!L.length) return; const i = L.findIndex(c => c.f === s.image.cand); choisirCand(i < 0 ? (d > 0 ? 0 : L.length - 1) : i + d); }
+async function chargerCands(id){
+  if (cands[id] || !/^[A-Za-z0-9_-]+$/.test(id)) return;
+  try { const r = await fetch(`cand/${id}/candidats.json`); if (!r.ok) return; const j = await r.json();
+    const ok = {}; for (const [u, L] of Object.entries(j || {})) if (Array.isArray(L)) ok[u] = L.filter(c => c && okCand(c.f)).map(c => ({ f: c.f, credit: String(c.credit || ''), licence: String(c.licence || ''), page: /^https:\/\//.test(c.page || '') ? c.page : '' }));
+    cands[id] = ok; if (cur === id){ renderStage(); renderPanel(); }
+  } catch {}
+}
+function tout(){ renderChoix(); renderFilms(); renderStage(); renderPanel(); }
+
+// ---------- panneau ----------
+const CHAMPS = {
+  couverture: [['titre','Titre','in'],['sous_titre','Sous-titre (ex. « On vous explique → »)','in'],['etiquette','Étiquette jaune (optionnel)','in']],
+  texte: [['intertitre','Intertitre (optionnel)','in'],['texte','Texte','ta'],['fond','Fond','fond']],
+  citation: [['texte','Texte au-dessus','ta'],['citation','Gros chiffre / citation','in'],['source','Ligne en dessous','in']],
+  cta: [['titre','Titre','in'],['texte','Texte','ta'],['une','Titres d’articles dans le téléphone (un par ligne)','une']],
+};
+const NOMS = { couverture: 'Couverture', texte: 'Slide texte', citation: 'Chiffre / citation', cta: 'Dernière slide' };
+function q(s){ return encodeURIComponent(s || ''); }
+function renderPanel(){
+  const p = $('#panel');
+  if (!data){ p.innerHTML = '<h2>Réglages</h2><p class="aide">Rien à régler pour l’instant.</p>'; return; }
+  const s = data.slides[sel];
+  let h = sample ? `<div id="ia"><h2>✨ Demander à Claude</h2>
+  <div class="seg" role="group" aria-label="Portée"><button data-p="slide" class="${iaPortee === 'slide' ? 'on' : ''}" aria-pressed="${iaPortee === 'slide'}">Cette slide</button><button data-p="tout" class="${iaPortee === 'tout' ? 'on' : ''}" aria-pressed="${iaPortee === 'tout'}">Tout le carrousel</button></div>
+  <label for="iaq" style="margin-top:0">Ta consigne</label><textarea id="iaq" placeholder="Ex. : plus punchy, coupe la moitié, ajoute une slide avec le chiffre clé…"></textarea>
+  <div class="chips">${['Plus punchy','Plus court','Plus comme la newsletter','Meilleur titre de couverture','Ajoute une slide chiffre','Réécris tout depuis ce texte :'].map(c => `<button data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="rang"><button id="iago" class="p">Envoyer à Claude</button><button id="iastop" hidden>Stop</button></div>
+  <div id="iaout" role="status"></div></div>` : '';
+  h += `<h2>Carrousel</h2><label for="c-titre">Nom du carrousel</label><input type="text" id="c-titre" value="${esc(data.titre)}">
+  <label for="c-leg">Légende Instagram</label><textarea id="c-leg" style="min-height:90px">${esc(data.legende || '')}</textarea>
+  <div class="rang" style="margin-top:8px"><button id="c-copleg">Copier la légende</button></div>`;
+  if (s){
+    h += `<h3>SLIDE ${sel+1} · ${esc(NOMS[s.type] || s.type)}</h3>`;
+    for (const [k,lab,t] of (CHAMPS[s.type] || [])){
+      const v = s[k];
+      if (t === 'in') h += `<label for="f-${k}">${lab}</label><input type="text" id="f-${k}" data-k="${k}" value="${esc(v || '')}">`;
+      else if (t === 'ta') h += `<label for="f-${k}">${lab}</label><textarea id="f-${k}" data-k="${k}">${esc(v || '')}</textarea>`;
+      else if (t === 'une') h += `<label for="f-${k}">${lab}</label><textarea id="f-${k}" data-k="${k}" style="min-height:70px">${esc((Array.isArray(v) ? v : String(v || '').split('\n')).join('\n'))}</textarea>`;
+      else if (t === 'fond') h += `<label for="f-fond">${lab}</label><select class="f" id="f-fond" data-k="fond"><option value=""${!v ? ' selected' : ''}>Par défaut (${data.fond_defaut === 'blanc' ? 'blanc' : 'noir'})</option><option value="blanc"${v === 'blanc' ? ' selected' : ''}>Blanc</option><option value="noir"${v === 'noir' ? ' selected' : ''}>Noir</option></select>`;
+    }
+    h += `<p class="aide"><code>**gras**</code> · <code>==jaune==</code> · ligne vide = nouveau paragraphe · <code>→ </code> en début de ligne = puce</p>`;
+    if (s.image){
+      const im = s.image, a = aPhoto(s), rech = im.recherche || im.description || '', L = listeCands(s);
+      h += `<h3>PHOTO</h3>`;
+      if (L.length) h += `<p class="aide" style="margin-top:0">${L.length} photos libres de droits trouvées : clique, ou ← → au clavier pour les faire défiler.</p>
+      <div class="cands${im.nb === false ? ' couleur' : ''}">${L.map((c,i) => `<button data-c="${i}" class="${c.f === im.cand ? 'on' : ''}" title="${esc(c.credit)}" aria-label="Photo ${i+1}"><img src="cand/${cur}/${c.f}" alt="" loading="lazy"></button>`).join('')}</div>
+      <label class="chk"><input type="checkbox" id="cnb"${im.nb === false ? '' : ' checked'}> Noir & blanc</label>`;
+      else h += `<p class="aide" style="margin-top:0">Pas encore de photos proposées pour cette slide. Écris « photos » à Claude dans le chat et il en cherche une série.</p>`;
+      h += `
+      <div id="zone" tabindex="0" role="button"><b>${a ? 'Mettre ta propre photo' : 'Ajouter ta photo'}</b><span>Colle-la ici (Ctrl+V / ⌘V), glisse-la, ou clique pour choisir un fichier</span></div>
+      <label class="chk"><input type="checkbox" id="nb"${localStorage.getItem('oc-nb') === '0' ? '' : ' checked'}> Passer en noir & blanc à l’import</label>
+      <p class="aide">${esc(im.description || '')}${im.source ? ' · ' + esc(im.source) : ''}</p>
+      <label for="f-rech">Chercher une photo</label><input type="text" id="f-rech" value="${esc(rech)}">
+      <div class="liens" id="liens"></div>
+      <p class="aide">Sur le site : clic droit sur la photo → « Copier l’image », puis reviens ici et colle.</p>`;
+      if (a) h += `<label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="${+im.zoom || 1}">
+      <label for="px">Cadrage horizontal</label><input type="range" id="px" min="0" max="100" step="1" value="${+im.x || 50}">
+      <label for="py">Cadrage vertical</label><input type="range" id="py" min="0" max="100" step="1" value="${+im.y || 50}">
+      <p class="aide">Astuce : tu peux aussi faire glisser la photo directement dans l’aperçu.</p>
+      <label for="f-credit">Crédit photo (optionnel)</label><input type="text" id="f-credit" value="${esc(im.credit || '')}">
+      <div class="rang" style="margin-top:10px"><button id="sansphoto">Retirer la photo</button></div>`;
+      h += `<label for="f-annot">Petite note sur la photo (optionnel)</label><input type="text" id="f-annot" value="${esc(im.annotation || '')}">`;
+    }
+  }
+  p.innerHTML = h;
+  liens();
+}
+function liens(){
+  const el = $('#liens'); if (!el) return;
+  const v = $('#f-rech').value;
+  const L = [['Unsplash','https://unsplash.com/s/photos/' + q(v)],['Google Images (HD)','https://www.google.com/search?tbm=isch&tbs=isz:l&q=' + q(v)],['Wikimedia','https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=' + q(v)],['Pexels','https://www.pexels.com/search/' + q(v) + '/']];
+  el.innerHTML = L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
+}
+
+// ---------- photos ----------
+async function traiter(blob){
+  const nb = $('#nb') ? $('#nb').checked : true;
+  const bmp = await createImageBitmap(blob);
+  const k = Math.min(1, 2160 / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d'); cx.drawImage(bmp, 0, 0, w, h);
+  if (nb){ const id = cx.getImageData(0,0,w,h), px = id.data; for (let i = 0; i < px.length; i += 4){ const g = px[i]*.299 + px[i+1]*.587 + px[i+2]*.114; px[i] = px[i+1] = px[i+2] = g; } cx.putImageData(id,0,0); }
+  return await new Promise(r => cv.toBlob(r, 'image/jpeg', .9));
+}
+async function poserPhoto(blob){
+  if (!data) return;
+  const s = data.slides[sel];
+  if (!s || !s.image){ toast('Cette slide n’a pas de photo.'); return; }
+  if (!blob || !/^image\//.test(blob.type || 'image/')){ toast('Ce n’est pas une image.'); return; }
+  setEtat('Photo en cours…');
+  let out; try { out = await traiter(blob); } catch { toast('Impossible de lire cette image.'); setEtat(''); return; }
+  snap();
+  if (tmpUrls[s.uid]) URL.revokeObjectURL(tmpUrls[s.uid]);
+  tmpUrls[s.uid] = URL.createObjectURL(out);
+  s.image.x = 50; s.image.y = 50; s.image.zoom = 1;
+  rafraichir(); renderPanel();
+  if (!assets){ toast('Photo affichée, mais elle ne sera pas gardée après fermeture (stockage indisponible).'); setEtat('Photo non enregistrée'); return; }
+  try {
+    const r = await assets.upload(out, { type: 'image/jpeg' });
+    s.image.asset = r.id; delete s.image.tmp;
+    changed(); toast('Photo ajoutée ✓');
+  } catch (e) { toast('Photo affichée mais pas enregistrée : ' + (e && e.message || e)); setEtat('Photo non enregistrée'); }
+}
+
+// ---------- export ----------
+async function nbCand(s){
+  const im = s.image; if (!im || im.asset || tmpUrls[s.uid] || !okCand(im.cand) || im.nb === false) return;
+  const b = await (await fetch(`cand/${cur}/${im.cand}`)).blob();
+  const bmp = await createImageBitmap(b), cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
+  const cx = cv.getContext('2d'); cx.drawImage(bmp, 0, 0);
+  const id = cx.getImageData(0,0,cv.width,cv.height), px = id.data; for (let k = 0; k < px.length; k += 4){ const g = px[k]*.299 + px[k+1]*.587 + px[k+2]*.114; px[k] = px[k+1] = px[k+2] = g; } cx.putImageData(id,0,0);
+  expUrls[s.uid] = URL.createObjectURL(await new Promise(r => cv.toBlob(r, 'image/jpeg', .92)));
+}
+async function rendrePNG(i){
+  const s0 = data.slides[i]; try { await nbCand(s0); } catch {}
+  try { return await rendrePNG0(i); } finally { if (expUrls[s0.uid]){ URL.revokeObjectURL(expUrls[s0.uid]); delete expUrls[s0.uid]; } }
+}
+async function rendrePNG0(i){
+  const off = $('#off');
+  off.innerHTML = slideHTML(data.slides[i], data);
+  await document.fonts.ready;
+  const n = off.firstElementChild;
+  await Promise.all([...n.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const b = await htmlToImage.toBlob(n, { width: 1080, height: 1350, pixelRatio: 1, cacheBust: false });
+  off.innerHTML = '';
+  return b;
+}
+const slug = () => (data.titre || 'carrousel').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50) || 'carrousel';
+async function dlUne(){
+  if (!data || !data.slides.length) return;
+  if (!dls){ toast('Téléchargement indisponible ici.'); return; }
+  try { setEtat('Export…'); const b = await rendrePNG(sel); await dls.save({ filename: `${slug()}-slide-${String(sel+1).padStart(2,'0')}.png`, data: b }); toast('Slide téléchargée ✓'); }
+  catch (e) { if (!e || e.code !== 'declined') toast('Export impossible : ' + (e && e.message || e)); }
+  setEtat('');
+}
+async function dlTout(){
+  if (!data || !data.slides.length) return;
+  if (!dls){ toast('Téléchargement indisponible ici.'); return; }
+  const manque = data.slides.filter(s => s.image && !aPhoto(s)).length;
+  if (manque) toast(`${manque} slide(s) sans photo : elles partent avec l’encart « photo à ajouter ».`);
+  try {
+    const z = new JSZip();
+    for (let i = 0; i < data.slides.length; i++){ setEtat(`Export ${i+1}/${data.slides.length}…`); z.file(`slide-${String(i+1).padStart(2,'0')}.png`, await rendrePNG(i)); }
+    if (data.legende) z.file('legende.txt', data.legende);
+    const b = await z.generateAsync({ type: 'blob' });
+    await dls.save({ filename: `${slug()}.zip`, data: b });
+    toast('Carrousel téléchargé ✓');
+  } catch (e) { if (!e || e.code !== 'declined') toast('Export impossible : ' + (e && e.message || e)); }
+  setEtat('');
+}
+
+// ---------- Claude ----------
+const REGLES = `Tu écris des carrousels Instagram (1080×1350) pour Order & Chaos, newsletter business & IA (11 000 lecteurs, mardi et vendredi).
+STYLE : la voix de la newsletter. Vouvoiement sur les slides (« On vous explique → »), sauf la dernière slide qui tutoie. Phrases courtes, concrètes, chiffrées. Amorce en gras suivie de deux-points (« **Le but :** », « **Musk contre Musk :** »). Petites piques ironiques bienvenues (« Une bagatelle. »). Pas de jargon, pas de formules creuses, pas de « Bref. », pas d'emojis sauf sur la dernière slide.
+MISE EN FORME dans les textes : **gras**, ==surligné jaune== (avec parcimonie), ligne vide = nouveau paragraphe, « → » en début de paragraphe = puce.
+TYPES DE SLIDES (champs autorisés) :
+- couverture : titre (≤ 60 caractères, accrocheur), sous_titre (ex. « On vous explique → »), etiquette (optionnel, très court, ex. « BREAKING »), image
+- texte : intertitre (optionnel, court), texte (≤ 260 caractères, 1 à 3 paragraphes), fond (« blanc » ou « noir », optionnel ; 1 slide noire max), image
+- citation : texte (phrase d'intro courte), citation (gros chiffre ou citation ≤ 40 caractères), source (ligne en dessous), image
+- cta : la dernière slide, à ne pas modifier sauf demande explicite.
+IMAGE de chaque slide qui en a une : {"description": "ce qu'on doit voir, en français", "recherche": "2 requêtes en anglais pour Wikimedia Commons séparées par |"}.
+Garde le champ "uid" des slides existantes. Une nouvelle slide n'a pas d'uid.`;
+const PHOTO_KEYS = ['asset','cand','x','y','zoom','credit','nb','annotation'];
+const CHAMPS_OK = { couverture: ['titre','sous_titre','etiquette'], texte: ['intertitre','texte','fond'], citation: ['texte','citation','source'], cta: ['titre','texte','une'] };
+function pourClaude(s){ const c = { uid: s.uid, type: s.type }; for (const k of CHAMPS_OK[s.type] || []) if (s[k] != null && s[k] !== '') c[k] = s[k]; if (s.image) c.image = { description: s.image.description || '', recherche: s.image.recherche || '' }; return c; }
+function fusion(ancienne, n){
+  const type = CHAMPS_OK[n && n.type] ? n.type : (ancienne && ancienne.type) || 'texte';
+  const s = { uid: (ancienne && ancienne.uid) || uid(), type };
+  for (const k of CHAMPS_OK[type]){ const v = n[k]; if (k === 'une' && Array.isArray(v)) s.une = v.map(String).slice(0, 3); else if (typeof v === 'string' && v.trim()) s[k] = v; }
+  if (type === 'texte' && s.fond && !/^(blanc|noir)$/.test(s.fond)) delete s.fond;
+  if (type !== 'cta'){
+    const im = {}; const ni = n.image && typeof n.image === 'object' ? n.image : {};
+    im.description = String(ni.description || (ancienne && ancienne.image && ancienne.image.description) || 'Photo');
+    im.recherche = String(ni.recherche || (ancienne && ancienne.image && ancienne.image.recherche) || '');
+    if (ancienne && ancienne.image) for (const k of PHOTO_KEYS) if (ancienne.image[k] !== undefined) im[k] = ancienne.image[k];
+    s.image = im;
+  }
+  return s;
+}
+async function demanderClaude(){
+  if (!sample || !data) return;
+  const q = ($('#iaq').value || '').trim(); if (!q){ toast('Écris d’abord ce que tu veux changer.'); $('#iaq').focus(); return; }
+  const out = $('#iaout'), go = $('#iago'), stop = $('#iastop');
+  const portee = iaPortee, s0 = data.slides[sel], cible = s0 && s0.uid;
+  if (portee === 'slide' && !s0) return;
+  const contexte = { titre: data.titre, slides: data.slides.map(pourClaude) };
+  const prompt = portee === 'slide'
+    ? `${REGLES}\n\nCARROUSEL ACTUEL (pour le contexte) :\n${JSON.stringify(contexte)}\n\nSLIDE À MODIFIER (n° ${sel+1}) :\n${JSON.stringify(pourClaude(s0))}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec l'objet JSON de cette slide modifiée (même uid ; tu peux changer son type si la consigne le demande).`
+    : `${REGLES}\n\nCARROUSEL ACTUEL :\n${JSON.stringify({ ...contexte, legende: data.legende || '' })}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec un objet JSON {"titre": "...", "legende": "légende Instagram (accroche, 2-3 phrases, Commente CHAOS, 3-5 hashtags)", "slides": [...]}. Garde la couverture en premier et la slide cta en dernier.`;
+  iaCtl = new AbortController(); go.disabled = true; stop.hidden = false; out.textContent = 'Claude réfléchit…';
+  try {
+    const r = await sample.json(prompt, { signal: iaCtl.signal, modelTier: 'default', cache: false, onText: ({ text }) => { out.textContent = text && text !== 'Thinking...' ? `Claude écrit… (${text.length} caractères)` : 'Claude réfléchit…'; } });
+    const avant = JSON.stringify(data);
+    if (portee === 'slide'){
+      if (!r || typeof r !== 'object' || Array.isArray(r)) throw { message: 'réponse inattendue' };
+      const i = data.slides.findIndex(x => x.uid === cible); if (i < 0) throw { message: 'la slide a été supprimée entre-temps' };
+      hist.push(avant); data.slides[i] = fusion(data.slides[i], r); sel = i;
+    } else {
+      if (!r || !Array.isArray(r.slides) || !r.slides.length) throw { message: 'réponse inattendue' };
+      const par = Object.fromEntries(data.slides.map(x => [x.uid, x]));
+      hist.push(avant);
+      data.slides = r.slides.slice(0, 15).map(n => fusion(n && typeof n.uid === 'string' ? par[n.uid] : null, n || {}));
+      if (typeof r.titre === 'string' && r.titre.trim()){ data.titre = r.titre; const it = liste.find(x => x.id === cur); if (it) it.titre = r.titre; renderChoix(); }
+      if (typeof r.legende === 'string' && r.legende.trim()) data.legende = r.legende;
+      sel = clamp(sel, 0, data.slides.length - 1);
+    }
+    burst = false; renderFilms(); renderStage(); renderPanel(); changed();
+    const o = $('#iaout'); if (o) o.textContent = 'Fait ✓ (↶ Annuler pour revenir en arrière)';
+  } catch (e) {
+    const m = e && e.code === 'not_granted' ? 'Claude n’est pas autorisé sur cette page.' : e && e.code === 'rate_limited' ? 'Trop de demandes : attends une minute.' : e && e.name === 'AbortError' || e && e.code === 'aborted' ? 'Arrêté.' : 'Ça n’a pas marché : ' + (e && e.message || 'erreur');
+    const o = $('#iaout'); if (o) o.textContent = m;
+    if (e && e.code === 'not_granted'){ sample = null; }
+  } finally {
+    iaCtl = null; const g = $('#iago'), st = $('#iastop'); if (g) g.disabled = false; if (st) st.hidden = true;
+  }
+}
+
+// ---------- carrousels ----------
+function ouvrir(id, d){
+  cur = id; data = norm(d); sel = clamp(sel, 0, Math.max(0, data.slides.length - 1)); hist = [];
+  try { localStorage.setItem('oc-cur', id); } catch {}
+  tout(); chargerCands(id);
+}
+function vierge(){
+  return { titre: 'Nouveau carrousel', fond_defaut: 'blanc', slides: [
+    { type: 'couverture', titre: 'Titre de la couverture', sous_titre: 'On vous explique →', image: { description: 'Photo de couverture' } },
+    { type: 'texte', texte: '**Accroche :** première phrase de la newsletter.', image: { description: 'Photo' } },
+    { type: 'cta', titre: "Prends un coup d'avance en ==Business & IA==", texte: '**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès.', une: ["1/ Qui gagne vraiment la guerre de l'IA ?", "2/ Le business le plus scandaleux d'Internet"] } ] };
+}
+async function creer(d){
+  const id = 'c' + Date.now().toString(36);
+  const body = norm(d); body.maj = Date.now();
+  if (mode === 'db'){ try { await db.doc('carrousels/' + id).set(body); } catch (e) { toast('Création impossible : ' + (e && e.message || e)); return; } }
+  else { try { const all = JSON.parse(localStorage.getItem(LS) || '{}'); all[id] = body; localStorage.setItem(LS, JSON.stringify(all)); } catch {} liste.unshift({ id, titre: body.titre }); }
+  sel = 0; ouvrir(id, body);
+}
+
+// ---------- événements ----------
+$('#liste').addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; sel = +t.dataset.i; document.querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === t)); renderStage(); renderPanel(); });
+$('#liste').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ const t = e.target.closest('.th'); if (t){ e.preventDefault(); t.click(); } } });
+$('#choix').addEventListener('change', async e => { const id = e.target.value; if (!id || id === cur) return; sel = 0;
+  if (mode === 'db'){ const sn = await db.doc('carrousels/' + id).get(); if (sn.exists) ouvrir(id, sn.data()); }
+  else { const all = JSON.parse(localStorage.getItem(LS) || '{}'); if (all[id]) ouvrir(id, all[id]); } });
+$('#nouveau').addEventListener('click', () => creer(vierge()));
+$('#importer').addEventListener('click', () => { $('#modal').classList.add('on'); $('#mjson').focus(); });
+$('#mferme').addEventListener('click', () => $('#modal').classList.remove('on'));
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); });
+$('#mok').addEventListener('click', () => { let d; try { d = JSON.parse($('#mjson').value); } catch { toast('JSON illisible : vérifie le copier-coller.'); return; } if (!d || !Array.isArray(d.slides)){ toast('Il manque la liste « slides ».'); return; } $('#modal').classList.remove('on'); $('#mjson').value = ''; creer(d); });
+$('#mcopie').addEventListener('click', async () => { if (!data) return; try { await navigator.clipboard.writeText(JSON.stringify(clean(), null, 2)); toast('JSON copié ✓'); } catch { $('#mjson').value = JSON.stringify(clean(), null, 2); toast('Copie bloquée : le JSON est dans la zone, sélectionne-le.'); } });
+$('#annuler').addEventListener('click', annuler);
+function annuler(){ if (!hist.length){ toast('Rien à annuler.'); return; } data = JSON.parse(hist.pop()); sel = clamp(sel, 0, data.slides.length - 1); burst = false; tout(); changed(); }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); annuler(); }
+  if (e.key === 'Escape') $('#modal').classList.remove('on');
+  if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && data && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && listeCands(data.slides[sel]).length){ e.preventDefault(); cycler(e.key === 'ArrowRight' ? 1 : -1); return; }
+  if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && data && (e.key === 'ArrowDown' || e.key === 'ArrowUp')){ e.preventDefault(); sel = clamp(sel + (e.key === 'ArrowDown' ? 1 : -1), 0, data.slides.length - 1); renderFilms(); renderStage(); renderPanel(); document.querySelector('.th.on')?.scrollIntoView({ block: 'nearest' }); } });
+$('#ajouter').addEventListener('click', () => { if (!data) return; snap(); const t = $('#typeAjout').value;
+  const s = t === 'texte' ? { type: 'texte', texte: 'Ton texte ici.', image: { description: 'Photo' } } : t === 'citation' ? { type: 'citation', texte: 'Phrase d’intro.', citation: '00 %', source: 'Ligne en dessous', image: { description: 'Photo plein cadre' } } : t === 'couverture' ? { type: 'couverture', titre: 'Titre', sous_titre: 'On vous explique →', image: { description: 'Photo de couverture' } } : vierge().slides[2];
+  s.uid = uid(); const pos = data.slides.length && data.slides[data.slides.length - 1].type === 'cta' && t !== 'cta' ? data.slides.length - 1 : data.slides.length;
+  data.slides.splice(pos, 0, s); sel = pos; tout(); changed(); });
+function bouger(dir){ if (!data) return; const j = sel + dir; if (j < 0 || j >= data.slides.length) return; snap(); const a = data.slides; [a[sel], a[j]] = [a[j], a[sel]]; sel = j; renderFilms(); renderStage(); renderPanel(); changed(); }
+$('#monter').addEventListener('click', () => bouger(-1));
+$('#descendre').addEventListener('click', () => bouger(1));
+$('#dupliquer').addEventListener('click', () => { if (!data || !data.slides.length) return; snap(); const c = JSON.parse(JSON.stringify(data.slides[sel])); c.uid = uid(); data.slides.splice(sel + 1, 0, c); sel++; tout(); changed(); });
+$('#suppr').addEventListener('click', () => { if (!data || !data.slides.length) return; snap(); data.slides.splice(sel, 1); sel = clamp(sel, 0, data.slides.length - 1); tout(); changed(); toast('Slide supprimée (↶ Annuler pour revenir).'); });
+$('#dl1').addEventListener('click', dlUne);
+$('#prev').addEventListener('click', () => cycler(-1));
+$('#next').addEventListener('click', () => cycler(1));
+$('#toutdl').addEventListener('click', dlTout);
+
+const panel = $('#panel');
+panel.addEventListener('input', e => {
+  if (!data) return; const t = e.target, s = data.slides[sel];
+  if (t.id === 'c-titre'){ snap(); data.titre = t.value; const o = $('#choix').selectedOptions[0]; if (o) o.textContent = t.value; const it = liste.find(x => x.id === cur); if (it) it.titre = t.value; changed(); return; }
+  if (t.id === 'c-leg'){ snap(); data.legende = t.value; changed(); return; }
+  if (t.id === 'f-rech'){ if (s && s.image){ s.image.recherche = t.value; changed(); } liens(); return; }
+  if (!s) return;
+  if (t.dataset.k){ snap(); const k = t.dataset.k; s[k] = k === 'une' ? t.value.split('\n') : t.value; if (k === 'fond' && !t.value) delete s.fond; rafraichir(); changed(); return; }
+  if (!s.image) return;
+  const map = { zoom: 'zoom', px: 'x', py: 'y', 'f-credit': 'credit', 'f-annot': 'annotation' };
+  if (map[t.id]){ snap(); s.image[map[t.id]] = t.type === 'range' ? +t.value : t.value; rafraichir(); changed(); }
+});
+panel.addEventListener('change', e => { if (e.target.id === 'cnb'){ const s = data.slides[sel]; snap(); if (e.target.checked) delete s.image.nb; else s.image.nb = false; $('.cands')?.classList.toggle('couleur', !e.target.checked); rafraichir(); changed(); } if (e.target.id === 'nb'){ try { localStorage.setItem('oc-nb', e.target.checked ? '1' : '0'); } catch {} } if (e.target.id === 'f-fond'){ /* géré par input */ } });
+panel.addEventListener('click', async e => {
+  const t = e.target;
+  if (t.closest('#zone')) $('#fichier').click();
+  const cb = t.closest('.cands button'); if (cb){ choisirCand(+cb.dataset.c); return; }
+  const sg = t.closest('.seg button'); if (sg){ iaPortee = sg.dataset.p; document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b === sg); b.setAttribute('aria-pressed', b === sg); }); return; }
+  const ch = t.closest('[data-chip]'); if (ch){ const q = $('#iaq'); q.value = (q.value.trim() ? q.value.trim() + '\n' : '') + ch.dataset.chip + ' '; q.focus(); return; }
+  if (t.id === 'iago') demanderClaude();
+  if (t.id === 'iastop' && iaCtl) iaCtl.abort();
+  if (t.id === 'sansphoto'){ const s = data.slides[sel]; snap(); delete s.image.asset; delete s.image.cand; delete s.image.credit; if (tmpUrls[s.uid]){ URL.revokeObjectURL(tmpUrls[s.uid]); delete tmpUrls[s.uid]; } rafraichir(); renderPanel(); changed(); }
+  if (t.id === 'c-copleg'){ try { await navigator.clipboard.writeText(data.legende || ''); toast('Légende copiée ✓'); } catch { toast('Copie bloquée : sélectionne le texte à la main.'); } }
+});
+panel.addEventListener('keydown', e => { if (e.target.id === 'iaq' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); demanderClaude(); } if (e.target.id === 'zone' && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); $('#fichier').click(); } });
+$('#fichier').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) poserPhoto(f); });
+document.addEventListener('paste', e => {
+  if (!data) return;
+  const it = [...(e.clipboardData?.items || [])].find(x => x.type.startsWith('image/'));
+  if (it){ e.preventDefault(); poserPhoto(it.getAsFile()); return; }
+  const a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
+  const txt = e.clipboardData?.getData('text') || ''; if (/^https?:\/\//.test(txt)) toast('C’est un lien, pas une image : fais clic droit sur la photo → « Copier l’image ».');
+});
+function zoneDrop(el){
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drop'); });
+  el.addEventListener('dragleave', () => el.classList.remove('drop'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('drop'); const f = [...(e.dataTransfer.files || [])].find(x => x.type.startsWith('image/'));
+    if (f) poserPhoto(f); else toast('Glisse un fichier image. Depuis un site : clic droit → « Copier l’image », puis colle ici.'); });
+}
+zoneDrop($('#cadre'));
+panel.addEventListener('dragover', e => { if (e.target.closest('#zone')){ e.preventDefault(); $('#zone').classList.add('drop'); } });
+panel.addEventListener('dragleave', e => { if (e.target.closest('#zone')) $('#zone').classList.remove('drop'); });
+panel.addEventListener('drop', e => { if (!e.target.closest('#zone')) return; e.preventDefault(); $('#zone').classList.remove('drop'); const f = [...(e.dataTransfer.files || [])].find(x => x.type.startsWith('image/')); if (f) poserPhoto(f); else toast('Glisse un fichier image.'); });
+
+// cadrage à la souris dans l'aperçu
+let drag = null;
+$('#cadre').addEventListener('pointerdown', e => {
+  const ph = e.target.closest('.photo'); if (!ph || ph.classList.contains('vide') || !data) return;
+  const s = data.slides[sel]; if (!s.image) return;
+  const r = ph.getBoundingClientRect(); snap();
+  drag = { x0: e.clientX, y0: e.clientY, x: +s.image.x || 50, y: +s.image.y || 50, w: r.width, h: r.height };
+  $('#cadre').setPointerCapture(e.pointerId); e.preventDefault();
+});
+$('#cadre').addEventListener('pointermove', e => {
+  if (!drag) return; const s = data.slides[sel];
+  s.image.x = Math.round(clamp(drag.x - (e.clientX - drag.x0) / drag.w * 120, 0, 100));
+  s.image.y = Math.round(clamp(drag.y - (e.clientY - drag.y0) / drag.h * 120, 0, 100));
+  const p = $('#cadre .ph'); if (p){ p.style.backgroundPosition = `${s.image.x}% ${s.image.y}%`; p.style.transformOrigin = `${s.image.x}% ${s.image.y}%`; }
+});
+$('#cadre').addEventListener('pointerup', () => { if (!drag) return; drag = null; majThumb(sel); if ($('#px')){ $('#px').value = data.slides[sel].image.x; $('#py').value = data.slides[sel].image.y; } changed(); });
+new ResizeObserver(() => renderStage()).observe($('#stage'));
+
+// ---------- démarrage ----------
+renderPanel(); renderStage();
+function demarrerLocal(){
+  mode = 'local'; setEtat('Mode local (cet appareil)');
+  let all = {}; try { all = JSON.parse(localStorage.getItem(LS) || '{}'); } catch {}
+  liste = Object.entries(all).sort((a,b) => (b[1].maj||0) - (a[1].maj||0)).map(([id,d]) => ({ id, titre: d.titre }));
+  if (liste.length){ const c = localStorage.getItem('oc-cur'); const id = all[c] ? c : liste[0].id; ouvrir(id, all[id]); } else { const ex = JSON.parse(document.getElementById('exemple').textContent); creer(ex); }
+}
+(async () => {
+  let fini = false;
+  const minuteur = setTimeout(() => { if (!fini){ fini = true; demarrerLocal(); } }, 12000);
+  try { [db, assets, dls] = await Promise.all([claude.use('db'), claude.use('assets'), claude.use('downloads')]); } catch { db = null; }
+  if (!dls) $('#toutdl').title = 'Téléchargement indisponible ici';
+  if (typeof claude !== 'undefined') claude.use('sample').then(s => { sample = s; if (s) renderPanel(); }).catch(() => {});
+  if (!db){ if (!fini){ fini = true; clearTimeout(minuteur); demarrerLocal(); } return; }
+  if (fini) return;
+  mode = 'db';
+  let premier = true;
+  db.collection('carrousels').onSnapshot(sn => {
+    if (sn.metadata.fromCache && premier && sn.empty) return;
+    fini = true; clearTimeout(minuteur);
+    liste = sn.docs.map(d => ({ id: d.id, titre: (d.data() || {}).titre || d.id, maj: (d.data() || {}).maj || 0 })).sort((a,b) => b.maj - a.maj);
+    if (premier){
+      premier = false; setEtat('Enregistré ✓');
+      if (liste.length){ let c = null; try { c = localStorage.getItem('oc-cur'); } catch {} const id = liste.find(x => x.id === c) ? c : liste[0].id; ouvrir(id, sn.docs.find(d => d.id === id).data()); }
+      else tout();
+      return;
+    }
+    renderChoix();
+    // une modification faite ailleurs (par Claude, par exemple) arrive en direct
+    const d = sn.docs.find(x => x.id === cur);
+    if (d && !d.metadata.hasPendingWrites && Date.now() - lastLocal > 4000){
+      const v = d.data(); if (v && v.maj && v.maj !== data?.maj){ const s0 = sel; data = norm(v); sel = clamp(s0, 0, Math.max(0, data.slides.length - 1)); renderFilms(); renderStage(); renderPanel(); toast('Mis à jour par Claude ✓'); }
+    }
+    if (!cur && liste.length){ const id = liste[0].id; ouvrir(id, sn.docs.find(x => x.id === id).data()); }
+  }, err => { setEtat('Hors ligne'); toast('Données indisponibles : ' + (err && err.message || err)); if (!fini){ fini = true; demarrerLocal(); } });
+})();
+}
+</script>
+<script type="application/json" id="exemple">{"titre":"Exemple · Dans quel camp de l'IA êtes-vous ?","fond_defaut":"blanc","slides":[{"type":"couverture","titre":"Dans quel camp de l'IA êtes-vous ?","sous_titre":"Faites le test →","image":{"description":"Main humaine face à une main de robot","recherche":"robot hand human hand"}},{"type":"texte","texte":"**Aujourd'hui, on va s'embrouiller :** pour certains, l'IA, c'est « accélère ou crève ». Pour d'autres, c'est la fin de l'humanité.","image":{"description":"Repas de Noël en famille","recherche":"christmas family dinner"}},{"type":"cta","titre":"Prends un coup d'avance en ==Business & IA==","texte":"**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès.","une":["1/ Qui gagne vraiment la guerre de l'IA ?","2/ Le business le plus scandaleux d'Internet"]}]}</script>
+</body>
+</html>
