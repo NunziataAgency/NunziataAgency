@@ -34,7 +34,7 @@ const paras = s => s ? String(s).split(/\n\s*\n/).map(p => {
 }).join('') : '';
 
 const fichierMarque = f => { const p = new URL('../marque/' + f, import.meta.url).pathname; return existsSync(p) ? 'file://' + p : null; };
-const LOGO_B = fichierMarque('logo-blanc.png'), LOGO_N = fichierMarque('logo-noir.png');
+const LOGO_B = fichierMarque('logo-blanc-plein.png'), LOGO_N = fichierMarque('logo-noir.png');
 // logo Order & Chaos (fichiers de carrousels/marque) : blanc sur photo ou fond noir, noir sur fond blanc
 const MARQUE = LOGO_B ? `<img class="marque" src="${LOGO_B}" alt="Order &amp; Chaos">` : `<div class="marque">ORDER &amp; CHAOS</div>`;
 function photo(img, cls = '') {
