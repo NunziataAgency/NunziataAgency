@@ -1,0 +1,88 @@
+{
+  "titre": "Modèle 1 · L'explication (8 slides) · Le business le plus scandaleux d'Internet",
+  "source": "Newsletter O&C du 8 décembre 2026, sujet 1/ (« La fin du Bitcoin »).",
+  "numero": "LE DOSSIER",
+  "date": "15.12.2026",
+  "pied_couverture": "SWIPE → ★ 3 ÉTAPES ★ 2 MIN DE LECTURE",
+  "slides": [
+    {
+      "type": "couverture",
+      "rubrique": "Business & Tech",
+      "titre": "Le business le plus ==scandaleux== d'Internet",
+      "sous_titre": "Effacer son passé de Google, ça s'achète. Même Epstein l'a fait.",
+      "image": {
+        "description": "Page de résultats Google floutée, ou portrait de Jeffrey Epstein",
+        "source": "photo de presse (AFP, Reuters) ou capture d'écran maison"
+      }
+    },
+    {
+      "type": "point",
+      "numero": "01",
+      "rubrique": "Flashback",
+      "titre": "2010 : Epstein veut ==nettoyer Google==",
+      "texte": "Un certain Al Seckel lui écrit. Son offre : créer 3 faux sites pour repousser les articles gênants en page 2.\n\nLa facture : **25 000 à 40 000 $**.",
+      "image": {
+        "description": "Jeffrey Epstein (photo d'archive)",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "chiffre",
+      "rubrique": "Le marché",
+      "titre": "L'e-réputation, une industrie ==discrète==",
+      "chiffre": "7 MD",
+      "legende_chiffre": "le poids du business de l'e-réputation",
+      "texte": "Le leader s'appelle Eliminalia : **environ 1 000 €** l'article effacé. Son plus gros contrat : ==430 000 €== pour un banquier.",
+      "image": {
+        "description": "Capture du site d'Eliminalia, ou serveurs / écrans de code",
+        "source": "capture d'écran maison"
+      }
+    },
+    {
+      "type": "point",
+      "numero": "02",
+      "rubrique": "La méthode · étape 1",
+      "titre": "D'abord, la ==lettre d'avocat==",
+      "texte": "On écrit au site qui a publié l'article. Souvent, la menace suffit à le faire disparaître.",
+      "image": {
+        "description": "Lettre officielle avec tampon, ou marteau de juge",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "point",
+      "numero": "03",
+      "rubrique": "La méthode · étape 2",
+      "titre": "La fausse plainte pour ==plagiat==",
+      "texte": "On publie une copie de l'article, **antidatée**. Puis on porte plainte… contre l'original, accusé d'avoir copié.",
+      "image": {
+        "description": "Deux pages de journal identiques côte à côte",
+        "source": "montage maison"
+      }
+    },
+    {
+      "type": "point",
+      "numero": "04",
+      "rubrique": "La méthode · étape 3",
+      "titre": "Noyer le poisson",
+      "texte": "Plus de **600 faux sites** remplis de contenus flatteurs. Un pilote s'est ainsi retrouvé ==« expert en chihuahuas »==.",
+      "retenir": "Ce qu'on ne peut pas effacer, on l'enterre sous le bruit.",
+      "image": {
+        "description": "Un chihuahua très sérieux",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "avis",
+      "titre": "Avec l'IA, voici les ==mercenaires de la réputation==",
+      "texte": "Machiavel jugeait les condottieri « inutiles et dangereux ». L'un d'eux a fini duc de Milan.",
+      "bande": "SOYEZ CHAOTIQUE"
+    },
+    {
+      "type": "cta",
+      "titre": "Commente ==« CHAOS »==",
+      "texte": "Et reçois nos rapports stratégiques business & tech. 5 min, mardi et vendredi.",
+      "une": "Le business le plus scandaleux d'Internet"
+    }
+  ]
+}

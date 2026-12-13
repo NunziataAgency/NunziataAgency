@@ -1,0 +1,104 @@
+{
+  "titre": "Modèle 3 · Le classement (9 slides) · Les plus gros yachts de Saint-Barth pour le Nouvel An",
+  "source": "Newsletter O&C du 11 décembre 2026, sujet 4/ (« Tesla et SpaceX abandonnent »).",
+  "numero": "LE CLASSEMENT",
+  "date": "18.12.2026",
+  "pied_couverture": "SWIPE → ★ TOP 3 ★ 3 CHIFFRES FOUS",
+  "slides": [
+    {
+      "type": "couverture",
+      "rubrique": "Argent",
+      "etiquette": "TOP 3",
+      "titre": "Saint-Barth, ==la flotte des milliardaires==",
+      "sous_titre": "Le top 3 du Nouvel An. Et à qui ils appartiennent.",
+      "image": {
+        "description": "Vue aérienne du port de Gustavia plein de superyachts",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "classement",
+      "bandeau": "Les plus gros yachts",
+      "rang": "3",
+      "nom": "Koru",
+      "chiffre": "≈ 125 m",
+      "texte": "Propriétaire : **Jeff Bezos**. Le yacht à voiles le plus célèbre du monde.",
+      "image": {
+        "description": "Le yacht Koru en mer",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "classement",
+      "bandeau": "Les plus gros yachts",
+      "rang": "2",
+      "nom": "Rising Sun",
+      "chiffre": "≈ 138 m",
+      "texte": "Propriétaire : **David Geffen**, le cofondateur de DreamWorks.",
+      "image": {
+        "description": "Le yacht Rising Sun",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "classement",
+      "bandeau": "Les plus gros yachts",
+      "rang": "1",
+      "nom": "Dragonfly",
+      "chiffre": "≈ 142 m",
+      "texte": "Propriétaire : **Sergey Brin**, cofondateur de Google.",
+      "image": {
+        "description": "Le yacht Dragonfly",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "chiffre",
+      "rubrique": "Chiffre fou n°1",
+      "titre": "Superyachts au port le 31 décembre",
+      "chiffre": "226",
+      "legende_chiffre": "contre 170 un an plus tôt",
+      "texte": "Une vingtaine valent **plus de 200 M$** chacun. Pour une île d'environ 10 000 habitants.",
+      "image": {
+        "description": "Rangée de yachts amarrés à Gustavia",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "chiffre",
+      "rubrique": "Chiffre fou n°2",
+      "titre": "Plus de marins ==que de passagers==",
+      "chiffre": "3 384",
+      "legende_chiffre": "membres d'équipage, pour 1 810 passagers",
+      "texte": "Presque 2 employés par invité.",
+      "image": {
+        "description": "Équipage en uniforme blanc sur un pont de yacht",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "chiffre",
+      "rubrique": "Chiffre fou n°3",
+      "titre": "Combien coûte ==une semaine== ?",
+      "chiffre": "3 M$",
+      "legende_chiffre": "la semaine pour les plus gros (155 sont à louer)",
+      "texte": "Pour un « petit » de 20 à 30 m : **100 000 $**. Une bagatelle.",
+      "image": {
+        "description": "Pont arrière d'un yacht avec piscine",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "avis",
+      "titre": "Le vrai luxe, c'est ==de ne pas être là==",
+      "texte": "Pendant que 226 yachts se battent pour une place au port, les plus riches de tous fêtent sans doute le Nouvel An loin des photographes.",
+      "bande": "SOYEZ CHAOTIQUE"
+    },
+    {
+      "type": "cta",
+      "titre": "Commente ==« CHAOS »==",
+      "texte": "Et reçois nos rapports stratégiques business & tech. 5 min, mardi et vendredi.",
+      "une": "Saint-Barth : la flotte des milliardaires"
+    }
+  ]
+}

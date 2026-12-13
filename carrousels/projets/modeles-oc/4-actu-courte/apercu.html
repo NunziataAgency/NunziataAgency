@@ -1,0 +1,110 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Modèle 4 · L'actu courte (3 slides) · Tesla et SpaceX abandonnent leur fusion</title><style>@font-face{font-family:Anton;src:url("file:///home/user/nunziataagency/carrousels/moteur/polices/Anton-Regular.woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a1a;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#F4F2EC;color:#0A0A0A;display:flex;flex-direction:column;margin-bottom:40px}
+.noir{background:#0A0A0A;color:#fff}
+.grille{background-image:linear-gradient(#1c1c1c 2px,transparent 2px),linear-gradient(90deg,#1c1c1c 2px,transparent 2px);background-size:72px 72px}
+mark{background:#FED730;color:#0A0A0A;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+b{font-weight:800}
+.mono{font-family:ui-monospace,'DejaVu Sans Mono',monospace;font-size:22px;letter-spacing:.1em;text-transform:uppercase}
+/* barre du haut / pied */
+.haut{flex:none;height:96px;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 48px;gap:24px;border-bottom:4px solid #FED730;position:relative;z-index:4}
+.haut .mono{color:#FED730}
+.haut .milieu{margin-left:auto;border:2px solid #FED730;padding:6px 12px}
+.logo{font-family:Anton,Impact,sans-serif;font-size:42px;letter-spacing:.02em;line-height:1}
+.logo i,.nl-tete i{font-style:normal;color:#FED730}
+.pied{flex:none;height:88px;background:#0A0A0A;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 48px;gap:30px;position:relative;z-index:4}
+.pied .mono{color:#bbb;font-size:20px}
+.swipe{font-family:Anton,Impact,sans-serif;font-size:40px;color:#FED730;letter-spacing:.03em}
+.barre{display:flex;gap:8px;flex:1;max-width:420px}
+.barre i{flex:1;height:10px;border:2px solid #FED730}
+.barre i.on{background:#FED730}
+.pied.couv{background:#FED730;color:#0A0A0A;font-family:Anton,Impact,sans-serif;font-size:40px;letter-spacing:.04em;justify-content:center;white-space:nowrap}
+/* titres */
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04;letter-spacing:.005em}
+h1 mark,h2 mark{padding:0 .1em;background:linear-gradient(transparent 13%,#FED730 13%,#FED730 93%,transparent 93%)}
+.cta h2 mark{background:linear-gradient(transparent 13%,#0A0A0A 13%,#0A0A0A 93%,transparent 93%)!important}
+.rubrique{display:inline-block;align-self:flex-start;background:#0A0A0A;color:#FED730;font-family:ui-monospace,monospace;font-size:24px;letter-spacing:.12em;padding:8px 14px;margin-bottom:28px;text-transform:uppercase}
+.noir .rubrique{background:#FED730;color:#0A0A0A}
+.txt p{font-size:34px;line-height:1.38;font-weight:500;margin-bottom:22px}
+.txt p:last-child{margin-bottom:0}
+.txt p.puce{padding-left:46px;position:relative}
+.txt p.puce::before{content:'→';position:absolute;left:0;font-weight:800;color:#0A0A0A;background:#FED730;width:34px;text-align:center;line-height:1.2;top:4px}
+.noir .txt p{color:#E8E8E8}
+/* photos : noir & blanc + coulures */
+.photo{position:relative;flex:1;min-height:0;overflow:hidden;background:#222}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.photo .coulures{position:absolute;left:0;top:0;width:100%;height:46%;z-index:2}
+.vide{background:repeating-linear-gradient(135deg,#d6d6d6 0 26px,#cbcbcb 26px 52px);display:grid;place-items:center}
+.noir .vide{background:repeating-linear-gradient(135deg,#2a2a2a 0 26px,#232323 26px 52px)}
+.encart{position:relative;z-index:3;max-width:820px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;border:4px dashed #0A0A0A;padding:26px 36px;background:rgba(255,255,255,.88);color:#0A0A0A}
+.encart .tag{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:.06em}
+.encart b{font-size:32px;line-height:1.25}
+.encart em{font-size:22px;color:#555}
+/* couverture */
+.couverture .corps{flex:none;padding:56px 64px 40px;display:flex;flex-direction:column}
+.couverture h1{font-size:136px}
+.couverture .sous{margin-top:26px;font-size:36px;font-weight:600;line-height:1.3;max-width:900px}
+.couverture .photo{border-top:6px solid #0A0A0A}
+.couverture.noir .photo{border-top-color:#FED730}
+.sticker{position:absolute;z-index:6;background:#FED730;color:#0A0A0A;font-family:Anton,Impact,sans-serif;font-size:52px;letter-spacing:.04em;padding:12px 26px 8px;transform:rotate(-6deg);box-shadow:8px 8px 0 #0A0A0A;line-height:1;border:4px solid #0A0A0A}
+.couverture .sticker{position:relative;align-self:flex-start;margin:6px 0 34px 6px}
+/* point */
+.point .corps{flex:none;padding:44px 64px 34px;display:flex;flex-direction:column}
+.point .num{font-family:Anton,Impact,sans-serif;font-size:190px;line-height:.85;color:#FED730;-webkit-text-stroke:5px #0A0A0A;margin-bottom:22px}
+.point h2{font-size:84px;margin-bottom:28px}
+.retenir{margin-top:30px;background:#0A0A0A;color:#fff;font-size:30px;line-height:1.35;font-weight:600;padding:22px 28px;box-shadow:12px 12px 0 #FED730;display:flex;flex-direction:column;gap:8px}
+.retenir .mono{color:#FED730;font-size:20px}
+.photo.cadre{margin:0 76px 52px 64px;border:5px solid #0A0A0A;box-shadow:14px 14px 0 #FED730;min-height:300px;overflow:hidden}
+/* chiffre */
+.chiffre .corps{flex:none;padding:50px 64px 36px}
+.chiffre h2{font-size:92px}
+.chiffre .bloc{flex:none;background:#FED730;color:#0A0A0A;display:flex;align-items:center;gap:36px;padding:30px 64px}
+.chiffre .gros{font-family:Anton,Impact,sans-serif;font-size:210px;line-height:.9;white-space:nowrap}
+.chiffre .gros.long{font-size:150px}
+.chiffre .leg{flex:1;min-width:0;font-size:34px;font-weight:700;line-height:1.3;border-left:5px solid #0A0A0A;padding-left:30px}
+.chiffre .corps.bas{padding-top:40px;flex:1}
+.chiffre .photo.basse{flex:1.3}
+.photo.basse{border-top:5px solid #FED730}
+/* classement */
+.classement .corps{flex:none;padding:48px 64px 36px}
+.classement .tete{display:flex;align-items:center;gap:32px;margin-bottom:20px}
+.classement .rang{flex:none;font-family:Anton,Impact,sans-serif;font-size:150px;line-height:1;background:#FED730;border:5px solid #0A0A0A;box-shadow:10px 10px 0 #0A0A0A;padding:6px 26px 0;min-width:150px;text-align:center}
+.classement h2{font-size:92px}
+.classement .gros{font-family:Anton,Impact,sans-serif;font-size:100px;line-height:1;margin:12px 0 22px}
+.classement .photo{border-top:6px solid #0A0A0A}
+/* avis */
+.avis .corps{flex:1;display:flex;flex-direction:column;justify-content:center;padding:60px 72px 160px;position:relative}
+.avis .sticker{position:relative;align-self:flex-start;margin-bottom:56px;font-size:46px}
+.avis h2{font-size:104px;margin-bottom:40px}
+.avis .txt p{font-size:36px}
+.ruban{position:absolute;left:-60px;right:-60px;bottom:150px;background:#FED730;color:#0A0A0A;transform:rotate(-4deg);padding:16px 0 10px;white-space:nowrap;overflow:hidden;font-family:Anton,Impact,sans-serif;font-size:44px;letter-spacing:.05em;border-top:4px solid #0A0A0A;border-bottom:4px solid #0A0A0A}
+/* cta */
+.cta{background:#FED730}
+.cta .corps{flex:none;padding:56px 72px 0;text-align:center}
+.cta h2{font-size:118px;margin-bottom:28px}
+.cta h2 mark{color:#FED730}
+.cta .txt p{font-size:34px;font-weight:600}
+.tel{margin:40px auto 0;width:330px;flex:1;min-height:0;border-radius:52px 52px 0 0;background:#0A0A0A;padding:16px 16px 0;box-shadow:16px 0 0 rgba(0,0,0,.15)}
+.ecran{width:100%;height:100%;border-radius:38px 38px 0 0;background:#fff;padding:46px 26px;overflow:hidden;position:relative}
+.ecran .coulures{position:absolute;left:30px;top:84px;width:270px;height:60px}
+.nl-tete{font-family:Anton,Impact,sans-serif;font-size:32px;text-align:center;padding-bottom:6px;border-bottom:3px solid #0A0A0A}
+.nl-date{font-size:15px;color:#888;text-align:center;margin:40px 0 18px}
+.nl-t{font-family:Anton,Impact,sans-serif;font-size:28px;line-height:1.05;text-transform:uppercase;margin-bottom:16px}
+.nl-s{font-size:14px;font-weight:800;background:#FED730;display:inline-block;padding:2px 6px;margin:16px 0 12px}
+.l{height:11px;background:#E6E6EA;border-radius:6px;margin-bottom:10px}.l.c{width:60%}
+</style></head><body><section id="s1" class="slide couverture noir grille"><header class="haut"><span class="logo">ORDER <i>&amp;</i> CHAOS</span><span class="mono">BREAKING · 07.12.2026</span></header>
+        <div class="corps"><div class="sticker">BREAKING</div><h1>Tesla et SpaceX, <mark>c'est fini</mark></h1><div class="sous">Le plus gros deal de l'histoire vient de tomber à l'eau.</div></div>
+        <div class="photo vide "><svg class="coulures" viewBox="0 0 1080 300" preserveAspectRatio="none"><path d="M60.0,0 L85.1,0 L85.1,225.9 Q77.6,245.2 71.3,253.4 Q62.5,239.7 60.0,223.2 Z M684.0,0 L694.5,0 L694.5,126.9 Q691.3,135.6 688.7,139.4 Q685.1,133.1 684.0,125.6 Z M432.7,0 L458.2,0 L458.2,247.0 Q450.6,272.0 444.2,282.7 Q435.2,264.9 432.7,243.5 Z M205.5,0 L218.0,0 L218.0,128.0 Q214.3,140.7 211.2,146.1 Q206.8,137.1 205.5,126.2 Z M394.4,0 L403.4,0 L403.4,272.4 Q400.7,279.5 398.5,282.6 Q395.3,277.5 394.4,271.4 Z M142.2,0 L161.5,0 L161.5,260.4 Q155.7,280.0 150.9,288.4 Q144.1,274.4 142.2,257.6 Z M277.0,0 L301.5,0 L301.5,160.4 Q294.1,178.7 288.0,186.6 Q279.4,173.5 277.0,157.7 Z M135.2,0 L156.4,0 L156.4,171.8 Q150.0,195.6 144.7,205.8 Q137.3,188.8 135.2,168.3 Z M353.5,0 L367.7,0 L367.7,212.5 Q363.4,226.8 359.9,232.9 Q354.9,222.7 353.5,210.4 Z " fill="#FED730"/></svg><div class="encart"><span class="tag">📷 PHOTO À AJOUTER · passée en noir &amp; blanc</span><b>Elon Musk, l'air contrarié</b><em>Où la trouver : photo de presse</em></div></div>
+        <footer class="pied couv">SWIPE → ★ L'ESSENTIEL EN 2 SLIDES</footer></section>
+<section id="s2" class="slide chiffre noir grille"><header class="haut"><span class="logo">ORDER <i>&amp;</i> CHAOS</span><span class="mono milieu">En bref</span><span class="mono">02 / 03</span></header>
+        <div class="corps"><h2>Un deal <mark>10 fois</mark> plus gros que le record</h2></div>
+        <div class="bloc"><div class="gros long">3&nbsp;400 MD$</div><div class="leg">la valeur combinée</div></div>
+        <div class="corps bas"><div class="txt"><p class="puce">Musk a été tenu à l'écart des négociations</p><p class="puce">Tesla réclamait une prime d'environ <b>15&nbsp;%</b></p><p class="puce">L'action avait pris <b>+19&nbsp;%</b> sur la rumeur. Tout effacé en une séance.</p></div></div>
+        <footer class="pied"><span class="mono">@ORDER_ANDCHAOS</span><span class="barre"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="swipe">SWIPE →</span></footer></section>
+<section id="s3" class="slide cta"><header class="haut"><span class="logo">ORDER <i>&amp;</i> CHAOS</span><span class="mono">03 / 03</span></header>
+        <div class="corps"><h2>Commente <mark>«&nbsp;CHAOS&nbsp;»</mark></h2><div class="txt"><p>Pourquoi ils vont sûrement revenir à la table&nbsp;: l'analyse dans la newsletter.</p></div></div>
+        <div class="tel"><div class="ecran"><div class="nl-tete">ORDER <i>&amp;</i> CHAOS</div><svg class="coulures" viewBox="0 0 270 60" preserveAspectRatio="none"><path d="M10.0,0 L22.8,0 L22.8,39.8 Q19.0,48.1 15.8,51.6 Q11.3,45.7 10.0,38.6 Z M200.8,0 L234.0,0 L234.0,5.5 Q224.0,26.7 215.7,35.8 Q204.1,20.7 200.8,2.5 Z M37.3,0 L56.0,0 L56.0,9.4 Q50.4,28.7 45.7,37.0 Q39.2,23.2 37.3,6.6 Z M124.9,0 L141.0,0 L141.0,13.0 Q136.1,30.6 132.1,38.2 Q126.5,25.6 124.9,10.5 Z M19.7,0 L29.5,0 L29.5,23.2 Q26.5,32.8 24.1,36.9 Q20.7,30.1 19.7,21.8 Z M191.8,0 L204.5,0 L204.5,15.7 Q200.7,26.2 197.5,30.6 Q193.0,23.2 191.8,14.2 Z " fill="#FED730"/></svg>
+          <div class="nl-date">Mardi · 5 min de lecture</div><div class="nl-t">Tesla et SpaceX abandonnent</div>
+          <div class="l"></div><div class="l"></div><div class="l"></div><div class="l c"></div><div class="nl-s">1/ LE SIGNAL DE LA SEMAINE</div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l c"></div></div></div>
+        <footer class="pied"><span class="mono">ORDERCHAOS.EU</span><span class="mono">MARDI &amp; VENDREDI · 5 MIN</span></footer></section></body></html>

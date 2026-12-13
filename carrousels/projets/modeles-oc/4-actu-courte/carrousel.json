@@ -1,0 +1,34 @@
+{
+  "titre": "Modèle 4 · L'actu courte (3 slides) · Tesla et SpaceX abandonnent leur fusion",
+  "source": "Newsletter O&C du 11 décembre 2026, sujet 2/.",
+  "numero": "BREAKING",
+  "date": "07.12.2026",
+  "pied_couverture": "SWIPE → ★ L'ESSENTIEL EN 2 SLIDES",
+  "slides": [
+    {
+      "type": "couverture",
+      "fond": "noir",
+      "etiquette": "BREAKING",
+      "titre": "Tesla et SpaceX, ==c'est fini==",
+      "sous_titre": "Le plus gros deal de l'histoire vient de tomber à l'eau.",
+      "image": {
+        "description": "Elon Musk, l'air contrarié",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "chiffre",
+      "rubrique": "En bref",
+      "titre": "Un deal ==10 fois== plus gros que le record",
+      "chiffre": "3 400 MD$",
+      "legende_chiffre": "la valeur combinée",
+      "texte": "→ Musk a été tenu à l'écart des négociations\n\n→ Tesla réclamait une prime d'environ **15 %**\n\n→ L'action avait pris **+19 %** sur la rumeur. Tout effacé en une séance."
+    },
+    {
+      "type": "cta",
+      "titre": "Commente ==« CHAOS »==",
+      "texte": "Pourquoi ils vont sûrement revenir à la table : l'analyse dans la newsletter.",
+      "une": "Tesla et SpaceX abandonnent"
+    }
+  ]
+}
