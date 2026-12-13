@@ -59,6 +59,32 @@ def chercher(q, n):
     return out
 
 
+UNSPLASH_KEY = os.environ.get('UNSPLASH_KEY', '').strip()
+
+
+def chercher_unsplash(q, n, orientation=None):
+    """Unsplash (photos HD gratuites, usage commercial OK). Clé « Access Key » dans UNSPLASH_KEY."""
+    if not UNSPLASH_KEY:
+        return []
+    p = {'query': q[:100], 'per_page': '30', 'content_filter': 'high', 'client_id': UNSPLASH_KEY}
+    if orientation in ('portrait', 'landscape'):
+        p['orientation'] = orientation
+    txt = curl('https://api.unsplash.com/search/photos?' + urllib.parse.urlencode(p))
+    if not txt:
+        return []
+    out = []
+    for r in json.loads(txt).get('results', []):
+        if r.get('width', 0) < 1600 or not r.get('urls', {}).get('raw'):
+            continue
+        if re.search(r'\b(ai|3d)[- ]?(generated|render)|\brender\b', ' '.join(t.get('title', '') for t in r.get('tags', [])) + ' ' + (r.get('alt_description') or ''), re.I):
+            continue
+        u = r['urls']['raw'] + '&w=2160&q=85&fm=jpg&fit=max'
+        nom = propre((r.get('user') or {}).get('name', ''))
+        out.append({'url': u, 'page': (r.get('links') or {}).get('html', ''), 'auteur': nom + ' / Unsplash', 'licence': 'Licence Unsplash',
+                    'dl': (r.get('links') or {}).get('download_location', '')})
+    return out[:n]
+
+
 PIXABAY_KEY = os.environ.get('PIXABAY_KEY', '').strip()
 
 
@@ -95,7 +121,10 @@ def main():
         # on alterne les requêtes pour varier les sujets (q1, q2, q3, q1, q2…)
         # Pixabay d'abord (rapide, beau), Wikimedia Commons en complément (personnes, lieux, archives)
         orient = 'vertical' if s.get('type') in ('couverture', 'citation') else 'horizontal'  # photo plein cadre = verticale, sinon nette
-        par_q = [chercher_pixabay(q, n, orient) for q in reqs]
+        if UNSPLASH_KEY:
+            par_q = [chercher_unsplash(q, n, 'portrait' if orient == 'vertical' else 'landscape') for q in reqs]
+        else:
+            par_q = [chercher_pixabay(q, n, orient) for q in reqs]
         if sum(len(r) for r in par_q) < n:  # pas assez sur Pixabay (personnes, lieux précis) : complément Commons
             par_q = [a + chercher(q, n) for a, q in zip(par_q, reqs)]
         trouves, vus = [], set()
@@ -120,8 +149,8 @@ def main():
                     im = Image.open(BytesIO(b)).convert('RGB')
                 except Exception:
                     continue
-                im.thumbnail((1280, 1280))
-                im.save(cf, quality=84)
+                im.thumbnail((2160, 2160) if 'unsplash' in c['url'] else (1280, 1280))
+                im.save(cf, quality=86)
             shutil.copyfile(cf, dest / nom)
             liste.append({'f': nom, 'credit': credit, 'licence': c['licence'], 'page': c['page'], 'q': c['q']})
         deja = {x['f'] for x in liste}
