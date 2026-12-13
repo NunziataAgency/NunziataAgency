@@ -10,6 +10,11 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .txt p.puce::before{content:'•';position:absolute;left:6px;font-weight:800}
 .txt h2{font-size:48px;font-weight:800;line-height:1.15;margin-bottom:28px}
 .marque{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:20px;letter-spacing:.32em;font-weight:500;color:#fff;z-index:6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+img.marque{left:50%;right:auto;transform:translateX(-50%);height:54px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.logo-couv{position:absolute;top:52px;right:56px;z-index:3;height:84px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.5))}
+.logo-cta{display:block;height:70px;margin:0 auto 40px}
+.credit{position:absolute;left:24px;bottom:14px;z-index:5;font-size:15px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.8);max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plein .credit{bottom:auto;top:18px;left:24px}
 /* photos */
 .photo{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#111}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -26,7 +31,7 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .blanc .encart em{color:#666}
 .blanc .encart .tag{color:#111}
 .blanc .annot{color:#111;text-shadow:none}
-.blanc .marque{color:#111;text-shadow:none}
+.blanc .marque:not(img){color:#111;text-shadow:none}
 .plein .encart{margin-top:-260px}
 .annot{position:absolute;right:120px;top:22%;z-index:4;font-family:Caladea,serif;font-style:italic;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 /* couverture */
@@ -55,8 +60,8 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .cta.blanc .txt p{color:#333}
 .cta.blanc em.j{color:#111;background:linear-gradient(transparent 55%,#FED730 55%)}
 .cta.blanc .tel{background:#111;box-shadow:0 30px 70px rgba(0,0,0,.22)}
-.cta.blanc .marque{color:#111;text-shadow:none}
-.cta .txt{padding:110px 100px 0;text-align:center}
+.cta.blanc .marque:not(img){color:#111;text-shadow:none}
+.cta .txt{padding:80px 100px 0;text-align:center}
 .cta h2{font-size:62px;margin-bottom:34px}
 .cta .txt p{font-size:34px;color:#ddd}
 .tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-40px;width:400px;height:700px;border-radius:56px;background:#222;padding:14px;box-shadow:0 0 0 2px #444,0 30px 80px rgba(254,215,48,.12)}
@@ -68,9 +73,9 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .pu i{flex:none;width:6px;height:6px;border-radius:50%;background:#030712;margin-top:5px}
 .pu div{flex:1}
 .l{height:10px;background:#D9D9DE;border-radius:5px;margin-bottom:8px}
-</style></head><body><section id="s1" class="slide couverture"><div class="photo vide plein"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Elon Musk, l'air contrarié</b><em>Où la trouver : photo de presse</em></div></div><div class="voile"></div><div class="carre">O<i>&amp;</i>C</div>
+</style></head><body><section id="s1" class="slide couverture"><div class="photo vide plein"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Elon Musk, l'air contrarié</b><em>Où la trouver : photo de presse</em></div></div><div class="voile"></div><img class="logo-couv" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc.png" alt="Order &amp; Chaos">
         <div class="bas"><div class="etiquette">BREAKING</div><h1>Tesla et SpaceX ont rompu</h1><div class="sous">On vous explique <span class="fl">→</span></div></div></section>
 <section id="s2" class="slide texte blanc"><div class="txt"><p><b>Musk contre Musk&nbsp;:</b> des deux côtés de la table, il a été écarté des négociations.</p><p><b>C'est pas la taille qui compte&nbsp;:</b> SpaceX vaut plus que Tesla, mais c'est Tesla qui exigeait une prime.</p><p><b>Ça a coûté cher&nbsp;:</b> +19&nbsp;% sur la rumeur, tout reperdu en une séance…</p></div>
-        <div class="photo vide net"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Une Tesla et une fusée SpaceX</b><em>Où la trouver : photos de presse</em></div></div><div class="marque">ORDER &amp; CHAOS</div></section>
-<section id="s3" class="slide cta blanc"><div class="txt"><h2>Recevez nos <em class="j">rapports stratégiques</em> en business&nbsp;&amp;&nbsp;IA</h2><p>Gratuitement, chaque mardi et vendredi.</p><p>💬 Commentez «&nbsp;<b>CHAOS</b>&nbsp;» et on vous envoie le lien.</p></div>
+        <div class="photo vide net"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Une Tesla et une fusée SpaceX</b><em>Où la trouver : photos de presse</em></div></div><img class="marque" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc.png" alt="Order &amp; Chaos"></section>
+<section id="s3" class="slide cta blanc"><div class="txt"><img class="logo-cta" src="file:///home/user/nunziataagency/carrousels/marque/logo-noir.png" alt="Order &amp; Chaos"><h2>Recevez nos <em class="j">rapports stratégiques</em> en business&nbsp;&amp;&nbsp;IA</h2><p>Gratuitement, chaque mardi et vendredi.</p><p>💬 Commentez «&nbsp;<b>CHAOS</b>&nbsp;» et on vous envoie le lien.</p></div>
         <div class="tel"><div class="ecran"><img class="ban" src="file:///home/user/nunziataagency/carrousels/marque/banniere-metro.png" alt=""><div class="nl-t">2/ Tesla et SpaceX ont rompu</div><div class="pu"><i></i><div><div class="l" style="width:100%"></div><div class="l" style="width:96%"></div><div class="l" style="width:100%"></div><div class="l" style="width:62%"></div></div></div><div class="pu"><i></i><div><div class="l" style="width:100%"></div><div class="l" style="width:92%"></div><div class="l" style="width:70%"></div></div></div><div class="pu"><i></i><div><div class="l" style="width:98%"></div><div class="l" style="width:100%"></div><div class="l" style="width:88%"></div><div class="l" style="width:45%"></div></div></div><div class="pu"><i></i><div><div class="l" style="width:100%"></div><div class="l" style="width:80%"></div></div></div></div></div></section></body></html>

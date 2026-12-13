@@ -33,19 +33,23 @@ const paras = s => s ? String(s).split(/\n\s*\n/).map(p => {
   return t.startsWith('→') ? `<p class="puce">${inline(t.replace(/^→\s*/, ''))}</p>` : `<p>${inline(t)}</p>`;
 }).join('') : '';
 
-const MARQUE = `<div class="marque">ORDER &amp; CHAOS</div>`;
+const fichierMarque = f => { const p = new URL('../marque/' + f, import.meta.url).pathname; return existsSync(p) ? 'file://' + p : null; };
+const LOGO_B = fichierMarque('logo-blanc.png'), LOGO_N = fichierMarque('logo-noir.png');
+// logo Order & Chaos (fichiers de carrousels/marque) : blanc sur photo ou fond noir, noir sur fond blanc
+const MARQUE = LOGO_B ? `<img class="marque" src="${LOGO_B}" alt="Order &amp; Chaos">` : `<div class="marque">ORDER &amp; CHAOS</div>`;
 function photo(img, cls = '') {
   if (!img) return '';
   const src = img.src && existsSync(join(dossier, img.src)) ? img.src : null;
   const ann = img.annotation ? `<div class="annot">${esc(img.annotation)} ↓</div>` : '';
-  if (src) return `<div class="photo ${cls}"><img src="${esc(src)}" style="${img.position ? `object-position:${img.position}` : ''}" alt="">${ann}</div>`;
+  const cred = img.credit ? `<div class="credit">${esc(img.credit)}</div>` : '';
+  if (src) return `<div class="photo ${cls}"><img src="${esc(src)}" style="${img.position ? `object-position:${img.position}` : ''}" alt="">${ann}${cred}</div>`;
   return `<div class="photo vide ${cls}">${ann}<div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>${esc(img.description)}</b>${img.source ? `<em>Où la trouver : ${esc(img.source)}</em>` : ''}</div></div>`;
 }
 
 function slide(s) {
   switch (s.type) {
     case 'couverture':
-      return `<section class="slide couverture">${photo(s.image, 'plein')}<div class="voile"></div><div class="carre">O<i>&amp;</i>C</div>
+      return `<section class="slide couverture">${photo(s.image, 'plein')}<div class="voile"></div>${LOGO_B ? `<img class="logo-couv" src="${LOGO_B}" alt="Order &amp; Chaos">` : `<div class="carre">O<i>&amp;</i>C</div>`}
         <div class="bas">${s.etiquette ? `<div class="etiquette">${esc(s.etiquette)}</div>` : ''}<h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre).replace(/([→↓])/g, '<span class="fl">$1</span>')}</div>` : ''}</div></section>`;
     case 'texte': {
       const blanc = (s.fond || data.fond_defaut || 'noir') === 'blanc';
@@ -56,7 +60,8 @@ function slide(s) {
       return `<section class="slide citation">${photo(s.image, 'plein')}<div class="voile"></div>
         <div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
     case 'cta':
-      return `<section class="slide cta${(s.fond || 'blanc') === 'blanc' ? ' blanc' : ''}"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
+      const blancCta = (s.fond || 'blanc') === 'blanc', logoCta = blancCta ? LOGO_N : LOGO_B;
+      return `<section class="slide cta${blancCta ? ' blanc' : ''}"><div class="txt">${logoCta ? `<img class="logo-cta" src="${logoCta}" alt="Order &amp; Chaos">` : ''}<h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
         <div class="tel"><div class="ecran">${ecran(s.une)}</div></div></section>`;
   }
   throw new Error('type inconnu : ' + s.type);
@@ -74,6 +79,11 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .txt p.puce::before{content:'•';position:absolute;left:6px;font-weight:800}
 .txt h2{font-size:48px;font-weight:800;line-height:1.15;margin-bottom:28px}
 .marque{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:20px;letter-spacing:.32em;font-weight:500;color:#fff;z-index:6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+img.marque{left:50%;right:auto;transform:translateX(-50%);height:54px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.logo-couv{position:absolute;top:52px;right:56px;z-index:3;height:84px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.5))}
+.logo-cta{display:block;height:70px;margin:0 auto 40px}
+.credit{position:absolute;left:24px;bottom:14px;z-index:5;font-size:15px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.8);max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plein .credit{bottom:auto;top:18px;left:24px}
 /* photos */
 .photo{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#111}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -90,7 +100,7 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .blanc .encart em{color:#666}
 .blanc .encart .tag{color:#111}
 .blanc .annot{color:#111;text-shadow:none}
-.blanc .marque{color:#111;text-shadow:none}
+.blanc .marque:not(img){color:#111;text-shadow:none}
 .plein .encart{margin-top:-260px}
 .annot{position:absolute;right:120px;top:22%;z-index:4;font-family:Caladea,serif;font-style:italic;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 /* couverture */
@@ -119,8 +129,8 @@ em.j{font-style:normal;color:#FED730;font-weight:800}
 .cta.blanc .txt p{color:#333}
 .cta.blanc em.j{color:#111;background:linear-gradient(transparent 55%,#FED730 55%)}
 .cta.blanc .tel{background:#111;box-shadow:0 30px 70px rgba(0,0,0,.22)}
-.cta.blanc .marque{color:#111;text-shadow:none}
-.cta .txt{padding:110px 100px 0;text-align:center}
+.cta.blanc .marque:not(img){color:#111;text-shadow:none}
+.cta .txt{padding:80px 100px 0;text-align:center}
 .cta h2{font-size:62px;margin-bottom:34px}
 .cta .txt p{font-size:34px;color:#ddd}
 .tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-40px;width:400px;height:700px;border-radius:56px;background:#222;padding:14px;box-shadow:0 0 0 2px #444,0 30px 80px rgba(254,215,48,.12)}

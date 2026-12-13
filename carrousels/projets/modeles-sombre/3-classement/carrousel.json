@@ -8,7 +8,8 @@
       "sous_titre": "On vous explique →",
       "image": {
         "description": "Vue aérienne de Gustavia pleine de superyachts",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Gustavia Saint Barthelemy harbour"
       }
     },
     {
@@ -16,7 +17,8 @@
       "texte": "**Chaque fin d'année, les milliardaires du monde entier se donnent rendez-vous…** en France.\n\nPas à Courchevel, mais à **Saint-Barthélemy**, une île d'environ 10 000 habitants.",
       "image": {
         "description": "Plage de Saint-Barth avec yachts au large",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Saint Barthelemy beach yachts"
       }
     },
     {
@@ -26,7 +28,8 @@
       "source": "Contre 170 un an plus tôt.",
       "image": {
         "description": "Rangée de yachts illuminés de nuit",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "superyachts night marina"
       }
     },
     {
@@ -37,7 +40,8 @@
       "image": {
         "description": "Le yacht Dragonfly",
         "source": "photo de presse",
-        "annotation": "Dragonfly"
+        "annotation": "Dragonfly",
+        "recherche": "Dragonfly yacht"
       }
     },
     {
@@ -45,7 +49,8 @@
       "texte": "**Une vingtaine de ces bateaux valent plus de 200 M$ pièce.**\n\n**Plus de marins que d'invités :** le même soir, le port de Gustavia recensait 3 384 membres d'équipage pour seulement 1 810 passagers.",
       "image": {
         "description": "Équipage en uniforme sur un pont",
-        "source": "banque d'images"
+        "source": "banque d'images",
+        "recherche": "yacht crew deck"
       }
     },
     {
@@ -55,7 +60,8 @@
       "source": "Hors équipage, carburant et frais annexes. Une bagatelle.",
       "image": {
         "description": "Pont arrière d'un yacht avec piscine",
-        "source": "banque d'images"
+        "source": "banque d'images",
+        "recherche": "yacht swimming pool deck"
       }
     },
     {

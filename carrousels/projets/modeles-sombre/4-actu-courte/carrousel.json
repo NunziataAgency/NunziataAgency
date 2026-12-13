@@ -9,7 +9,8 @@
       "sous_titre": "On vous explique →",
       "image": {
         "description": "Elon Musk, l'air contrarié",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Elon Musk 2023"
       }
     },
     {
@@ -17,7 +18,8 @@
       "texte": "**Musk contre Musk :** des deux côtés de la table, il a été écarté des négociations.\n\n**C'est pas la taille qui compte :** SpaceX vaut plus que Tesla, mais c'est Tesla qui exigeait une prime.\n\n**Ça a coûté cher :** +19 % sur la rumeur, tout reperdu en une séance…",
       "image": {
         "description": "Une Tesla et une fusée SpaceX",
-        "source": "photos de presse"
+        "source": "photos de presse",
+        "recherche": "Falcon 9 launch"
       }
     },
     {

@@ -9,7 +9,8 @@
       "sous_titre": "Sa réponse va en énerver plus d'un →",
       "image": {
         "description": "Capture d'écran de la conversation avec Claude (la question posée)",
-        "source": "capture d'écran maison"
+        "source": "capture d'écran maison",
+        "recherche": "Claude AI Anthropic"
       }
     },
     {
@@ -18,7 +19,8 @@
       "texte": "**Les boomers français toucheront presque le double de leurs cotisations.**\n\nPendant ce temps, les jeunes paient pour un système qui ne leur garantit rien. On a donc posé la question à Claude, l'IA d'Anthropic.",
       "image": {
         "description": "Retraités à la terrasse d'un café",
-        "source": "banque d'images"
+        "source": "banque d'images",
+        "recherche": "retirees cafe Paris"
       }
     },
     {
@@ -27,7 +29,8 @@
       "texte": "Le problème n'est pas seulement l'âge de départ, c'est **le nombre de seniors qui ne travaillent déjà plus** avant la retraite.\n\nL'IA propose de rendre leur embauche moins chère et le cumul emploi-retraite plus intéressant.",
       "image": {
         "description": "Senior au travail dans un bureau",
-        "source": "banque d'images"
+        "source": "banque d'images",
+        "recherche": "senior office worker"
       }
     },
     {
@@ -36,7 +39,8 @@
       "texte": "Comme en Suède ou en Norvège : placer une partie des cotisations **dans un fonds qui investit en Bourse**, plutôt que de tout reverser immédiatement aux retraités.",
       "image": {
         "description": "Siège du fonds souverain norvégien, ou Bourse",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Norges Bank Investment Management"
       }
     },
     {
@@ -46,7 +50,8 @@
       "source": "Par exemple en indexant moins les plus grosses pensions. Bon courage au gouvernement qui essaie…",
       "image": {
         "description": "Hémicycle de l'Assemblée nationale",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Assemblée nationale hémicycle"
       }
     },
     {
@@ -55,7 +60,8 @@
       "texte": "Plutôt qu'une réforme qui met le pays dans la rue tous les 5 ans, **un âge de départ qui suit automatiquement l'espérance de vie**. C'est déjà le cas dans plusieurs pays européens.",
       "image": {
         "description": "Manifestation contre la réforme des retraites",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "manifestation retraites Paris 2023"
       }
     },
     {
@@ -65,7 +71,8 @@
       "texte": "Rien de magique : l'IA ressort les pistes que les économistes connaissent depuis 20 ans.\n\n**Le vrai blocage n'est pas technique, il est politique.** Et ça, aucune IA ne le résoudra.\n\nVous appliqueriez laquelle ? Dites-le en commentaire.",
       "image": {
         "description": "Palais de l'Élysée de nuit",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Palais de l'Élysée"
       }
     },
     {

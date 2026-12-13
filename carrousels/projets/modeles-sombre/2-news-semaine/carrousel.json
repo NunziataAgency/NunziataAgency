@@ -8,7 +8,8 @@
       "sous_titre": "Du 7 au 13 décembre →",
       "image": {
         "description": "Elon Musk, plein cadre",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Elon Musk 2022"
       }
     },
     {
@@ -17,7 +18,8 @@
       "texte": "**Ça décroche fort :** après l'alerte de la NSA, il perd plus d'un quart de sa valeur en trois jours et passe **sous les 41 000 $**.\n\nUne pensée affectueuse aux crypto bros…",
       "image": {
         "description": "Pièce de Bitcoin",
-        "source": "banque d'images"
+        "source": "banque d'images",
+        "recherche": "Bitcoin coin"
       }
     },
     {
@@ -27,7 +29,8 @@
       "image": {
         "description": "Elon Musk sur scène",
         "source": "photo de presse",
-        "annotation": "Musk contre Musk"
+        "annotation": "Musk contre Musk",
+        "recherche": "Elon Musk Tesla"
       }
     },
     {
@@ -37,7 +40,8 @@
       "texte": "**Le Graal est trouvé :** depuis 1859, les plus grands mathématiciens se cassaient les dents sur l'hypothèse de Riemann.\n\nUn chercheur d'Anthropic l'a démontrée **avec Claude, en une quarantaine de jours**.",
       "image": {
         "description": "Tableau noir couvert d'équations",
-        "source": "banque d'images"
+        "source": "banque d'images",
+        "recherche": "blackboard mathematics equations"
       }
     },
     {
@@ -46,7 +50,8 @@
       "texte": "**Pas à Courchevel, mais à Saint-Barth :** 226 superyachts pour le réveillon, contre 170 un an plus tôt.\n\nComptez 3 M$ la semaine pour les plus gros. Une bagatelle.",
       "image": {
         "description": "Port de Gustavia plein de yachts",
-        "source": "photo de presse"
+        "source": "photo de presse",
+        "recherche": "Gustavia harbour yachts"
       }
     },
     {
@@ -55,7 +60,8 @@
       "texte": "Seuls **17 %** des gens voudraient l'accélérer, et **60 %** la freiner.\n\nAlors évitez d'avouer votre amour pour Arthur Mensch entre la dinde et la bûche…",
       "image": {
         "description": "Repas de Noël en famille",
-        "source": "banque d'images"
+        "source": "banque d'images",
+        "recherche": "Christmas dinner family table"
       }
     },
     {
