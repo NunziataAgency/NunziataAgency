@@ -2,7 +2,11 @@
 // Rendu "format NBS" des carrousels Order & Chaos.
 // Usage : node carrousels/outils/rendu-nbs.mjs carrousels/projets/<dossier>
 // Lit <dossier>/carrousel.json ; écrit <dossier>/apercu.html, <dossier>/export/slide-XX.png et planche.png
-// Types de slides : couverture, texte_image, texte (centré), cta.
+// Types de slides : couverture, texte_image, texte (centré), classement, cta.
+// Options : couverture.etiquette (bandeau jaune au-dessus du titre, ex. « BREAKING »),
+//   rubrique (intertitre au-dessus du texte : « DANS LES FAITS », « POURQUOI ? »),
+//   fond:"sombre" (texte_image sur fond noir), bandeau (titre fixe en haut d'une slide de classement),
+//   data.compteur:true (affiche « 3/9 » en haut à droite).
 // Texte : **gras**, ==surligné jaune==, lignes vides = paragraphes, "→ " en début de ligne = puce flèche.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -33,12 +37,17 @@ function visuel(img, sombre) {
   return `<div class="visuel${cls} vide${sombre ? ' sombre' : ''}"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>${esc(img.description)}</b>${img.source ? `<em>Où la trouver : ${esc(img.source)}</em>` : ''}</div>${leg}</div>`;
 }
 
+const RUB = s => s.rubrique ? `<div class="rubrique">${inline(s.rubrique)}</div>` : '';
+const CPT = (i, n) => data.compteur && i > 0 ? `<div class="compteur">${i + 1}/${n}</div>` : '';
 function slide(s, i, n) {
   switch (s.type) {
     case 'couverture': return `<section class="slide couverture">${visuel(s.image, true)}<div class="voile"></div>${LOGO}
-      <div class="bas"><h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre)}<span class="rond">➜</span></div>` : ''}</div></section>`;
-    case 'texte_image': return `<section class="slide texte-image"><div class="txt">${paras(s.texte)}</div>${visuel(s.image)}${BADGE}</section>`;
-    case 'texte': return `<section class="slide texte-seul"><div class="txt">${paras(s.texte)}</div>${s.signature ? `<div class="fin"><hr><p class="merci">${inline(s.signature)}</p>${LOGO}</div>` : ''}</section>`;
+      <div class="bas">${s.etiquette ? `<div class="etiquette">${inline(s.etiquette)}</div>` : ''}<h1>${inline(s.titre)}</h1>${s.sous_titre ? `<div class="sous">${inline(s.sous_titre)}<span class="rond">➜</span></div>` : ''}</div></section>`;
+    case 'texte_image': return `<section class="slide texte-image${s.fond === 'sombre' ? ' sombre' : ''}">${CPT(i, n)}<div class="txt">${RUB(s)}${paras(s.texte)}</div>${visuel(s.image, s.fond === 'sombre')}${BADGE}</section>`;
+    case 'classement': return `<section class="slide classement">${CPT(i, n)}${s.bandeau ? `<div class="bandeau">${inline(s.bandeau)}</div>` : ''}
+      <div class="tete"><span class="rang">${esc(s.rang)}</span><span class="nom">${inline(s.nom)}</span></div>
+      <div class="gros">${inline(s.chiffre)}</div><div class="txt">${paras(s.texte)}</div>${visuel(s.image)}${BADGE}</section>`;
+    case 'texte': return `<section class="slide texte-seul">${CPT(i, n)}<div class="txt">${RUB(s)}${paras(s.texte)}</div>${s.signature ? `<div class="fin"><hr><p class="merci">${inline(s.signature)}</p>${LOGO}</div>` : ''}</section>`;
     case 'cta': return `<section class="slide cta"><h2>${inline(s.titre)}</h2><div class="txt">${paras(s.texte)}</div>
       <div class="tel"><div class="ecran"><div class="nl-tete">Order &amp; Chaos</div><div class="nl-date">Mardi · 5 min de lecture</div>
       <div class="nl-t">${esc(s.une || 'Le rapport stratégique de la semaine')}</div>${'<div class="l"></div>'.repeat(4)}<div class="l c"></div>
@@ -92,6 +101,23 @@ b{font-weight:700}
 .texte-seul .txt p{font-weight:600}
 .texte-seul hr,.txt hr{width:150px;border:0;border-top:3px solid #141414;margin:44px auto}
 .texte-seul .merci{font-style:italic;font-size:32px;font-weight:500;margin-bottom:30px}
+/* options */
+.etiquette{display:inline-block;background:#FED730;color:#0A0A0A;font-family:Anton,Impact,sans-serif;font-size:38px;letter-spacing:.04em;padding:8px 18px 6px;margin-bottom:26px;line-height:1}
+.rubrique{display:inline-block;background:#0A0A0A;color:#FED730;font-family:Anton,Impact,sans-serif;font-size:30px;letter-spacing:.06em;padding:8px 16px 6px;margin-bottom:30px;line-height:1}
+.texte-seul .rubrique{margin-bottom:44px}
+.compteur{position:absolute;top:40px;right:44px;font-size:26px;font-weight:700;color:#8a8a93;z-index:5}
+.texte-image.sombre{background:#0E0E10;color:#F2F2F2}
+.texte-image.sombre .rubrique{background:#FED730;color:#0A0A0A}
+/* classement */
+.classement .bandeau{background:#0A0A0A;color:#fff;font-size:30px;font-weight:700;text-align:center;padding:26px 90px 24px}
+.classement .bandeau mark{color:#0A0A0A}
+.classement .tete{display:flex;align-items:baseline;gap:26px;padding:56px 90px 0}
+.classement .rang{font-family:Anton,Impact,sans-serif;font-size:120px;line-height:.9;color:#0A0A0A;background:#FED730;padding:10px 20px 4px}
+.classement .nom{font-size:58px;font-weight:800;line-height:1.1}
+.classement .gros{padding:30px 90px 0;font-size:92px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.classement .txt{padding:24px 90px 0;flex:1;min-height:0}
+.classement .txt p{font-size:32px}
+.classement .visuel{flex:none;height:560px;min-height:0}
 /* cta */
 .cta{align-items:center;text-align:center;padding:110px 100px 0}
 .cta h2{font-size:58px;line-height:1.15;font-weight:800;margin-bottom:44px}
@@ -116,7 +142,7 @@ await page.goto('file://' + join(dossier, 'apercu.html'));
 await page.evaluate(() => document.fonts.ready);
 const alertes = await page.evaluate(() => [...document.querySelectorAll('.slide')].flatMap((sl, i) => {
   const out = []; const r = sl.getBoundingClientRect();
-  const t = sl.querySelector('.texte-image .txt'); if (t && t.scrollHeight > t.clientHeight + 2) out.push(`slide ${i + 1} : texte trop long pour la moitié haute`);
+  const t = sl.querySelector('.texte-image .txt, .classement .txt'); if (t && t.scrollHeight > t.clientHeight + 2) out.push(`slide ${i + 1} : texte trop long pour la moitié haute`);
   sl.querySelectorAll('.txt,.bas,.tel').forEach(e => { if (e.getBoundingClientRect().bottom > r.bottom - 10) out.push(`slide ${i + 1} : déborde en bas`); });
   return out;
 }));

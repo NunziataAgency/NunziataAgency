@@ -1,0 +1,34 @@
+{
+  "titre": "Modèle 3 · Le classement chiffré (12 slides) · exemple : les plus gros bénéfices trimestriels de l'histoire",
+  "source": "Format classement (Aktionnaire : 2 886 likes de médiane, 12 slides). Chiffres repris d'un post Aktionnaire du 4 novembre 2026 : à revérifier.",
+  "compteur": true,
+  "slides": [
+    {
+      "type": "couverture",
+      "etiquette": "CLASSEMENT",
+      "titre": "Les 9 plus gros bénéfices trimestriels de l'histoire",
+      "sous_titre": "Le n°1 a gagné ==62,6 Md$ en 3 mois==",
+      "image": {"description": "Sundar Pichai (patron d'Alphabet) sur scène, ou le logo Google en volume", "source": "photo de presse"}
+    },
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "9", "nom": "Apple", "chiffre": "36,3 Md$", "texte": "4e trimestre 2024-25 · **Tech**", "image": {"description": "Tim Cook ou un Apple Store", "source": "photo de presse"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "8", "nom": "Berkshire Hathaway", "chiffre": "37,3 Md$", "texte": "2e trimestre 2020-21 · **Conglomérat**", "image": {"description": "Warren Buffett", "source": "photo de presse"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "7", "nom": "Microsoft", "chiffre": "38,5 Md$", "texte": "4e trimestre 2025-26 · **Tech**", "image": {"description": "Satya Nadella ou le campus Microsoft", "source": "photo de presse"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "6", "nom": "Berkshire Hathaway", "chiffre": "39,8 Md$", "texte": "4e trimestre 2021-22 · **2e entrée** dans le classement", "image": {"description": "Le siège de Berkshire Hathaway à Omaha", "source": "photo de presse"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "5", "nom": "Apple", "chiffre": "42,1 Md$", "texte": "1er trimestre 2025-26 · **2e entrée** dans le classement", "image": {"description": "Un iPhone posé sur une table, gros plan", "source": "photo produit Apple"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "4", "nom": "Nvidia", "chiffre": "43 Md$", "texte": "4e trimestre 2025-26 · **Semi-conducteurs**", "image": {"description": "Jensen Huang tenant une puce", "source": "photo de presse"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "3", "nom": "Samsung", "chiffre": "56,2 Md$", "texte": "3e trimestre 2026-27 · **Électronique et puces**", "image": {"description": "Le siège de Samsung à Séoul", "source": "photo de presse"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "2", "nom": "Fannie Mae", "chiffre": "58,7 Md$", "texte": "1er trimestre 2013-14 · **Crédit immobilier**. La seule entreprise hors tech du podium.", "image": {"description": "Le siège de Fannie Mae à Washington", "source": "photo de presse"}},
+    {"type": "classement", "bandeau": "Les plus gros bénéfices trimestriels de l'histoire", "rang": "1", "nom": "Alphabet", "chiffre": "==62,6 Md$==", "texte": "1er trimestre 2026-27 · **Tech**. Soit près de ==700 M$ de bénéfice par jour==.", "image": {"description": "Le campus Google (Googleplex) ou Sundar Pichai", "source": "photo de presse"}},
+    {
+      "type": "texte",
+      "texte": "Ce que je retiens :\n\n**6 places sur 9 sont tenues par la tech.**\n\nEt ==6 records sur 9 datent de 2025 ou 2026.==\n\nL'IA n'a pas encore prouvé qu'elle rapporte à tout le monde. Mais elle rapporte déjà énormément à ceux qui vendent les pelles.",
+      "signature": "Si tu as apprécié ce contenu… 👉"
+    },
+    {
+      "type": "cta",
+      "titre": "Prends un coup d'avance en ==Business & Tech==",
+      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès gratuitement.",
+      "une": "Qui gagne vraiment de l'argent avec l'IA ?"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "titre": "Modèle 1 · L'explication (8 slides) · exemple : le retour de Jensen Huang",
+  "source": "Modèle tiré des analyses NBS, Aktionnaire et L'information IA. Chiffres repris des posts Aktionnaire de novembre 2026 : à revérifier avant publication.",
+  "compteur": true,
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Nvidia a viré son patron… puis l'a repris 11 jours plus tard",
+      "sous_titre": "Et ce retour lui a rapporté ==952 Md$== en un jour",
+      "image": {"description": "Jensen Huang en gros plan, blouson de cuir, sur scène", "source": "photo de presse (keynote Nvidia GTC)"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "DANS LES FAITS",
+      "texte": "**Le 12 novembre, Jensen Huang quitte la tête de Nvidia.**\n\nEn cause : une relation avec une femme ==soupçonnée d'espionnage pour la Chine==.\n\nLe conseil d'administration ouvre une enquête.",
+      "image": {"description": "Le siège de Nvidia à Santa Clara (bâtiment Voyager)", "source": "photo de presse ou Wikimedia Commons"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "LE PROBLÈME",
+      "texte": "Selon The Information, cette relation aurait facilité l'envoi d'au moins ==7,5 Md$ de puces== Nvidia en Chine.\n\nEn Bourse, c'est la panique : **Microsoft passe devant Nvidia** et devient la 2e entreprise du monde.",
+      "image": {"description": "Une puce Nvidia (GPU) tenue en main, en gros plan", "source": "photo de presse Nvidia"}
+    },
+    {
+      "type": "texte_image",
+      "fond": "sombre",
+      "rubrique": "POURQUOI ?",
+      "texte": "**Parce que Nvidia, c'est Jensen Huang.**\n\nDonald Trump fait pression publiquement. Il propose même Tim Cook pour le remplacer.\n\nLe 23 novembre, Huang est réintégré, ==sans que les dirigeants aient été consultés== (Bloomberg).",
+      "image": {"description": "Donald Trump et Jensen Huang côte à côte (Maison-Blanche)", "source": "photo de presse"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "RÉSULTAT",
+      "texte": "→ L'action prend **+31 % en une journée**, sa plus forte hausse depuis 2003\n\n→ ==+952 Md$== de valeur en Bourse\n\n→ Soit **plus de 4 fois LVMH**",
+      "image": {"description": "Graphique du cours de Nvidia en novembre : la chute puis le bond du 23 novembre", "source": "capture Google Finance ou Yahoo Finance", "format": "encadre"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "UN PEU DE RECUL",
+      "texte": "L'affaire n'est pas finie.\n\nLe 2 décembre, devant le Congrès, Huang reconnaît que des puces Nvidia ont bien été ==acheminées illégalement vers la Chine==.\n\nEt un trader a gagné **928 000 $** en pariant sur son retour.",
+      "image": {"description": "Jensen Huang pendant son audition au Congrès", "source": "photo de presse du 2 décembre"}
+    },
+    {
+      "type": "texte",
+      "texte": "Ce que je retiens :\n\nUn patron fondateur vaut plus que n'importe quelle règle de gouvernance.\n\n==Les marchés ont pardonné en 11 jours.==\n\nLa vraie question : qui contrôle vraiment Nvidia ? Son conseil… ou la Maison-Blanche ?",
+      "signature": "Si tu as apprécié ce contenu… 👉"
+    },
+    {
+      "type": "cta",
+      "titre": "Prends un coup d'avance en ==Business & Tech==",
+      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès gratuitement.",
+      "une": "Nvidia : ce que l'affaire Huang change pour les investisseurs"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "titre": "Modèle 4 · L'actu courte (3 slides) · exemple : la France entre en récession",
+  "source": "Format actu chaude en 3 slides (Aktionnaire : 3 250 likes de médiane pour les carrousels de 3 slides). Faits repris des posts Aktionnaire du 27 au 30 novembre 2026 : à revérifier.",
+  "slides": [
+    {
+      "type": "couverture",
+      "etiquette": "BREAKING",
+      "titre": "La France est officiellement en récession",
+      "sous_titre": "Ce qu'il faut savoir en 2 slides",
+      "image": {"description": "Bercy (ministère de l'Économie) de nuit, ambiance sombre", "source": "photo de presse ou Wikimedia Commons"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "EN BREF",
+      "texte": "→ Le PIB recule de **0,2 %** au 3e trimestre (Insee)\n\n→ S&P garde la note de la France mais ==la menace d'une baisse==\n\n→ La bonne nouvelle : les taux à 10 ans redescendent, de **5,07 %** à **4,72 %**",
+      "image": {"description": "Graphique simple du PIB français par trimestre en 2026", "source": "graphique maison à partir des chiffres de l'Insee", "format": "encadre"}
+    },
+    {
+      "type": "cta",
+      "titre": "L'analyse complète ==mardi dans la newsletter==",
+      "texte": "Ce que la récession change pour ton entreprise et ton épargne. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour la recevoir gratuitement.",
+      "une": "Récession : ce qui change pour toi"
+    }
+  ]
+}

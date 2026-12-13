@@ -1,0 +1,50 @@
+{
+  "titre": "Modèle 2 · Les 5 news business & tech de la semaine (7 slides) · exemple : semaine du 7 décembre",
+  "source": "Format récap hebdo (L'information IA : 797 likes de médiane, Aktionnaire : récap du vendredi). Faits repris des posts concurrents de la semaine : à revérifier.",
+  "compteur": true,
+  "slides": [
+    {
+      "type": "couverture",
+      "etiquette": "SEMAINE DU 7 DÉCEMBRE",
+      "titre": "Les 5 news business & tech qu'il ne fallait pas rater",
+      "sous_titre": "Et ce qu'il faut en retenir",
+      "image": {"description": "Collage ou photo forte de la news n°1 (Sébastien Lecornu à l'Assemblée)", "source": "photo de presse"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "1/5 · POLITIQUE",
+      "texte": "**Lecornu dégaine le 49.3 pour faire passer le budget 2027.**\n\nLe gouvernement engage sa responsabilité sur une première partie du texte.\n\n==À surveiller== : une motion de censure.",
+      "image": {"description": "Sébastien Lecornu à la tribune de l'Assemblée nationale", "source": "photo de presse du 8 décembre"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "2/5 · ÉNERGIE",
+      "texte": "**Macron lance 8 nouveaux réacteurs nucléaires.**\n\nIls s'ajoutent aux 6 EPR2 déjà annoncés.\n\nLe financement pourrait passer par ==l'épargne des Français== (Caisse des dépôts, Livret A).",
+      "image": {"description": "Une centrale nucléaire EDF (tours de refroidissement)", "source": "photothèque EDF ou presse"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "3/5 · SPORT BUSINESS",
+      "texte": "**beIN Sports récupère toute la Ligue 1 jusqu'en 2032.**\n\nFin de l'expérience Ligue 1+, la plateforme maison de la Ligue.\n\n==Ce que ça change== : un abonnement de plus pour les fans.",
+      "image": {"description": "Un match de Ligue 1 au Parc des Princes, logo beIN Sports en bord de terrain", "source": "photo de presse"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "4/5 · CYBER",
+      "texte": "**Piratée, WHI Holdings annule son entrée en Bourse.**\n\nC'était la plus grosse IPO prévue au Japon en 2026 : ==652 M$==.\n\nUne cyberattaque peut désormais faire capoter une IPO.",
+      "image": {"description": "La Bourse de Tokyo (écran de cotation géant)", "source": "photo de presse"}
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "5/5 · IA",
+      "texte": "**Claude arrive sur l'Apple Watch.**\n\nTu peux parler à l'IA d'Anthropic depuis ta montre, offre gratuite comprise.\n\n==À tester== : mets à jour l'app Claude sur ton iPhone.",
+      "image": {"description": "Une Apple Watch au poignet avec l'app Claude ouverte", "source": "capture ou photo produit Anthropic"}
+    },
+    {
+      "type": "cta",
+      "titre": "Chaque vendredi, ==l'essentiel de la semaine==",
+      "texte": "Le récap complet, avec nos analyses, part ce soir dans la newsletter. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour la recevoir gratuitement.",
+      "une": "Les 5 signaux business & tech de la semaine"
+    }
+  ]
+}
