@@ -1,0 +1,95 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Prod · Dans quel camp de l'IA êtes-vous ?</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a1a;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#000;color:#fff;margin-bottom:40px}
+b{font-weight:800}
+em.j{font-style:normal;color:#FED730;font-weight:800}
+.txt p{font-size:36px;line-height:1.42;font-weight:400;margin-bottom:30px}
+.txt p:last-child{margin-bottom:0}
+.txt p.puce{padding-left:40px;position:relative}
+.txt p.puce::before{content:'•';position:absolute;left:6px;font-weight:800}
+.txt h2{font-size:48px;font-weight:800;line-height:1.15;margin-bottom:28px}
+.marque{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:20px;letter-spacing:.32em;font-weight:500;color:#fff;z-index:6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+img.marque{left:50%;right:auto;transform:translateX(-50%);height:54px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.logo-couv{position:absolute;top:52px;right:56px;z-index:3;height:84px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.5))}
+.logo-cta{display:block;height:70px;margin:0 auto 40px}
+.credit{position:absolute;left:24px;bottom:14px;z-index:5;font-size:15px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.8);max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plein .credit{bottom:auto;top:18px;left:24px}
+/* photos */
+.photo{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#111}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.plein{top:0}
+.photo.fondu{height:58%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28%);mask-image:linear-gradient(to bottom,transparent 0,#000 28%)}
+.photo.net{height:52%}
+.vide{background:repeating-linear-gradient(135deg,#1d1d1f 0 26px,#18181a 26px 52px);display:grid;place-items:center}
+.encart{max-width:760px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;border:3px dashed #777;border-radius:16px;padding:30px 40px;color:#ddd;background:rgba(0,0,0,.4)}
+.encart .tag{font-family:'JetBrains Mono',monospace;font-size:22px;letter-spacing:.08em;color:#FED730}
+.encart b{font-size:32px;line-height:1.3}
+.encart em{font-size:22px;color:#999}
+.blanc .vide{background:repeating-linear-gradient(135deg,#ECECEE 0 26px,#E4E4E7 26px 52px)}
+.blanc .encart{color:#222;border-color:#999;background:rgba(255,255,255,.8)}
+.blanc .encart em{color:#666}
+.blanc .encart .tag{color:#111}
+.blanc .annot{color:#111;text-shadow:none}
+.blanc .marque:not(img){color:#111;text-shadow:none}
+.plein .encart{margin-top:-260px}
+.annot{position:absolute;right:120px;top:22%;z-index:4;font-family:Caladea,serif;font-style:italic;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+/* couverture */
+.voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 64%,rgba(0,0,0,.92) 100%);z-index:2}
+.carre{position:absolute;top:56px;right:56px;z-index:3;width:92px;height:92px;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;letter-spacing:.02em}
+.carre i{font-style:normal;color:#FED730}
+.couverture .bas{position:absolute;left:80px;right:80px;bottom:110px;z-index:3}
+.couverture h1{font-size:74px;line-height:1.14;font-weight:800;letter-spacing:-.01em}
+.couverture .sous{margin-top:40px;text-align:right;font-family:Caladea,serif;font-style:italic;font-size:40px}
+.fl{font-family:Inter,sans-serif;font-style:normal}
+.etiquette{display:inline-block;background:#FED730;color:#000;font-weight:800;font-size:28px;letter-spacing:.12em;padding:8px 16px;margin-bottom:28px}
+/* texte */
+.texte .txt{position:relative;z-index:3;padding:96px 90px 0}
+.texte.blanc .txt{background:#fff;color:#111;padding:90px 90px 70px;min-height:48%}
+.texte.blanc{display:flex;flex-direction:column}
+.texte.blanc .photo.net{position:relative;flex:1;height:auto}
+/* citation */
+.citation .cit .txt{margin-bottom:34px}
+.citation .cit .txt p{font-size:34px}
+.citation .cit{position:absolute;left:90px;right:90px;bottom:150px;z-index:3}
+.citation blockquote{font-family:Caladea,serif;font-style:italic;font-weight:700;font-size:96px;line-height:1.05}
+.citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
+.citation .voile{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.95) 100%)}
+/* cta */
+.cta{background:#fff;color:#111;text-align:center}
+.cta .eti{display:inline-block;margin:84px auto 0;font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:#111;color:#FED730;padding:10px 20px;border-radius:40px}
+.cta h2{font-size:66px;line-height:1.12;font-weight:900;letter-spacing:-.02em;padding:90px 90px 0}
+.cta h2 em.j{color:#111;background:linear-gradient(transparent 60%,#FED730 60%,#FED730 94%,transparent 94%);font-style:normal}
+.cta .txt{padding:30px 110px 0}
+.cta .txt p{font-size:36px;line-height:1.45;color:#333;margin-bottom:26px}
+.cta .txt b{color:#111;font-weight:800}
+.cta .bt{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cta .bt span{background:#FED730;color:#111;font-size:36px;font-weight:800;padding:20px 42px;border-radius:60px;box-shadow:0 10px 0 #111}
+.cta .bt small{font-size:24px;color:#777}
+.tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;width:370px;height:740px;border-radius:52px;background:#111;padding:13px;box-shadow:0 28px 60px rgba(0,0,0,.22)}
+.encoche{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#111;z-index:2}
+.ecran{width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden}
+.ecran{padding:46px 22px 0}
+.ecran .ban{width:100%;display:block}
+.nl-t{font-family:'Instrument Sans',Inter,sans-serif;font-weight:700;font-size:23px;line-height:1.3;color:#030712;margin:22px 0 14px}
+.pu{display:flex;gap:10px;margin-bottom:14px}
+.pu i{flex:none;width:6px;height:6px;border-radius:50%;background:#030712;margin-top:5px}
+.pu div{flex:1}
+.l{height:10px;background:#D9D9DE;border-radius:5px;margin-bottom:8px}
+</style></head><body><section id="s1" class="slide couverture"><div class="photo vide plein"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Main humaine face à une main de robot, noir et blanc</b><em>Où la trouver : banque d'images</em></div></div><div class="voile"></div><img class="logo-couv" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc-plein.png" alt="Order &amp; Chaos">
+        <div class="bas"><h1>Dans quel camp de l'IA êtes-vous&nbsp;?</h1><div class="sous">Faites le test <span class="fl">→</span></div></div></section>
+<section id="s2" class="slide texte blanc"><div class="txt"><p><b>Aujourd'hui, on va s'embrouiller&nbsp;:</b> pour certains, l'IA, c'est «&nbsp;accélère ou crève&nbsp;». Pour d'autres, c'est la fin de l'humanité.</p><p>Et d'autres encore jurent que tout ça n'est que du marketing.</p></div>
+        <div class="photo vide net"><div class="annot">Le terrain de jeu ↓</div><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Repas de Noël en famille, table dressée</b><em>Où la trouver : banque d'images</em></div></div><img class="marque" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc-plein.png" alt="Order &amp; Chaos"></section>
+<section id="s3" class="slide texte blanc"><div class="txt"><h2>1/ L'extinction de l'humanité serait-elle grave&nbsp;?</h2><p class="puce"><b>Non&nbsp;:</b> vous êtes <b>successionniste</b>.</p><p>L'humanité n'est qu'une étape de l'évolution, comme Néandertal avant nous. L'IA prendra le relais pour conquérir les étoiles.</p></div>
+        <div class="photo vide net"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Crâne de Néandertal (musée)</b><em>Où la trouver : Wikimedia Commons</em></div></div><img class="marque" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc-plein.png" alt="Order &amp; Chaos"></section>
+<section id="s4" class="slide texte blanc"><div class="txt"><h2>2/ Une super-intelligence, et pour bientôt&nbsp;?</h2><p class="puce"><b>Non&nbsp;:</b> vous êtes <b>sceptique</b>.</p><p>L'IA toute-puissante est surtout un argument pour lever des milliards. Elle mettra des décennies à s'installer, comme l'électricité en son temps.</p></div>
+        <div class="photo vide net"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Ampoule ou pylônes électriques anciens</b><em>Où la trouver : domaine public</em></div></div><img class="marque" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc-plein.png" alt="Order &amp; Chaos"></section>
+<section id="s5" class="slide texte"><div class="txt"><h2>3/ Sera-t-il difficile de la contrôler&nbsp;?</h2><p class="puce"><b>Non&nbsp;:</b> vous êtes <b>accélérationniste</b>.</p><p>L'IA apprendra nos valeurs en lisant notre culture et apportera l'abondance. Et si l'Occident freine, la Chine, elle, ne s'arrêtera pas.</p></div>
+        <div class="photo vide fondu"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Skyline de Shanghai la nuit</b><em>Où la trouver : banque d'images</em></div></div><img class="marque" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc-plein.png" alt="Order &amp; Chaos"></section>
+<section id="s6" class="slide texte blanc"><div class="txt"><h2>4/ Faut-il interdire la super-intelligence&nbsp;?</h2><p class="puce"><b>Oui&nbsp;:</b> vous êtes un «&nbsp;<b>doomer</b>&nbsp;».</p><p>Les labos foncent parce qu'aucun ne peut ralentir sans se faire écraser. Il faut la traiter comme la bombe nucléaire&nbsp;: personne ne doit en avoir une.</p></div>
+        <div class="photo vide net"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Essai nucléaire, champignon (archive)</b><em>Où la trouver : domaine public</em></div></div><img class="marque" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc-plein.png" alt="Order &amp; Chaos"></section>
+<section id="s7" class="slide citation"><div class="photo vide plein"><div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>Dinde de Noël sur la table, ambiance sombre</b><em>Où la trouver : banque d'images</em></div></div><div class="voile"></div>
+        <div class="cit"><div class="txt"><p><b>Mais alors, que pensera votre famille&nbsp;?</b> Seuls 17&nbsp;% des gens voudraient développer l'IA le plus vite possible.</p></div><blockquote>60&nbsp;%</blockquote><div class="src">voudraient la freiner. Évitez d'avouer votre amour pour Arthur Mensch entre la dinde et la bûche…</div></div><img class="marque" src="file:///home/user/nunziataagency/carrousels/marque/logo-blanc-plein.png" alt="Order &amp; Chaos"></section>
+<section id="s8" class="slide cta"><h2>Prends un coup d'avance en <em class="j">Business&nbsp;&amp;&nbsp;IA</em></h2><div class="txt"><p><b>+11&nbsp;000 fondateurs</b> reçoivent chaque mardi et vendredi <b>nos rapports stratégiques gratuitement</b>. 5 min de lecture.</p><p>💬 Commente «&nbsp;<b>CHAOS</b>&nbsp;» pour y avoir accès.</p></div>
+        
+        <div class="tel"><div class="encoche"></div><div class="ecran"><img class="ban" src="file:///home/user/nunziataagency/carrousels/marque/banniere-metro.png" alt=""><div class="nl-t">1/ Qui gagne vraiment la guerre de l'IA ?</div><div class="pu"><i></i><div><div class="l" style="width:100%"></div><div class="l" style="width:96%"></div><div class="l" style="width:100%"></div><div class="l" style="width:62%"></div></div></div><div class="pu"><i></i><div><div class="l" style="width:100%"></div><div class="l" style="width:92%"></div><div class="l" style="width:70%"></div></div></div><div class="nl-t">2/ Le business le plus scandaleux d'Internet</div><div class="pu"><i></i><div><div class="l" style="width:98%"></div><div class="l" style="width:100%"></div><div class="l" style="width:88%"></div><div class="l" style="width:45%"></div></div></div><div class="pu"><i></i><div><div class="l" style="width:100%"></div><div class="l" style="width:80%"></div></div></div></div></div></section></body></html>

@@ -1,0 +1,56 @@
+{
+  "titre": "Prod · Dans quel camp de l'IA êtes-vous ?",
+  "source": "Newsletter O&C du 11 décembre 2026 (« Tesla et SpaceX abandonnent »), sujet 1/. Textes repris au plus près de la newsletter.",
+  "fond_defaut": "blanc",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Dans quel camp de l'IA êtes-vous ?",
+      "sous_titre": "Faites le test →",
+      "image": {"description": "Main humaine face à une main de robot, noir et blanc", "source": "banque d'images", "recherche": "robot hand human hand"}
+    },
+    {
+      "type": "texte",
+      "texte": "**Aujourd'hui, on va s'embrouiller :** pour certains, l'IA, c'est « accélère ou crève ». Pour d'autres, c'est la fin de l'humanité.\n\nEt d'autres encore jurent que tout ça n'est que du marketing.",
+      "image": {"description": "Repas de Noël en famille, table dressée", "source": "banque d'images", "annotation": "Le terrain de jeu", "recherche": "christmas family dinner table"}
+    },
+    {
+      "type": "texte",
+      "intertitre": "1/ L'extinction de l'humanité serait-elle grave ?",
+      "texte": "→ **Non :** vous êtes **successionniste**.\n\nL'humanité n'est qu'une étape de l'évolution, comme Néandertal avant nous. L'IA prendra le relais pour conquérir les étoiles.",
+      "image": {"description": "Crâne de Néandertal (musée)", "source": "Wikimedia Commons", "recherche": "Neanderthal skull museum"}
+    },
+    {
+      "type": "texte",
+      "intertitre": "2/ Une super-intelligence, et pour bientôt ?",
+      "texte": "→ **Non :** vous êtes **sceptique**.\n\nL'IA toute-puissante est surtout un argument pour lever des milliards. Elle mettra des décennies à s'installer, comme l'électricité en son temps.",
+      "image": {"description": "Ampoule ou pylônes électriques anciens", "source": "domaine public", "recherche": "old electric light bulb vintage"}
+    },
+    {
+      "type": "texte",
+      "fond": "noir",
+      "intertitre": "3/ Sera-t-il difficile de la contrôler ?",
+      "texte": "→ **Non :** vous êtes **accélérationniste**.\n\nL'IA apprendra nos valeurs en lisant notre culture et apportera l'abondance. Et si l'Occident freine, la Chine, elle, ne s'arrêtera pas.",
+      "image": {"description": "Skyline de Shanghai la nuit", "source": "banque d'images", "recherche": "Shanghai skyline night"}
+    },
+    {
+      "type": "texte",
+      "intertitre": "4/ Faut-il interdire la super-intelligence ?",
+      "texte": "→ **Oui :** vous êtes un « **doomer** ».\n\nLes labos foncent parce qu'aucun ne peut ralentir sans se faire écraser. Il faut la traiter comme la bombe nucléaire : personne ne doit en avoir une.",
+      "image": {"description": "Essai nucléaire, champignon (archive)", "source": "domaine public", "recherche": "nuclear test mushroom cloud"}
+    },
+    {
+      "type": "citation",
+      "texte": "**Mais alors, que pensera votre famille ?** Seuls 17 % des gens voudraient développer l'IA le plus vite possible.",
+      "citation": "60 %",
+      "source": "voudraient la freiner. Évitez d'avouer votre amour pour Arthur Mensch entre la dinde et la bûche…",
+      "image": {"description": "Dinde de Noël sur la table, ambiance sombre", "source": "banque d'images", "recherche": "christmas turkey dinner"}
+    },
+    {
+      "type": "cta",
+      "titre": "Prends un coup d'avance en ==Business & IA==",
+      "texte": "**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès.",
+      "une": ["1/ Qui gagne vraiment la guerre de l'IA ?", "2/ Le business le plus scandaleux d'Internet"]
+    }
+  ]
+}
