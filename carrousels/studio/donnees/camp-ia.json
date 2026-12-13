@@ -10,7 +10,7 @@
    "image": {
     "description": "Main humaine face à une main de robot, noir et blanc",
     "source": "banque d'images",
-    "recherche": "humanoid robot|robot hand"
+    "recherche": "humanoid robot|data center|Sam Altman|crowd smartphones|chess computer|server room"
    },
    "uid": "s1"
   },
@@ -21,7 +21,7 @@
     "description": "Repas de Noël en famille, table dressée",
     "source": "banque d'images",
     "annotation": "Le terrain de jeu",
-    "recherche": "Christmas dinner table|family dinner"
+    "recherche": "Christmas dinner table|family dinner|family argument|Christmas living room"
    },
    "uid": "s2"
   },
@@ -32,7 +32,7 @@
    "image": {
     "description": "Crâne de Néandertal (musée)",
     "source": "Wikimedia Commons",
-    "recherche": "Neanderthal skull|Neanderthal reconstruction"
+    "recherche": "Neanderthal skull|Neanderthal reconstruction|Milky Way night sky|rocket launch|natural history museum"
    },
    "uid": "s3"
   },
@@ -43,7 +43,7 @@
    "image": {
     "description": "Ampoule ou pylônes électriques anciens",
     "source": "domaine public",
-    "recherche": "incandescent light bulb|electricity pylon"
+    "recherche": "incandescent light bulb|electricity pylon|New York Stock Exchange|old power station|banknotes"
    },
    "uid": "s4"
   },
@@ -55,7 +55,7 @@
    "image": {
     "description": "Skyline de Shanghai la nuit",
     "source": "banque d'images",
-    "recherche": "Shanghai skyline night|Shenzhen skyline"
+    "recherche": "Shanghai skyline night|Shenzhen skyline|semiconductor factory|Chinese flag|robot factory"
    },
    "uid": "s5"
   },
@@ -66,7 +66,7 @@
    "image": {
     "description": "Essai nucléaire, champignon (archive)",
     "source": "domaine public",
-    "recherche": "nuclear test mushroom cloud|atomic explosion"
+    "recherche": "nuclear test mushroom cloud|Oppenheimer|Hiroshima ruins|protest sign|nuclear bunker"
    },
    "uid": "s6"
   },
@@ -78,7 +78,7 @@
    "image": {
     "description": "Dinde de Noël sur la table, ambiance sombre",
     "source": "banque d'images",
-    "recherche": "Christmas turkey|roast turkey"
+    "recherche": "Christmas turkey|roast turkey|Christmas family meal|Yule log cake|champagne toast"
    },
    "uid": "s7"
   },

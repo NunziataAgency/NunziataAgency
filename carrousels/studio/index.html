@@ -65,8 +65,8 @@ input[type=range]{width:100%;accent-color:#d4a900}
 .cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .cands button{padding:0;border:3px solid transparent;border-radius:8px;overflow:hidden;aspect-ratio:4/5;min-height:0;background:#000}
 .cands button.on{border-color:var(--j)}
-.cands img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
-.cands.couleur img{filter:none}
+.cands img{width:100%;height:100%;object-fit:cover;display:block}
+.cands.nb img{filter:grayscale(1)}
 #ia{background:light-dark(#fffbe6,#1f1c0d);border:1px solid light-dark(#f1df8a,#4a4220);border-radius:14px;padding:12px 12px 14px;margin-bottom:6px}
 #ia h2{margin:0 0 8px;font-size:15px}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
@@ -75,6 +75,12 @@ input[type=range]{width:100%;accent-color:#d4a900}
 #iaq{min-height:70px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chips button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:20px}
+#memo{margin-top:12px;border-top:1px solid light-dark(#f1df8a,#4a4220);padding-top:10px}
+#memo summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center}
+#memo ul{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#memo li{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 10px}
+#memo li span{flex:1}
+#memo li button{min-height:28px;padding:0 9px;font-size:13px}
 #iaout{font-size:13px;color:var(--mut);margin-top:8px;white-space:pre-wrap;max-height:120px;overflow:auto}
 #nav{display:flex;align-items:center;gap:8px}
 #nav span{font-size:14px;color:var(--mut);min-width:90px;text-align:center}
@@ -174,7 +180,7 @@ input[type=range]{width:100%;accent-color:#d4a900}
     <div id="alerte"></div>
     <div id="nav" hidden><button id="prev" aria-label="Photo précédente">‹</button><span id="navn"></span><button id="next" aria-label="Photo suivante">›</button></div>
     <div id="bar">
-      <button id="monter">↑ Monter</button><button id="descendre">↓ Descendre</button><button id="dupliquer">Dupliquer</button><button id="suppr">Supprimer</button><button id="dl1" class="p">Télécharger cette slide</button>
+      <button id="dupliquer">Dupliquer</button><button id="suppr">Supprimer</button><button id="dl1" class="p">Télécharger cette slide</button>
     </div>
   </section>
   <aside id="panel"></aside>
@@ -206,6 +212,8 @@ const okCand = f => typeof f === 'string' && /^[A-Za-z0-9_-]+-\d{2}\.jpg$/.test(
 const cands = {};   // id carrousel -> { uid: [{f, credit, licence, page}] }
 const aPhoto = s => !!(s && s.image && (s.image.asset || tmpUrls[s.uid] || okCand(s.image.cand)));
 let sample = null, iaPortee = 'slide', iaCtl = null;
+let regles = [], apprend = false;
+const LSR = 'oc-regles';
 
 // ---------- rendu d'une slide ----------
 function photo(s, cls){
@@ -216,7 +224,7 @@ function photo(s, cls){
   const url = expUrls[s.uid] || tmpUrls[s.uid] || (okId(img.asset) ? '/_blob/' + img.asset : '') || cand;
   if (url){
     const x = clamp(+img.x || 50,0,100), y = clamp(+img.y || 50,0,100), z = clamp(+img.zoom || 1,1,3);
-    const gris = !expUrls[s.uid] && !tmpUrls[s.uid] && !img.asset && cand && img.nb !== false ? 'filter:grayscale(1);' : '';
+    const gris = !expUrls[s.uid] && !tmpUrls[s.uid] && !img.asset && cand && img.nb === true ? 'filter:grayscale(1);' : '';
     return `<div class="photo ${cls}"><div class="ph" style="${gris}background-image:url('${url}');background-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%"></div>${ann}${cred}</div>`;
   }
   return `<div class="photo vide ${cls}">${ann}<div class="encart"><span class="tag">📷 PHOTO À AJOUTER</span><b>${esc(img.description || 'Photo')}</b>${img.source ? `<em>Où la trouver : ${esc(img.source)}</em>` : ''}</div></div>`;
@@ -256,6 +264,7 @@ function norm(d){
   d.titre = d.titre || 'Carrousel sans titre';
   d.fond_defaut = d.fond_defaut || 'blanc';
   d.slides = Array.isArray(d.slides) ? d.slides : [];
+  if (d.version_claude && typeof d.version_claude !== 'object') delete d.version_claude;
   d.slides.forEach(s => { s.uid = s.uid || uid(); if (s.image && typeof s.image !== 'object') s.image = {}; if ((s.type === 'texte' || s.type === 'couverture' || s.type === 'citation') && !s.image) s.image = { description: 'Photo' }; });
   return d;
 }
@@ -336,7 +345,7 @@ function cycler(d){ const s = data && data.slides[sel], L = listeCands(s); if (!
 async function chargerCands(id){
   if (cands[id] || !/^[A-Za-z0-9_-]+$/.test(id)) return;
   try { const r = await fetch(`cand/${id}/candidats.json`); if (!r.ok) return; const j = await r.json();
-    const ok = {}; for (const [u, L] of Object.entries(j || {})) if (Array.isArray(L)) ok[u] = L.filter(c => c && okCand(c.f)).map(c => ({ f: c.f, credit: String(c.credit || ''), licence: String(c.licence || ''), page: /^https:\/\//.test(c.page || '') ? c.page : '' }));
+    const ok = {}; for (const [u, L] of Object.entries(j || {})) if (Array.isArray(L)) ok[u] = L.filter(c => c && okCand(c.f)).map(c => ({ f: c.f, credit: String(c.credit || ''), q: String(c.q || '').slice(0, 60), licence: String(c.licence || ''), page: /^https:\/\//.test(c.page || '') ? c.page : '' }));
     cands[id] = ok; if (cur === id){ renderStage(); renderPanel(); }
   } catch {}
 }
@@ -351,6 +360,7 @@ const CHAMPS = {
 };
 const NOMS = { couverture: 'Couverture', texte: 'Slide texte', citation: 'Chiffre / citation', cta: 'Dernière slide' };
 function q(s){ return encodeURIComponent(s || ''); }
+let memoOuvert = false;
 function renderPanel(){
   const p = $('#panel');
   if (!data){ p.innerHTML = '<h2>Réglages</h2><p class="aide">Rien à régler pour l’instant.</p>'; return; }
@@ -360,7 +370,12 @@ function renderPanel(){
   <label for="iaq" style="margin-top:0">Ta consigne</label><textarea id="iaq" placeholder="Ex. : plus punchy, coupe la moitié, ajoute une slide avec le chiffre clé…"></textarea>
   <div class="chips">${['Plus punchy','Plus court','Plus comme la newsletter','Meilleur titre de couverture','Ajoute une slide chiffre','Réécris tout depuis ce texte :'].map(c => `<button data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <div class="rang"><button id="iago" class="p">Envoyer à Claude</button><button id="iastop" hidden>Stop</button></div>
-  <div id="iaout" role="status"></div></div>` : '';
+  <div id="iaout" role="status"></div>
+  <details id="memo"${memoOuvert ? ' open' : ''}><summary>🧠 Ce que Claude a retenu (${regles.length})</summary>
+  <p class="aide" style="margin-top:4px">Claude apprend de tes corrections : à chaque « Tout télécharger », il compare son texte avec ta version finale et en tire des règles, utilisées pour tous les prochains posts.</p>
+  ${regles.length ? `<ul>${regles.map((r,i) => `<li><span>${esc(r)}</span><button data-oubli="${i}" aria-label="Oublier cette règle">✕</button></li>`).join('')}</ul>` : '<p class="aide">Rien pour l’instant.</p>'}
+  <label for="regle-n">Ajouter une règle à la main</label><input type="text" id="regle-n" placeholder="Ex. : jamais plus de 2 phrases par slide">
+  <div class="rang" style="margin-top:8px"><button id="regle-ok">Ajouter</button><button id="apprendre">Apprendre de mes modifs maintenant</button></div></details></div>` : '';
   h += `<h2>Carrousel</h2><label for="c-titre">Nom du carrousel</label><input type="text" id="c-titre" value="${esc(data.titre)}">
   <label for="c-leg">Légende Instagram</label><textarea id="c-leg" style="min-height:90px">${esc(data.legende || '')}</textarea>
   <div class="rang" style="margin-top:8px"><button id="c-copleg">Copier la légende</button></div>`;
@@ -378,12 +393,12 @@ function renderPanel(){
       const im = s.image, a = aPhoto(s), rech = im.recherche || im.description || '', L = listeCands(s);
       h += `<h3>PHOTO</h3>`;
       if (L.length) h += `<p class="aide" style="margin-top:0">${L.length} photos libres de droits trouvées : clique, ou ← → au clavier pour les faire défiler.</p>
-      <div class="cands${im.nb === false ? ' couleur' : ''}">${L.map((c,i) => `<button data-c="${i}" class="${c.f === im.cand ? 'on' : ''}" title="${esc(c.credit)}" aria-label="Photo ${i+1}"><img src="cand/${cur}/${c.f}" alt="" loading="lazy"></button>`).join('')}</div>
-      <label class="chk"><input type="checkbox" id="cnb"${im.nb === false ? '' : ' checked'}> Noir & blanc</label>`;
+      <div class="cands${im.nb === true ? ' nb' : ''}">${L.map((c,i) => `<button data-c="${i}" class="${c.f === im.cand ? 'on' : ''}" title="${esc((c.q ? c.q + ' · ' : '') + c.credit)}" aria-label="Photo ${i+1}${c.q ? ' : ' + esc(c.q) : ''}"><img src="cand/${cur}/${c.f}" alt="" loading="lazy"></button>`).join('')}</div>
+      <label class="chk"><input type="checkbox" id="cnb"${im.nb === true ? ' checked' : ''}> Noir & blanc</label>`;
       else h += `<p class="aide" style="margin-top:0">Pas encore de photos proposées pour cette slide. Écris « photos » à Claude dans le chat et il en cherche une série.</p>`;
       h += `
       <div id="zone" tabindex="0" role="button"><b>${a ? 'Mettre ta propre photo' : 'Ajouter ta photo'}</b><span>Colle-la ici (Ctrl+V / ⌘V), glisse-la, ou clique pour choisir un fichier</span></div>
-      <label class="chk"><input type="checkbox" id="nb"${localStorage.getItem('oc-nb') === '0' ? '' : ' checked'}> Passer en noir & blanc à l’import</label>
+      <label class="chk"><input type="checkbox" id="nb"${localStorage.getItem('oc-nb') === '1' ? ' checked' : ''}> Passer en noir & blanc à l’import</label>
       <p class="aide">${esc(im.description || '')}${im.source ? ' · ' + esc(im.source) : ''}</p>
       <label for="f-rech">Chercher une photo</label><input type="text" id="f-rech" value="${esc(rech)}">
       <div class="liens" id="liens"></div>
@@ -409,7 +424,7 @@ function liens(){
 
 // ---------- photos ----------
 async function traiter(blob){
-  const nb = $('#nb') ? $('#nb').checked : true;
+  const nb = $('#nb') ? $('#nb').checked : false;
   const bmp = await createImageBitmap(blob);
   const k = Math.min(1, 2160 / Math.max(bmp.width, bmp.height));
   const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
@@ -440,7 +455,7 @@ async function poserPhoto(blob){
 
 // ---------- export ----------
 async function nbCand(s){
-  const im = s.image; if (!im || im.asset || tmpUrls[s.uid] || !okCand(im.cand) || im.nb === false) return;
+  const im = s.image; if (!im || im.asset || tmpUrls[s.uid] || !okCand(im.cand) || im.nb !== true) return;
   const b = await (await fetch(`cand/${cur}/${im.cand}`)).blob();
   const bmp = await createImageBitmap(b), cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
   const cx = cv.getContext('2d'); cx.drawImage(bmp, 0, 0);
@@ -481,6 +496,7 @@ async function dlTout(){
     const b = await z.generateAsync({ type: 'blob' });
     await dls.save({ filename: `${slug()}.zip`, data: b });
     toast('Carrousel téléchargé ✓');
+    if (sample && diffs().length) setTimeout(() => apprendre(true), 1500);
   } catch (e) { if (!e || e.code !== 'declined') toast('Export impossible : ' + (e && e.message || e)); }
   setEtat('');
 }
@@ -494,7 +510,7 @@ TYPES DE SLIDES (champs autorisés) :
 - texte : intertitre (optionnel, court), texte (≤ 260 caractères, 1 à 3 paragraphes), fond (« blanc » ou « noir », optionnel ; 1 slide noire max), image
 - citation : texte (phrase d'intro courte), citation (gros chiffre ou citation ≤ 40 caractères), source (ligne en dessous), image
 - cta : la dernière slide, à ne pas modifier sauf demande explicite.
-IMAGE de chaque slide qui en a une : {"description": "ce qu'on doit voir, en français", "recherche": "2 requêtes en anglais pour Wikimedia Commons séparées par |"}.
+IMAGE de chaque slide qui en a une : {"description": "ce qu'on doit voir, en français", "recherche": "4 à 6 requêtes courtes en anglais pour Wikimedia Commons, séparées par |, sur des SUJETS VARIÉS (la personne citée, un lieu, un objet, une scène, une métaphore visuelle), pas 6 fois le même sujet"}.
 Garde le champ "uid" des slides existantes. Une nouvelle slide n'a pas d'uid.`;
 const PHOTO_KEYS = ['asset','cand','x','y','zoom','credit','nb','annotation'];
 const CHAMPS_OK = { couverture: ['titre','sous_titre','etiquette'], texte: ['intertitre','texte','fond'], citation: ['texte','citation','source'], cta: ['titre','texte','une'] };
@@ -513,6 +529,44 @@ function fusion(ancienne, n){
   }
   return s;
 }
+function texteSlide(s){ const c = pourClaude(s); delete c.image; delete c.uid; return JSON.stringify(c); }
+function reglesTxt(){ return regles.length ? `\nRÈGLES APPRISES DES CORRECTIONS DE L'ÉDITEUR (prioritaires) :\n${regles.map(r => '- ' + r).join('\n')}` : ''; }
+function consigne(q){ if (!data) return; data.consignes = [...(Array.isArray(data.consignes) ? data.consignes : []), String(q).slice(0, 300)].slice(-10); }
+function diffs(){
+  if (!data || !data.version_claude) return [];
+  return data.slides.filter(s => data.version_claude[s.uid] && data.version_claude[s.uid] !== texteSlide(s)).map(s => ({ avant: JSON.parse(data.version_claude[s.uid]), apres: JSON.parse(texteSlide(s)) }));
+}
+function sauverRegles(){
+  regles = regles.map(r => String(r).trim()).filter(Boolean).slice(-30);
+  const body = { regles, maj: Date.now() };
+  if (mode === 'db') db.doc('style/regles').set(body).catch(e => toast('Règles non enregistrées : ' + (e && e.message || e)));
+  else try { localStorage.setItem(LSR, JSON.stringify(body)); } catch {}
+}
+async function apprendre(auto){
+  if (!sample || !data || apprend) return;
+  const D = diffs(), C = Array.isArray(data.consignes) ? data.consignes : [];
+  if (!D.length && !C.length){ if (!auto) toast('Aucune modif à apprendre pour l’instant.'); return; }
+  apprend = true; if (!auto) toast('Claude analyse tes modifs…');
+  const prompt = `Tu aides la rédaction d'Order & Chaos (newsletter business & IA) à améliorer ses carrousels Instagram.
+Voici des slides écrites par Claude ("avant") puis corrigées à la main par l'éditeur ("apres"), et les consignes que l'éditeur a données à Claude.
+Déduis-en 1 à 4 RÈGLES DE STYLE générales, réutilisables sur n'importe quel sujet (jamais spécifiques au sujet de ce carrousel), courtes (140 caractères max), à l'impératif, en français.
+N'invente pas : chaque règle doit être justifiée par au moins une correction ou une consigne. Ne répète pas une règle déjà connue. Si une correction contredit une règle connue, propose son remplacement.
+RÈGLES DÉJÀ CONNUES : ${JSON.stringify(regles)}
+CORRECTIONS : ${JSON.stringify(D).slice(0, 12000)}
+CONSIGNES : ${JSON.stringify(C)}
+Réponds uniquement en JSON : {"nouvelles": ["..."], "remplace": [{"ancienne": "règle connue exacte", "nouvelle": "..."}]}`;
+  try {
+    const r = await sample.json(prompt, { modelTier: 'default', cache: false });
+    let n = 0;
+    if (r && Array.isArray(r.remplace)) for (const x of r.remplace){ const i = regles.indexOf(x && x.ancienne); if (i >= 0 && typeof x.nouvelle === 'string' && x.nouvelle.trim()){ regles[i] = x.nouvelle.slice(0, 200); n++; } }
+    if (r && Array.isArray(r.nouvelles)) for (const x of r.nouvelles.slice(0, 4)) if (typeof x === 'string' && x.trim() && !regles.includes(x)){ regles.push(x.slice(0, 200)); n++; }
+    for (const s of data.slides) data.version_claude[s.uid] = texteSlide(s);
+    data.consignes = [];
+    sauverRegles(); changed(); renderPanel();
+    toast(n ? `🧠 Claude a retenu ${n} règle${n > 1 ? 's' : ''} pour les prochains posts.` : 'Rien de nouveau à retenir.');
+  } catch (e) { if (!auto) toast('Apprentissage impossible : ' + (e && e.message || 'erreur')); }
+  apprend = false;
+}
 async function demanderClaude(){
   if (!sample || !data) return;
   const q = ($('#iaq').value || '').trim(); if (!q){ toast('Écris d’abord ce que tu veux changer.'); $('#iaq').focus(); return; }
@@ -520,9 +574,11 @@ async function demanderClaude(){
   const portee = iaPortee, s0 = data.slides[sel], cible = s0 && s0.uid;
   if (portee === 'slide' && !s0) return;
   const contexte = { titre: data.titre, slides: data.slides.map(pourClaude) };
+  const R = REGLES + reglesTxt();
+  consigne(q);
   const prompt = portee === 'slide'
-    ? `${REGLES}\n\nCARROUSEL ACTUEL (pour le contexte) :\n${JSON.stringify(contexte)}\n\nSLIDE À MODIFIER (n° ${sel+1}) :\n${JSON.stringify(pourClaude(s0))}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec l'objet JSON de cette slide modifiée (même uid ; tu peux changer son type si la consigne le demande).`
-    : `${REGLES}\n\nCARROUSEL ACTUEL :\n${JSON.stringify({ ...contexte, legende: data.legende || '' })}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec un objet JSON {"titre": "...", "legende": "légende Instagram (accroche, 2-3 phrases, Commente CHAOS, 3-5 hashtags)", "slides": [...]}. Garde la couverture en premier et la slide cta en dernier.`;
+    ? `${R}\n\nCARROUSEL ACTUEL (pour le contexte) :\n${JSON.stringify(contexte)}\n\nSLIDE À MODIFIER (n° ${sel+1}) :\n${JSON.stringify(pourClaude(s0))}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec l'objet JSON de cette slide modifiée (même uid ; tu peux changer son type si la consigne le demande).`
+    : `${R}\n\nCARROUSEL ACTUEL :\n${JSON.stringify({ ...contexte, legende: data.legende || '' })}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec un objet JSON {"titre": "...", "legende": "légende Instagram (accroche, 2-3 phrases, Commente CHAOS, 3-5 hashtags)", "slides": [...]}. Garde la couverture en premier et la slide cta en dernier.`;
   iaCtl = new AbortController(); go.disabled = true; stop.hidden = false; out.textContent = 'Claude réfléchit…';
   try {
     const r = await sample.json(prompt, { signal: iaCtl.signal, modelTier: 'default', cache: false, onText: ({ text }) => { out.textContent = text && text !== 'Thinking...' ? `Claude écrit… (${text.length} caractères)` : 'Claude réfléchit…'; } });
@@ -530,7 +586,7 @@ async function demanderClaude(){
     if (portee === 'slide'){
       if (!r || typeof r !== 'object' || Array.isArray(r)) throw { message: 'réponse inattendue' };
       const i = data.slides.findIndex(x => x.uid === cible); if (i < 0) throw { message: 'la slide a été supprimée entre-temps' };
-      hist.push(avant); data.slides[i] = fusion(data.slides[i], r); sel = i;
+      hist.push(avant); data.slides[i] = fusion(data.slides[i], r); sel = i; data.version_claude[data.slides[i].uid] = texteSlide(data.slides[i]);
     } else {
       if (!r || !Array.isArray(r.slides) || !r.slides.length) throw { message: 'réponse inattendue' };
       const par = Object.fromEntries(data.slides.map(x => [x.uid, x]));
@@ -539,6 +595,7 @@ async function demanderClaude(){
       if (typeof r.titre === 'string' && r.titre.trim()){ data.titre = r.titre; const it = liste.find(x => x.id === cur); if (it) it.titre = r.titre; renderChoix(); }
       if (typeof r.legende === 'string' && r.legende.trim()) data.legende = r.legende;
       sel = clamp(sel, 0, data.slides.length - 1);
+      for (const s of data.slides) data.version_claude[s.uid] = texteSlide(s);
     }
     burst = false; renderFilms(); renderStage(); renderPanel(); changed();
     const o = $('#iaout'); if (o) o.textContent = 'Fait ✓ (↶ Annuler pour revenir en arrière)';
@@ -554,6 +611,7 @@ async function demanderClaude(){
 // ---------- carrousels ----------
 function ouvrir(id, d){
   cur = id; data = norm(d); sel = clamp(sel, 0, Math.max(0, data.slides.length - 1)); hist = [];
+  if (!data.version_claude || typeof data.version_claude !== 'object') data.version_claude = Object.fromEntries(data.slides.map(s => [s.uid, texteSlide(s)]));
   try { localStorage.setItem('oc-cur', id); } catch {}
   tout(); chargerCands(id);
 }
@@ -572,7 +630,7 @@ async function creer(d){
 }
 
 // ---------- événements ----------
-$('#liste').addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; sel = +t.dataset.i; document.querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === t)); renderStage(); renderPanel(); });
+$('#liste').addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; sel = +t.dataset.i; document.querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === t)); renderStage(); renderPanel(); if (data.slides[sel] && data.slides[sel].image && !listeCands(data.slides[sel]).length && !aPhoto(data.slides[sel])){ delete cands[cur]; chargerCands(cur); } });
 $('#liste').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ const t = e.target.closest('.th'); if (t){ e.preventDefault(); t.click(); } } });
 $('#choix').addEventListener('change', async e => { const id = e.target.value; if (!id || id === cur) return; sel = 0;
   if (mode === 'db'){ const sn = await db.doc('carrousels/' + id).get(); if (sn.exists) ouvrir(id, sn.data()); }
@@ -594,8 +652,6 @@ $('#ajouter').addEventListener('click', () => { if (!data) return; snap(); const
   s.uid = uid(); const pos = data.slides.length && data.slides[data.slides.length - 1].type === 'cta' && t !== 'cta' ? data.slides.length - 1 : data.slides.length;
   data.slides.splice(pos, 0, s); sel = pos; tout(); changed(); });
 function bouger(dir){ if (!data) return; const j = sel + dir; if (j < 0 || j >= data.slides.length) return; snap(); const a = data.slides; [a[sel], a[j]] = [a[j], a[sel]]; sel = j; renderFilms(); renderStage(); renderPanel(); changed(); }
-$('#monter').addEventListener('click', () => bouger(-1));
-$('#descendre').addEventListener('click', () => bouger(1));
 $('#dupliquer').addEventListener('click', () => { if (!data || !data.slides.length) return; snap(); const c = JSON.parse(JSON.stringify(data.slides[sel])); c.uid = uid(); data.slides.splice(sel + 1, 0, c); sel++; tout(); changed(); });
 $('#suppr').addEventListener('click', () => { if (!data || !data.slides.length) return; snap(); data.slides.splice(sel, 1); sel = clamp(sel, 0, data.slides.length - 1); tout(); changed(); toast('Slide supprimée (↶ Annuler pour revenir).'); });
 $('#dl1').addEventListener('click', dlUne);
@@ -615,7 +671,7 @@ panel.addEventListener('input', e => {
   const map = { zoom: 'zoom', px: 'x', py: 'y', 'f-credit': 'credit', 'f-annot': 'annotation' };
   if (map[t.id]){ snap(); s.image[map[t.id]] = t.type === 'range' ? +t.value : t.value; rafraichir(); changed(); }
 });
-panel.addEventListener('change', e => { if (e.target.id === 'cnb'){ const s = data.slides[sel]; snap(); if (e.target.checked) delete s.image.nb; else s.image.nb = false; $('.cands')?.classList.toggle('couleur', !e.target.checked); rafraichir(); changed(); } if (e.target.id === 'nb'){ try { localStorage.setItem('oc-nb', e.target.checked ? '1' : '0'); } catch {} } if (e.target.id === 'f-fond'){ /* géré par input */ } });
+panel.addEventListener('change', e => { if (e.target.id === 'cnb'){ const s = data.slides[sel]; snap(); if (e.target.checked) s.image.nb = true; else delete s.image.nb; $('.cands')?.classList.toggle('nb', e.target.checked); rafraichir(); changed(); } if (e.target.id === 'nb'){ try { localStorage.setItem('oc-nb', e.target.checked ? '1' : '0'); } catch {} } if (e.target.id === 'f-fond'){ /* géré par input */ } });
 panel.addEventListener('click', async e => {
   const t = e.target;
   if (t.closest('#zone')) $('#fichier').click();
@@ -623,11 +679,15 @@ panel.addEventListener('click', async e => {
   const sg = t.closest('.seg button'); if (sg){ iaPortee = sg.dataset.p; document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b === sg); b.setAttribute('aria-pressed', b === sg); }); return; }
   const ch = t.closest('[data-chip]'); if (ch){ const q = $('#iaq'); q.value = (q.value.trim() ? q.value.trim() + '\n' : '') + ch.dataset.chip + ' '; q.focus(); return; }
   if (t.id === 'iago') demanderClaude();
+  if (t.id === 'apprendre') apprendre(false);
+  if (t.dataset && t.dataset.oubli !== undefined){ regles.splice(+t.dataset.oubli, 1); sauverRegles(); renderPanel(); toast('Règle oubliée.'); }
+  if (t.id === 'regle-ok'){ const v = ($('#regle-n').value || '').trim(); if (v){ regles.push(v.slice(0, 200)); sauverRegles(); renderPanel(); toast('Règle ajoutée ✓'); } }
   if (t.id === 'iastop' && iaCtl) iaCtl.abort();
   if (t.id === 'sansphoto'){ const s = data.slides[sel]; snap(); delete s.image.asset; delete s.image.cand; delete s.image.credit; if (tmpUrls[s.uid]){ URL.revokeObjectURL(tmpUrls[s.uid]); delete tmpUrls[s.uid]; } rafraichir(); renderPanel(); changed(); }
   if (t.id === 'c-copleg'){ try { await navigator.clipboard.writeText(data.legende || ''); toast('Légende copiée ✓'); } catch { toast('Copie bloquée : sélectionne le texte à la main.'); } }
 });
-panel.addEventListener('keydown', e => { if (e.target.id === 'iaq' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); demanderClaude(); } if (e.target.id === 'zone' && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); $('#fichier').click(); } });
+panel.addEventListener('toggle', e => { if (e.target.id === 'memo') memoOuvert = e.target.open; }, true);
+panel.addEventListener('keydown', e => { if (e.target.id === 'regle-n' && e.key === 'Enter'){ e.preventDefault(); $('#regle-ok').click(); } if (e.target.id === 'iaq' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); demanderClaude(); } if (e.target.id === 'zone' && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); $('#fichier').click(); } });
 $('#fichier').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) poserPhoto(f); });
 document.addEventListener('paste', e => {
   if (!data) return;
@@ -668,7 +728,8 @@ new ResizeObserver(() => renderStage()).observe($('#stage'));
 // ---------- démarrage ----------
 renderPanel(); renderStage();
 function demarrerLocal(){
-  mode = 'local'; setEtat('Mode local (cet appareil)');
+  mode = 'local';
+  try { const v = JSON.parse(localStorage.getItem(LSR) || 'null'); if (v && Array.isArray(v.regles)) regles = v.regles; } catch {} setEtat('Mode local (cet appareil)');
   let all = {}; try { all = JSON.parse(localStorage.getItem(LS) || '{}'); } catch {}
   liste = Object.entries(all).sort((a,b) => (b[1].maj||0) - (a[1].maj||0)).map(([id,d]) => ({ id, titre: d.titre }));
   if (liste.length){ const c = localStorage.getItem('oc-cur'); const id = all[c] ? c : liste[0].id; ouvrir(id, all[id]); } else { const ex = JSON.parse(document.getElementById('exemple').textContent); creer(ex); }
@@ -683,6 +744,7 @@ function demarrerLocal(){
   if (fini) return;
   mode = 'db';
   let premier = true;
+  db.doc('style/regles').onSnapshot(sn => { const v = sn.exists ? sn.data() : null; if (v && Array.isArray(v.regles)){ regles = v.regles.filter(x => typeof x === 'string'); if (!document.activeElement || !document.activeElement.closest('#panel')) renderPanel(); } }, () => {});
   db.collection('carrousels').onSnapshot(sn => {
     if (sn.metadata.fromCache && premier && sn.empty) return;
     fini = true; clearTimeout(minuteur);

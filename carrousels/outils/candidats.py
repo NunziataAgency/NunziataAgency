@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Cherche des photos libres de droits (Wikimedia Commons) pour chaque slide d'un carrousel.
+"""Cherche des photos libres de droits (Pixabay si PIXABAY_KEY est défini, puis Wikimedia Commons) pour chaque slide d'un carrousel.
 
 Usage : python3 candidats.py <carrousel.json> <dossier_sortie> [nb_par_slide=12]
 
 Pour chaque slide qui a une image, on lance la recherche « image.recherche »
-(plusieurs requêtes possibles, séparées par « | »), on garde les JPEG/PNG d'au
+(plusieurs requêtes possibles, séparées par « | », alternées pour varier les sujets), on garde les JPEG/PNG d'au
 moins 1000 px de large, on télécharge la vignette 1280 px proposée par l'API et
 on écrit <dossier>/<uid>-NN.jpg + <dossier>/candidats.json :
   { "<uid>": [ {"f": "<uid>-01.jpg", "credit": "...", "licence": "CC BY-SA 4.0", "page": "https://..."} ] }
 Rythme volontairement lent (pause entre requêtes, attente sur 429) pour respecter Commons.
 """
-import json, re, subprocess, sys, time, html, urllib.parse
+import json, os, re, subprocess, sys, time, html, hashlib, shutil, urllib.parse
 from pathlib import Path
 from io import BytesIO
 from PIL import Image
 
 API = 'https://commons.wikimedia.org/w/api.php'
-PAUSE = 1.5
+PAUSE = 2.5
 
 
 def curl(url, binaire=False):
@@ -39,7 +39,7 @@ def propre(s):
 
 def chercher(q, n):
     p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': 'filetype:bitmap ' + q,
-         'gsrnamespace': '6', 'gsrlimit': '40', 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata',
+         'gsrnamespace': '6', 'gsrlimit': '20', 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata',
          'iiurlwidth': '1280', 'iiextmetadatafilter': 'Artist|LicenseShortName'}
     txt = curl(API + '?' + urllib.parse.urlencode(p))
     time.sleep(PAUSE)
@@ -59,6 +59,25 @@ def chercher(q, n):
     return out
 
 
+PIXABAY_KEY = os.environ.get('PIXABAY_KEY', '').strip()
+
+
+def chercher_pixabay(q, n):
+    """Banque Pixabay (licence libre, usage commercial OK, sans attribution). Clé gratuite dans PIXABAY_KEY."""
+    if not PIXABAY_KEY:
+        return []
+    p = {'key': PIXABAY_KEY, 'q': q[:100], 'image_type': 'photo', 'per_page': str(max(3, min(n, 50))), 'safesearch': 'true', 'order': 'popular'}
+    txt = curl('https://pixabay.com/api/?' + urllib.parse.urlencode(p))
+    if not txt:
+        return []
+    out = []
+    for hit in json.loads(txt).get('hits', []):
+        if hit.get('imageWidth', 0) < 1000 or not hit.get('largeImageURL'):
+            continue
+        out.append({'url': hit['largeImageURL'], 'page': hit.get('pageURL', ''), 'auteur': propre(hit.get('user', '')) + ' / Pixabay', 'licence': 'Licence Pixabay'})
+    return out[:n]
+
+
 def main():
     src, dest = Path(sys.argv[1]), Path(sys.argv[2])
     n = int(sys.argv[3]) if len(sys.argv) > 3 else 12
@@ -71,27 +90,35 @@ def main():
         if not img or not uid:
             continue
         reqs = [x.strip() for x in (img.get('recherche') or img.get('description') or '').split('|') if x.strip()]
+        # on alterne les requêtes pour varier les sujets (q1, q2, q3, q1, q2…)
+        # Pixabay d'abord (rapide, beau), Wikimedia Commons en complément (personnes, lieux, archives)
+        par_q = [chercher_pixabay(q, n) + chercher(q, n) if PIXABAY_KEY else chercher(q, n) for q in reqs]
         trouves, vus = [], set()
-        for q in reqs:
-            for c in chercher(q, n):
-                if c['url'] not in vus:
-                    vus.add(c['url']); trouves.append(c)
+        for rang in range(n):
+            for q, res in zip(reqs, par_q):
+                if rang < len(res) and res[rang]['url'] not in vus:
+                    vus.add(res[rang]['url']); trouves.append(dict(res[rang], q=q))
         trouves = trouves[:n]
+        cache = dest.parent / '_cache'; cache.mkdir(exist_ok=True)
         liste = []
-        for i, c in enumerate(trouves, 1):
-            b = curl(c['url'], binaire=True)
-            time.sleep(PAUSE)
-            if not b:
-                continue
-            try:
-                im = Image.open(BytesIO(b)).convert('RGB')
-            except Exception:
-                continue
-            im.thumbnail((1280, 1280))
-            nom = f'{uid}-{i:02d}.jpg'
-            im.save(dest / nom, quality=84)
+        for c in trouves:
             credit = 'Photo : ' + (c['auteur'] or 'Wikimedia Commons') + (f" · {c['licence']}" if c['licence'] else '')
-            liste.append({'f': nom, 'credit': credit, 'licence': c['licence'], 'page': c['page']})
+            cle = hashlib.sha1(c['url'].encode()).hexdigest()
+            cf = cache / (cle + '.jpg')
+            nom = f'{uid}-{cle[:10]}-{len(liste) + 1:02d}.jpg'  # nom unique : une photo déjà choisie ne change jamais
+            if not cf.exists():
+                b = curl(c['url'], binaire=True)
+                time.sleep(PAUSE if 'wikimedia' in c['url'] else 0.3)
+                if not b:
+                    continue
+                try:
+                    im = Image.open(BytesIO(b)).convert('RGB')
+                except Exception:
+                    continue
+                im.thumbnail((1280, 1280))
+                im.save(cf, quality=84)
+            shutil.copyfile(cf, dest / nom)
+            liste.append({'f': nom, 'credit': credit, 'licence': c['licence'], 'page': c['page'], 'q': c['q']})
         manif[uid] = liste
         manif_f.write_text(json.dumps(manif, ensure_ascii=False, indent=1))
         print(f'{uid} : {len(liste)} photos ({" | ".join(reqs)})', flush=True)
