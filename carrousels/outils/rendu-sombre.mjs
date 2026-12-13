@@ -60,9 +60,9 @@ function slide(s) {
       return `<section class="slide citation">${photo(s.image, 'plein')}<div class="voile"></div>
         <div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</section>`;
     case 'cta':
-      const blancCta = (s.fond || 'blanc') === 'blanc', logoCta = blancCta ? LOGO_N : LOGO_B;
-      return `<section class="slide cta${blancCta ? ' blanc' : ''}"><div class="txt"><h2>${inline(s.titre)}</h2>${paras(s.texte)}</div>
-        <div class="tel"><div class="ecran">${ecran(s.une)}</div></div></section>`;
+      // Dernière slide façon NBS : étiquette, texte aligné à gauche, téléphone entier en bas, pas de logo
+      return `<section class="slide cta">${s.etiquette ? `<div class="eti"><span>${inline(s.etiquette)}</span></div>` : ''}<div class="txt">${paras(s.texte)}</div>
+        <div class="tel"><div class="encoche"></div><div class="ecran">${ecran(s.une)}</div></div></section>`;
   }
   throw new Error('type inconnu : ' + s.type);
 }
@@ -125,19 +125,14 @@ img.marque{left:50%;right:auto;transform:translateX(-50%);height:54px;filter:dro
 .citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
 .citation .voile{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.95) 100%)}
 /* cta */
-.cta.blanc{background:#fff;color:#111}
-.cta.blanc .txt p{color:#333}
-.cta.blanc em.j{color:#111;background:linear-gradient(transparent 55%,#FED730 55%)}
-.cta.blanc .tel{background:#111;box-shadow:0 30px 70px rgba(0,0,0,.22)}
-.cta.blanc .marque:not(img){color:#111;text-shadow:none}
-.cta .txt{padding:80px 100px 0;text-align:center}
-.cta h2{font-size:62px;margin-bottom:34px}
-.cta .txt p{font-size:34px;color:#ddd}
-.cta .txt p.puce{padding-left:0;margin:0 0 6px;font-size:32px;color:#111}
-.cta .txt p.puce::before{content:'✓';position:static;margin-right:14px;color:#111;background:#FED730;border-radius:50%;display:inline-block;width:40px;height:40px;line-height:40px;font-size:24px;text-align:center;vertical-align:3px}
-.cta .txt p.puce+p:not(.puce){margin-top:30px}
-.cta:not(.blanc) .txt p.puce{color:#fff}
-.tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-40px;width:400px;height:700px;border-radius:56px;background:#222;padding:14px;box-shadow:0 0 0 2px #444,0 30px 80px rgba(254,215,48,.12)}
+.cta{background:#fff;color:#111}
+.cta .eti{text-align:center;padding-top:96px}
+.cta .eti span{font-size:60px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;background:linear-gradient(transparent 58%,#FED730 58%,#FED730 92%,transparent 92%);padding:0 6px}
+.cta .txt{padding:60px 100px 0;text-align:left}
+.cta .txt p{font-size:42px;line-height:1.5;color:#111;margin-bottom:46px}
+.cta .txt b{font-weight:800}
+.tel{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:330px;height:620px;border-radius:52px;background:#111;padding:13px;box-shadow:0 28px 60px rgba(0,0,0,.22)}
+.encoche{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#111;z-index:2}
 .ecran{width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden}
 .ecran{padding:46px 22px 0}
 .ecran .ban{width:100%;display:block}
