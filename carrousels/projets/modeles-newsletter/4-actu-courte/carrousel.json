@@ -1,0 +1,30 @@
+{
+  "titre": "Modèle 4 · L'actu courte (3 slides) · Tesla et SpaceX abandonnent",
+  "source": "Newsletter O&C du 11 décembre 2026, sujet 2/.",
+  "slides": [
+    {
+      "type": "couverture",
+      "etiquette": "BREAKING",
+      "titre": "Tesla et SpaceX ==ne fusionneront pas==",
+      "sous_titre": "Ce qu'il faut savoir en 2 slides",
+      "image": {
+        "description": "Elon Musk, l'air contrarié",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "EN BREF",
+      "texte": "→ Le deal pesait **3 400 milliards de dollars**, 10 fois le record\n\n→ Musk a été ==écarté des négociations==\n\n→ Tesla avait pris **+19 %** sur la rumeur, tout reperdu en une séance",
+      "image": {
+        "description": "Elon Musk sur scène",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "cta",
+      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+    }
+  ]
+}

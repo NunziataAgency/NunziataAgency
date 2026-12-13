@@ -1,0 +1,80 @@
+{
+  "titre": "Modèle 3 · Le classement · Les plus gros yachts de Saint-Barth",
+  "source": "Newsletter O&C du 11 décembre 2026, sujet 4/.",
+  "compteur": true,
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Les milliardaires fêtent le Nouvel An… ==en France==",
+      "sous_titre": "Les 3 plus gros yachts attendus à Saint-Barth",
+      "image": {
+        "description": "Vue aérienne de Gustavia pleine de superyachts",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "classement",
+      "bandeau": "Les plus gros yachts de Saint-Barth",
+      "rang": "3",
+      "nom": "Koru",
+      "chiffre": "≈ 125 m",
+      "texte": "Le voilier de **Jeff Bezos**.",
+      "image": {
+        "description": "Le yacht Koru en mer",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "classement",
+      "bandeau": "Les plus gros yachts de Saint-Barth",
+      "rang": "2",
+      "nom": "Rising Sun",
+      "chiffre": "≈ 138 m",
+      "texte": "Celui de **David Geffen**, cofondateur de DreamWorks.",
+      "image": {
+        "description": "Le yacht Rising Sun",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "classement",
+      "bandeau": "Les plus gros yachts de Saint-Barth",
+      "rang": "1",
+      "nom": "Dragonfly",
+      "chiffre": "≈ 142 m",
+      "texte": "Celui de **Sergey Brin**, cofondateur de Google.",
+      "image": {
+        "description": "Le yacht Dragonfly",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "LES CHIFFRES FOUS",
+      "texte": "→ **226 superyachts** autour d'une île de 10 000 habitants\n\n→ Une vingtaine valent ==plus de 200 M$ pièce==\n\n→ **3 384 marins** pour seulement 1 810 passagers",
+      "image": {
+        "description": "Rangée de yachts amarrés à Gustavia",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "ET POUR LOUER ?",
+      "texte": "Sur les 226, **155 sont à louer**.\n\nComptez ==3 M$ la semaine== pour les plus gros.\n\nEt 100 000 $ pour un « petit » de 20 à 30 m, hors carburant. Une bagatelle.",
+      "image": {
+        "description": "Pont arrière d'un yacht avec piscine",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "texte",
+      "texte": "Pendant que les yachts se battent pour une place au port…\n\n==Saint-Barth reste une île française.==\n\nLe plus grand rassemblement de milliardaires de la planète se fait chez nous.",
+      "signature": "Si tu as apprécié ce contenu… 👉"
+    },
+    {
+      "type": "cta",
+      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+    }
+  ]
+}

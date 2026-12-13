@@ -1,0 +1,73 @@
+{
+  "titre": "Modèle 1 · L'explication · Le business le plus scandaleux d'Internet",
+  "source": "Newsletter O&C du 8 décembre 2026, sujet 1/.",
+  "compteur": true,
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Effacer son passé de Google, ça s'achète. ==Même Epstein l'a fait.==",
+      "sous_titre": "Le business le plus scandaleux d'Internet",
+      "image": {
+        "description": "Page de résultats Google floutée, ou Jeffrey Epstein",
+        "source": "photo de presse ou capture maison"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "FLASHBACK",
+      "texte": "**En 2010, Epstein reçoit un mail d'un certain Al Seckel.**\n\nSon offre : créer 3 faux sites pour repousser les articles gênants ==en page 2 de Google==.\n\nLa facture : 25 000 à 40 000 $.",
+      "image": {
+        "description": "Jeffrey Epstein (photo d'archive)",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "LE MARCHÉ",
+      "texte": "**L'e-réputation pèse aujourd'hui 7 milliards.**\n\nLe leader, Eliminalia, facture environ ==1 000 € l'article effacé==.\n\nSon plus gros contrat : 430 000 € pour un banquier.",
+      "image": {
+        "description": "Capture du site d'Eliminalia",
+        "source": "capture d'écran maison",
+        "format": "encadre"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "LA MÉTHODE",
+      "texte": "→ **Étape 1 :** une lettre d'avocat au site qui a publié l'article\n\n→ **Étape 2 :** une fausse plainte pour plagiat, avec ==une copie antidatée==\n\n→ **Étape 3 :** noyer le tout sous des centaines de faux sites",
+      "image": {
+        "description": "Lettre officielle avec tampon",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "LE DÉTAIL QUI TUE",
+      "texte": "Plus de **600 faux sites** remplis de contenus flatteurs.\n\nRésultat : un pilote s'est retrouvé présenté comme ==« expert en chihuahuas »==.",
+      "image": {
+        "description": "Un chihuahua très sérieux",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "texte_image",
+      "fond": "sombre",
+      "rubrique": "UN PEU DE RECUL",
+      "texte": "Avec l'IA, fabriquer 600 faux sites ne coûte presque plus rien.\n\nVoici venir ==les mercenaires de la réputation==.\n\nMachiavel jugeait les mercenaires « inutiles et dangereux ». L'un d'eux a pourtant fini duc de Milan.",
+      "image": {
+        "description": "Portrait de Machiavel (tableau)",
+        "source": "domaine public"
+      }
+    },
+    {
+      "type": "texte",
+      "texte": "Ce qu'on retient :\n\nSur Internet, ce qu'on ne peut pas effacer, ==on l'enterre sous le bruit==.\n\nEt demain, le bruit sera fabriqué par l'IA.",
+      "signature": "Si tu as apprécié ce contenu… 👉"
+    },
+    {
+      "type": "cta",
+      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+    }
+  ]
+}

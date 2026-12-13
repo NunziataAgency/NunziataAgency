@@ -25,6 +25,8 @@ const paras = s => String(s ?? '').split(/\n\s*\n/).map(p => {
   return t.startsWith('→') ? `<p class="puce">${inline(t)}</p>` : `<p>${inline(t)}</p>`;
 }).join('');
 
+// capture de la vraie newsletter (bannière métro) affichée dans le téléphone de la dernière slide
+const ECRAN = (() => { const f = new URL('../marque/newsletter-mobile.png', import.meta.url).pathname; return existsSync(f) ? f : null; })();
 const LOGO = `<div class="logo">ORDER <i>&amp;</i> CHAOS</div>`;
 const BADGE = `<div class="badge">O<i>&amp;</i>C</div>`;
 
@@ -49,9 +51,7 @@ function slide(s, i, n) {
       <div class="gros">${inline(s.chiffre)}</div><div class="txt">${paras(s.texte)}</div>${visuel(s.image)}${BADGE}</section>`;
     case 'texte': return `<section class="slide texte-seul">${CPT(i, n)}<div class="txt">${RUB(s)}${paras(s.texte)}</div>${s.signature ? `<div class="fin"><hr><p class="merci">${inline(s.signature)}</p>${LOGO}</div>` : ''}</section>`;
     case 'cta': return `<section class="slide cta"><h2>${inline(s.titre)}</h2><div class="txt">${paras(s.texte)}</div>
-      <div class="tel"><div class="ecran"><div class="nl-tete">Order &amp; Chaos</div><div class="nl-date">Mardi · 5 min de lecture</div>
-      <div class="nl-t">${esc(s.une || 'Le rapport stratégique de la semaine')}</div>${'<div class="l"></div>'.repeat(4)}<div class="l c"></div>
-      <div class="nl-s">LES 3 SIGNAUX DE LA SEMAINE</div>${'<div class="l"></div>'.repeat(3)}<div class="l c"></div></div></div>${BADGE}</section>`;
+      <div class="tel"><div class="ecran">${ECRAN ? `<img src="file://${ECRAN}" alt="">` : `<div class="nl-tete">Order &amp; Chaos</div><div class="nl-t">${esc(s.une || 'Le rapport stratégique de la semaine')}</div>${'<div class="l"></div>'.repeat(4)}`}</div></div>${BADGE}</section>`;
   }
   throw new Error('type inconnu : ' + s.type);
 }
@@ -123,7 +123,8 @@ b{font-weight:700}
 .cta h2{font-size:58px;line-height:1.15;font-weight:800;margin-bottom:44px}
 .cta .txt p{font-size:36px}
 .tel{margin-top:56px;width:330px;height:640px;border-radius:52px;background:#0A0A0A;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
-.ecran{width:100%;height:100%;border-radius:40px;background:#fff;padding:54px 26px;text-align:left;overflow:hidden}
+.ecran{width:100%;height:100%;border-radius:40px;background:#fff;text-align:left;overflow:hidden}
+.ecran img{width:100%;display:block;padding-top:34px}
 .nl-tete{font-family:Anton,Impact,sans-serif;font-size:30px;text-align:center;border-bottom:3px solid #FED730;padding-bottom:10px}
 .nl-date{font-size:15px;color:#888;text-align:center;margin:10px 0 22px}
 .nl-t{font-size:21px;font-weight:800;line-height:1.25;margin-bottom:16px}

@@ -1,0 +1,66 @@
+{
+  "titre": "Modèle 2 · Les 5 news de la semaine (7-13 décembre)",
+  "source": "Newsletters O&C du 8 et du 11 décembre 2026.",
+  "compteur": true,
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": "Les 5 news business & tech ==de la semaine==",
+      "sous_titre": "Du 7 au 13 décembre",
+      "image": {
+        "description": "Elon Musk (la semaine Tesla / SpaceX)",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "1 · CRYPTO",
+      "texte": "**Le Bitcoin passe sous les 41 000 $.**\n\nAprès une alerte de la NSA sur la cryptographie, il perd ==plus d'un quart de sa valeur en 3 jours==.\n\nSon record : 126 000 $ en octobre 2025.",
+      "image": {
+        "description": "Pièce de Bitcoin ou courbe du cours",
+        "source": "banque d'images ou capture TradingView"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "2 · BUSINESS",
+      "texte": "**Tesla et SpaceX ne fusionneront pas.**\n\nLe projet pesait environ ==3 400 milliards de dollars==, près de 10 fois le précédent record.\n\nTesla avait pris 19 % sur la rumeur. Tout reperdu en une séance.",
+      "image": {
+        "description": "Une Tesla et une fusée SpaceX",
+        "source": "photos de presse"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "3 · IA",
+      "texte": "**L'hypothèse de Riemann est démontrée.**\n\nLes plus grands mathématiciens s'y cassaient les dents depuis 1859.\n\nUn chercheur d'Anthropic l'a résolue ==avec Claude, en 40 jours==.",
+      "image": {
+        "description": "Tableau noir couvert d'équations",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "4 · ARGENT",
+      "texte": "**Saint-Barth, le rendez-vous des milliardaires.**\n\nLe 31 décembre dernier, ==226 superyachts== mouillaient autour de l'île, contre 170 un an plus tôt.\n\nLes plus gros se louent 3 M$ la semaine. Une bagatelle.",
+      "image": {
+        "description": "Port de Gustavia rempli de yachts",
+        "source": "photo de presse"
+      }
+    },
+    {
+      "type": "texte_image",
+      "rubrique": "5 · SOCIÉTÉ",
+      "texte": "**Seuls 17 % des gens veulent accélérer l'IA.**\n\n==60 % préfèreraient la freiner.==\n\nEt toi, tu es dans quel camp ? Dis-le en commentaire.",
+      "image": {
+        "description": "Foule regardant un écran géant",
+        "source": "banque d'images"
+      }
+    },
+    {
+      "type": "cta",
+      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "L'essentiel de l'actu business & IA, décrypté chaque mardi et vendredi. 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+    }
+  ]
+}
