@@ -1,10 +1,10 @@
 {
   "titre": "Style sombre · Modèle 2 · Les 5 news de la semaine (7-13 décembre)",
-  "source": "Newsletters O&C du 8 et du 11 décembre 2026.",
+  "source": "Newsletters O&C du 8 et du 11 décembre 2026. Textes repris au plus près de la newsletter.",
   "slides": [
     {
       "type": "couverture",
-      "titre": "Les 5 news business & tech à retenir cette semaine",
+      "titre": "Les 5 news business & IA de la semaine",
       "sous_titre": "Du 7 au 13 décembre →",
       "image": {
         "description": "Elon Musk, plein cadre",
@@ -13,8 +13,8 @@
     },
     {
       "type": "texte",
-      "intertitre": "1. Le Bitcoin plonge",
-      "texte": "Après une alerte de la NSA sur la cryptographie, il perd **plus d'un quart de sa valeur en 3 jours** et passe sous les 41 000 $.\n\nSon record : 126 000 $, en octobre 2025.",
+      "intertitre": "1/ Le Bitcoin n'a pas survécu",
+      "texte": "**Ça décroche fort :** après l'alerte de la NSA, il perd plus d'un quart de sa valeur en trois jours et passe **sous les 41 000 $**.\n\nUne pensée affectueuse aux crypto bros…",
       "image": {
         "description": "Pièce de Bitcoin",
         "source": "banque d'images"
@@ -22,28 +22,28 @@
     },
     {
       "type": "texte",
-      "intertitre": "2. Tesla et SpaceX, c'est fini",
-      "texte": "Le projet de fusion pesait **3 400 milliards de dollars**, 10 fois le précédent record.\n\nTesla avait pris 19 % sur la rumeur. Tout reperdu en une séance.",
+      "intertitre": "2/ Tesla et SpaceX ont rompu",
+      "texte": "**Fin des discussions :** le projet pesait environ **3 400 milliards de dollars**, près de dix fois le précédent record.\n\n**La rumeur a coûté cher :** +19 % en deux semaines, tout reperdu en une séance…",
       "image": {
         "description": "Elon Musk sur scène",
         "source": "photo de presse",
-        "annotation": "Elon Musk, des deux côtés de la table"
+        "annotation": "Musk contre Musk"
       }
     },
     {
       "type": "texte",
-      "intertitre": "3. Claude résout un mystère de 1859",
-      "texte": "L'hypothèse de Riemann, l'un des plus grands problèmes des maths, a été démontrée **par un chercheur d'Anthropic avec Claude**, en 40 jours.",
+      "fond": "noir",
+      "intertitre": "3/ La fin du génie humain ?",
+      "texte": "**Le Graal est trouvé :** depuis 1859, les plus grands mathématiciens se cassaient les dents sur l'hypothèse de Riemann.\n\nUn chercheur d'Anthropic l'a démontrée **avec Claude, en une quarantaine de jours**.",
       "image": {
         "description": "Tableau noir couvert d'équations",
         "source": "banque d'images"
-      },
-      "fond": "noir"
+      }
     },
     {
       "type": "texte",
-      "intertitre": "4. Saint-Barth, le repaire des milliardaires",
-      "texte": "Le 31 décembre dernier, **226 superyachts** mouillaient autour de l'île, contre 170 un an plus tôt.\n\nLes plus gros se louent 3 M$ la semaine.",
+      "intertitre": "4/ Les milliardaires se ruent sur la France",
+      "texte": "**Pas à Courchevel, mais à Saint-Barth :** 226 superyachts pour le réveillon, contre 170 un an plus tôt.\n\nComptez 3 M$ la semaine pour les plus gros. Une bagatelle.",
       "image": {
         "description": "Port de Gustavia plein de yachts",
         "source": "photo de presse"
@@ -51,17 +51,17 @@
     },
     {
       "type": "texte",
-      "intertitre": "5. L'IA divise",
-      "texte": "Seuls **17 %** des gens veulent l'accélérer. **60 %** préfèreraient la freiner.\n\nEt toi, tu es dans quel camp ?",
+      "intertitre": "5/ Dans quel camp de l'IA êtes-vous ?",
+      "texte": "Seuls **17 %** des gens voudraient l'accélérer, et **60 %** la freiner.\n\nAlors évitez d'avouer votre amour pour Arthur Mensch entre la dinde et la bûche…",
       "image": {
-        "description": "Foule devant un écran géant",
+        "description": "Repas de Noël en famille",
         "source": "banque d'images"
       }
     },
     {
       "type": "cta",
-      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
-      "texte": "Nos **rapports stratégiques en business & IA**, chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+      "titre": "Rejoignez les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "Nos **rapports stratégiques en business & IA**, sélectionnés et décryptés par nos soins. Chaque mardi et vendredi, 5 min de lecture.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien."
     }
   ],
   "fond_defaut": "blanc"

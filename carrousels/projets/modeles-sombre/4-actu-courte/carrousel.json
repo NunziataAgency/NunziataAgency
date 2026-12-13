@@ -1,12 +1,12 @@
 {
   "titre": "Style sombre · Modèle 4 · Tesla et SpaceX abandonnent",
-  "source": "Newsletter O&C du 11 décembre 2026, sujet 2/.",
+  "source": "Newsletter O&C du 11 décembre 2026, sujet 2/. Textes repris au plus près de la newsletter.",
   "slides": [
     {
       "type": "couverture",
       "etiquette": "BREAKING",
-      "titre": "Tesla et SpaceX ne fusionneront pas",
-      "sous_titre": "On t'explique →",
+      "titre": "Tesla et SpaceX ont rompu",
+      "sous_titre": "On vous explique →",
       "image": {
         "description": "Elon Musk, l'air contrarié",
         "source": "photo de presse"
@@ -14,7 +14,7 @@
     },
     {
       "type": "texte",
-      "texte": "Le projet pesait **3 400 milliards de dollars**, près de 10 fois le précédent record.\n\nMusk a été **écarté des négociations** pour éviter le conflit d'intérêts.\n\nSur la rumeur, Tesla avait pris **19 %**. Tout reperdu en une séance.",
+      "texte": "**Musk contre Musk :** des deux côtés de la table, il a été écarté des négociations.\n\n**C'est pas la taille qui compte :** SpaceX vaut plus que Tesla, mais c'est Tesla qui exigeait une prime.\n\n**Ça a coûté cher :** +19 % sur la rumeur, tout reperdu en une séance…",
       "image": {
         "description": "Une Tesla et une fusée SpaceX",
         "source": "photos de presse"
@@ -22,8 +22,8 @@
     },
     {
       "type": "cta",
-      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
-      "texte": "Nos **rapports stratégiques en business & IA**, chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+      "titre": "Rejoignez les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "Nos **rapports stratégiques en business & IA**, sélectionnés et décryptés par nos soins. Chaque mardi et vendredi, 5 min de lecture.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien."
     }
   ],
   "fond_defaut": "blanc"

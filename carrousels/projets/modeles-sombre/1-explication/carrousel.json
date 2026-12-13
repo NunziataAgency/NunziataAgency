@@ -1,11 +1,11 @@
 {
   "titre": "Style sombre · Modèle 1 · Le business le plus scandaleux d'Internet",
-  "source": "Newsletter O&C du 8 décembre 2026, sujet 1/.",
+  "source": "Newsletter O&C du 8 décembre 2026, sujet 1/. Textes repris au plus près de la newsletter.",
   "slides": [
     {
       "type": "couverture",
-      "titre": "Comment Epstein a essayé d'effacer son passé de Google ?",
-      "sous_titre": "On t'explique →",
+      "titre": "Le business le plus scandaleux d'Internet",
+      "sous_titre": "On vous explique →",
       "image": {
         "description": "Jeffrey Epstein (photo d'archive), plein cadre",
         "source": "photo de presse"
@@ -13,17 +13,16 @@
     },
     {
       "type": "texte",
-      "texte": "En 2010, Jeffrey Epstein reçoit un mail d'un certain **Al Seckel**.\n\nSa proposition : créer **3 faux sites** pour repousser les articles gênants en page 2 de Google.\n\nLe prix : **25 000 à 40 000 $**.",
+      "texte": "**Epstein a payé pour nettoyer Google :** en 2010, un an après sa sortie de prison, il reçoit un mail.\n\n« Ça t'intéresserait que toute la merde qui sort sur Google quand on tape ton nom disparaisse ? »",
       "image": {
-        "description": "Capture du mail ou Epstein de dos",
-        "source": "documents publiés / photo de presse",
-        "annotation": "Jeffrey Epstein en 2008"
+        "description": "Jeffrey Epstein",
+        "source": "photo de presse",
+        "annotation": "Jeffrey Epstein"
       }
     },
     {
       "type": "texte",
-      "intertitre": "Dans les faits",
-      "texte": "Effacer sa réputation est devenu **un vrai métier**.\n\nL'e-réputation pèse aujourd'hui environ **7 milliards**.",
+      "texte": "Son expéditeur, **Al Seckel**, monte alors **trois faux sites à sa gloire** (science, philanthropie et… NBA).\n\n**Le but :** repousser les articles sur sa condamnation en page 2 de Google. Facture : 25 000 à 40 000 $.",
       "image": {
         "description": "Page de résultats Google floutée",
         "source": "capture d'écran maison"
@@ -31,9 +30,9 @@
     },
     {
       "type": "citation",
-      "texte": "Le leader du secteur, Eliminalia, facture environ 1 000 € par article effacé.",
+      "texte": "**Un business à 7 milliards :** chez Eliminalia, effacer un article coûte environ 1 000 €. Son plus gros contrat connu ?",
       "citation": "430 000 €",
-      "source": "Son plus gros contrat, pour un banquier.",
+      "source": "Pour un banquier soupçonné de blanchiment…",
       "image": {
         "description": "Billets ou coffre de banque, ambiance sombre",
         "source": "banque d'images"
@@ -41,16 +40,16 @@
     },
     {
       "type": "texte",
-      "intertitre": "Concrètement",
-      "texte": "→ **Étape 1 :** une lettre d'avocat au site qui a publié l'article.\n\n→ **Étape 2 :** une fausse plainte pour plagiat, avec une copie **antidatée** de l'article.\n\n→ **Étape 3 :** noyer le tout sous des centaines de faux sites.",
+      "intertitre": "Le playbook, pas toujours légal",
+      "texte": "→ **1/ Mettre la pression :** une lettre d'avocat et l'article disparaît.\n\n→ **2/ La fausse plainte :** l'agence antidate une copie de l'article, puis accuse le journal de plagiat. L'hébergeur coupe le site.",
       "image": {
-        "description": "Lettre officielle avec tampon, éclairage sombre",
+        "description": "Lettre d'avocat avec tampon",
         "source": "banque d'images"
       }
     },
     {
       "type": "texte",
-      "texte": "Pour l'étape 3, on parle de **plus de 600 faux sites** remplis de contenus flatteurs.\n\nRésultat : un pilote s'est retrouvé présenté comme **« expert en chihuahuas »**…",
+      "texte": "→ **3/ La noyade :** plus de 600 faux sites publient des articles flatteurs.\n\nUn pilote accusé de blanchiment est ainsi devenu… **expert en chihuahuas**.",
       "image": {
         "description": "Un chihuahua très sérieux",
         "source": "banque d'images",
@@ -59,36 +58,28 @@
     },
     {
       "type": "texte",
-      "intertitre": "Un peu de recul.",
-      "texte": "Avec l'IA, créer 600 faux sites ne coûte presque plus rien.\n\nOn va voir arriver **des mercenaires de la réputation**.",
+      "fond": "noir",
+      "intertitre": "Les faiseurs de rois 2.0",
+      "texte": "Avec l'IA, on va voir naître **des mercenaires de la réputation**, prêts à sauver ou à détruire n'importe qui pour le plus offrant.",
       "image": {
         "description": "Portrait de Machiavel (tableau)",
         "source": "domaine public"
-      },
-      "fond": "noir"
+      }
     },
     {
       "type": "citation",
+      "texte": "Comme les condottieres du XVe siècle, que Machiavel jugeait…",
       "citation": "« Inutiles et dangereux »",
-      "source": "Machiavel, à propos des mercenaires. L'un d'eux a pourtant fini duc de Milan.",
+      "source": "… et pourtant, l'un a fini duc de Milan !",
       "image": {
         "description": "Statue ou tableau d'un condottiere",
         "source": "domaine public"
       }
     },
     {
-      "type": "texte",
-      "intertitre": "Bref.",
-      "texte": "Sur Internet, ce qu'on ne peut pas effacer, **on l'enterre sous le bruit**.\n\nEt demain, le bruit sera fabriqué par l'IA.",
-      "image": {
-        "description": "Écran d'ordinateur dans le noir",
-        "source": "banque d'images"
-      }
-    },
-    {
       "type": "cta",
-      "titre": "Rejoins les ==11 000 lecteurs== d'Order & Chaos",
-      "texte": "Nos **rapports stratégiques en business & IA**, chaque mardi et vendredi. Gratuit, 5 min de lecture.\n\n💬 Commente « **CHAOS** » et on t'envoie le lien."
+      "titre": "Rejoignez les ==11 000 lecteurs== d'Order & Chaos",
+      "texte": "Nos **rapports stratégiques en business & IA**, sélectionnés et décryptés par nos soins. Chaque mardi et vendredi, 5 min de lecture.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien."
     }
   ],
   "fond_defaut": "blanc"
