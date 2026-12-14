@@ -510,7 +510,7 @@ TYPES DE SLIDES (champs autorisés) :
 - texte : intertitre (optionnel, court), texte (≤ 260 caractères, 1 à 3 paragraphes), fond (« blanc » ou « noir », optionnel ; 1 slide noire max), image
 - citation : texte (phrase d'intro courte), citation (gros chiffre ou citation ≤ 40 caractères), source (ligne en dessous), image
 - cta : la dernière slide, à ne pas modifier sauf demande explicite.
-IMAGE de chaque slide qui en a une : {"description": "ce qu'on doit voir, en français", "recherche": "4 à 6 requêtes courtes en anglais pour Wikimedia Commons, séparées par |, sur des SUJETS VARIÉS (la personne citée, un lieu, un objet, une scène, une métaphore visuelle), pas 6 fois le même sujet"}.
+IMAGE de chaque slide qui en a une : {"description": "ce qu'on doit voir, en français", "recherche": "4 à 6 requêtes courtes en anglais, séparées par |, sur des SUJETS VARIÉS (la personne citée, un lieu, un objet, une scène, une métaphore visuelle), pas 6 fois le même sujet"}. Si la slide cite une personne ou une entreprise précise, mets EN PREMIER « @Nom » (ex. « @Jensen Huang | @Nvidia | data center | stock market screen ») : on récupère alors ses vraies photos libres (portrait officiel, conférences). Pour l'espace, « nasa: rocket launch » donne les archives NASA.
 Garde le champ "uid" des slides existantes. Une nouvelle slide n'a pas d'uid.`;
 const PHOTO_KEYS = ['asset','cand','x','y','zoom','credit','nb','annotation'];
 const CHAMPS_OK = { couverture: ['titre','sous_titre','etiquette'], texte: ['intertitre','texte','fond'], citation: ['texte','citation','source'], cta: ['titre','texte','une'] };
