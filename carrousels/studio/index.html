@@ -31,6 +31,9 @@ main{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:0;height:c
 #films{overflow-y:auto;padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .th{position:relative;width:162px;height:202.5px;border-radius:8px;overflow:hidden;cursor:pointer;outline:3px solid transparent;flex:none;background:#000}
 .th.on{outline-color:var(--j)}
+.th{cursor:grab}.th.glisse{opacity:.35}
+.th.av::before,.th.ap::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--j);z-index:10;border-radius:3px}
+.th.av::before{top:0}.th.ap::after{bottom:0}
 .th .sc{transform:scale(.15);transform-origin:0 0;width:1080px;height:1350px;pointer-events:none}
 .th b{position:absolute;left:6px;top:6px;background:#000c;color:#fff;font-size:12px;padding:1px 7px;border-radius:6px;z-index:9}
 .th em{position:absolute;right:6px;top:6px;background:var(--j);color:#111;font-size:11px;font-style:normal;font-weight:700;padding:1px 6px;border-radius:6px;z-index:9}
@@ -293,7 +296,7 @@ function renderChoix(){
 }
 function renderFilms(){
   if (!data){ $('#liste').innerHTML = ''; return; }
-  $('#liste').innerHTML = data.slides.map((s,i) => `<div class="th${i === sel ? ' on' : ''}" data-i="${i}" role="button" tabindex="0" aria-label="Slide ${i+1}"><b>${i+1}</b>${s.image && !aPhoto(s) ? '<em>photo</em>' : ''}<div class="sc">${slideHTML(s, data)}</div></div>`).join('');
+  $('#liste').innerHTML = data.slides.map((s,i) => `<div class="th${i === sel ? ' on' : ''}" data-i="${i}" role="button" tabindex="0" draggable="true" aria-label="Slide ${i+1} (glisser pour déplacer)"><b>${i+1}</b>${s.image && !aPhoto(s) ? '<em>photo</em>' : ''}<div class="sc">${slideHTML(s, data)}</div></div>`).join('');
 }
 function majThumb(i){
   const th = document.querySelector(`.th[data-i="${i}"]`); if (!th || !data) return;
@@ -631,6 +634,19 @@ async function creer(d){
 
 // ---------- événements ----------
 $('#liste').addEventListener('click', e => { const t = e.target.closest('.th'); if (!t) return; sel = +t.dataset.i; document.querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === t)); renderStage(); renderPanel(); if (data.slides[sel] && data.slides[sel].image && !listeCands(data.slides[sel]).length && !aPhoto(data.slides[sel])){ delete cands[cur]; chargerCands(cur); } });
+// ---------- glisser-déposer des vignettes pour changer l'ordre ----------
+let dragI = null;
+const nettoieDrag = () => document.querySelectorAll('.th').forEach(x => x.classList.remove('av','ap','glisse'));
+$('#liste').addEventListener('dragstart', e => { const t = e.target.closest('.th'); if (!t || !data) return; dragI = +t.dataset.i; t.classList.add('glisse'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', String(dragI)); } catch {} });
+$('#liste').addEventListener('dragover', e => { if (dragI === null) return; const t = e.target.closest('.th'); if (!t) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+  const r = t.getBoundingClientRect(), apres = e.clientY > r.top + r.height / 2;
+  document.querySelectorAll('.th').forEach(x => { if (x !== t) x.classList.remove('av','ap'); }); t.classList.toggle('ap', apres); t.classList.toggle('av', !apres); });
+$('#liste').addEventListener('drop', e => { if (dragI === null) return; const t = e.target.closest('.th'); e.preventDefault(); if (!t){ nettoieDrag(); dragI = null; return; }
+  const r = t.getBoundingClientRect(); let to = +t.dataset.i + (e.clientY > r.top + r.height / 2 ? 1 : 0); const from = dragI; dragI = null; nettoieDrag();
+  if (to > from) to--; if (to === from) return;
+  snap(); const cible = data.slides[sel]; const [m] = data.slides.splice(from, 1); data.slides.splice(to, 0, m); sel = data.slides.indexOf(cible);
+  renderFilms(); renderStage(); renderPanel(); changed(); toast(`Slide déplacée en position ${to + 1}`); });
+$('#liste').addEventListener('dragend', () => { dragI = null; nettoieDrag(); });
 $('#liste').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ const t = e.target.closest('.th'); if (t){ e.preventDefault(); t.click(); } } });
 $('#choix').addEventListener('change', async e => { const id = e.target.value; if (!id || id === cur) return; sel = 0;
   if (mode === 'db'){ const sn = await db.doc('carrousels/' + id).get(); if (sn.exists) ouvrir(id, sn.data()); }
