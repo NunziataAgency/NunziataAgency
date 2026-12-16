@@ -49,7 +49,7 @@ main{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:0;height:c
 #panel h2{font-size:16px;margin:4px 0 10px}
 #panel h3{font-size:13px;margin:22px 0 8px;color:var(--mut);font-weight:700}
 label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
-input[type=text],textarea,select.f{width:100%;border:1px solid var(--line);background:var(--fld);border-radius:10px;padding:10px 12px;font-size:16px}
+input[type=text],input[type=date],textarea,select.f{width:100%;border:1px solid var(--line);background:var(--fld);border-radius:10px;padding:10px 12px;font-size:16px}
 textarea{min-height:120px;resize:vertical;line-height:1.45}
 .aide{font-size:12.5px;color:var(--mut);margin-top:6px}
 .aide code{background:var(--fld);padding:1px 5px;border-radius:4px}
@@ -215,8 +215,11 @@ input[type=range]{width:100%;accent-color:#d4a900}
 </div></div>
 <div id="pm" class="mod" role="dialog" aria-modal="true" aria-labelledby="pmt"><div class="boite">
   <h2 id="pmt">Planifier ce carrousel</h2>
-  <p class="aide" style="margin:0">Les slides sont figées telles qu’elles sont maintenant, puis publiées toutes seules à l’heure choisie.</p>
-  <label for="pm-quand">Date et heure (heure de Paris)</label><input type="datetime-local" id="pm-quand" step="900">
+  <p class="aide" style="margin:0">Les slides sont figées telles qu’elles sont maintenant, puis publiées toutes seules aux meilleures heures de chaque réseau.</p>
+  <label for="pm-jour">Jour</label><input type="date" id="pm-jour">
+  <label for="pm-creneau">Heure Instagram et Facebook</label>
+  <select id="pm-creneau" class="f"><option value="18:30" selected>18 h 30 · le meilleur créneau (sortie du travail)</option><option value="12:30">12 h 30 · pause déjeuner</option></select>
+  <p class="aide" id="pm-heures" style="margin:4px 0 0"></p>
   <fieldset><legend>Où publier</legend>
     <label class="chk"><input type="checkbox" id="pm-li" checked> LinkedIn · ton profil <small>(carrousel PDF)</small></label>
     <label class="chk"><input type="checkbox" id="pm-ig" checked> Instagram</label>
@@ -786,6 +789,14 @@ let planning = [];
 const RES = { linkedin_perso: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' };
 const pad2 = n => String(n).padStart(2, '0');
 const versLocal = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+// Meilleures heures (Paris) : LinkedIn le matin, Instagram et Facebook à 12 h 30 ou 18 h 30. Le robot passe à ces heures-là.
+const H_LINKEDIN = '08:30';
+function horairesPlan(){
+  const j = $('#pm-jour').value; if (!j) return null;
+  const meta = new Date(`${j}T${$('#pm-creneau').value}`), li = new Date(`${j}T${H_LINKEDIN}`);
+  if (isNaN(meta) || isNaN(li)) return null;
+  return { linkedin_perso: li, instagram: meta, facebook: meta };
+}
 const joli = iso => { try { return new Date(iso).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); } catch { return iso; } };
 function alertePlan(){
   if (!data) return;
@@ -796,22 +807,27 @@ function alertePlan(){
   if (manque) m.push(`${manque} slide(s) n’ont pas encore de photo.`);
   if ($('#pm-leg-meta').value.length > 2200) m.push('La légende Instagram dépasse 2 200 caractères.');
   if ($('#pm-leg-li').value.length > 3000) m.push('Le texte LinkedIn dépasse 3 000 caractères.');
-  const q = new Date($('#pm-quand').value);
-  if (isNaN(q) || q < Date.now() - 60000) m.push('Choisis une date à venir (ou maintenant pour publier au prochain passage).');
+  const h = horairesPlan();
+  if (!h) m.push('Choisis un jour.');
+  else {
+    $('#pm-heures').textContent = `LinkedIn à ${joli(h.linkedin_perso.toISOString())}, Instagram et Facebook à ${joli(h.instagram.toISOString())}.`;
+    if (h.instagram < Date.now() - 60000) m.push('Ce créneau est déjà passé : choisis un autre jour.');
+    else if ($('#pm-li').checked && h.linkedin_perso < Date.now() - 60000) m.push('L’heure LinkedIn de ce jour est passée : LinkedIn partira au prochain passage du robot.');
+  }
   $('#pm-alerte').textContent = m.join(' ');
   return m;
 }
 function ouvrirPlan(){
   if (!data || !data.slides.length){ toast('Ouvre d’abord un carrousel.'); return; }
   if (mode !== 'db'){ toast('La planification marche seulement dans le studio en ligne.'); return; }
-  const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0);
-  $('#pm-quand').value = versLocal(d);
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  $('#pm-jour').value = versLocal(d).slice(0, 10);
   $('#pm-leg-meta').value = data.legende || '';
   $('#pm-leg-li').value = data.legende_linkedin || data.legende || '';
   $('#pm-titre-li').value = (data.titre || '').slice(0, 100);
   $('#pmt').textContent = `Planifier « ${data.titre || 'carrousel'} »`;
   alertePlan();
-  $('#pm').classList.add('on'); $('#pm-quand').focus();
+  $('#pm').classList.add('on'); $('#pm-jour').focus();
 }
 async function versJPEG(png){
   const bmp = await createImageBitmap(png), cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
@@ -821,9 +837,11 @@ async function versJPEG(png){
 async function planifier(){
   const reseaux = [['pm-li','linkedin_perso'],['pm-ig','instagram'],['pm-fb','facebook']].filter(([i]) => $('#' + i).checked).map(([,r]) => r);
   if (!reseaux.length){ toast('Coche au moins un réseau.'); return; }
-  const q = new Date($('#pm-quand').value);
-  if (isNaN(q)){ toast('Date illisible.'); return; }
-  if (q < Date.now() - 60000){ toast('Cette date est passée.'); return; }
+  const h = horairesPlan();
+  if (!h){ toast('Choisis un jour.'); return; }
+  if (h.instagram < Date.now() - 60000){ toast('Ce créneau est déjà passé.'); return; }
+  const horaires = {}; reseaux.forEach(r => horaires[r] = h[r].toISOString());
+  const q = new Date(Math.min(...reseaux.map(r => h[r].getTime())));
   if (reseaux.includes('instagram') && (data.slides.length > 10 || data.slides.length < 2)){ toast('Instagram : il faut entre 2 et 10 slides.'); return; }
   const bt = $('#pm-ok'); bt.disabled = true;
   try {
@@ -841,7 +859,7 @@ async function planifier(){
     }
     data.legende = $('#pm-leg-meta').value; data.legende_linkedin = $('#pm-leg-li').value; changed();
     await db.doc('planning/' + pid).set({
-      carrousel: cur, titre: data.titre || '', quand: q.toISOString(), reseaux, nb_slides: n, morceaux,
+      carrousel: cur, titre: data.titre || '', quand: q.toISOString(), horaires, reseaux, nb_slides: n, morceaux,
       legendes: { meta: $('#pm-leg-meta').value, linkedin: $('#pm-leg-li').value, titre_linkedin: $('#pm-titre-li').value || data.titre || '' },
       statut: 'planifie', resultats: {}, cree: Date.now()
     });
@@ -862,8 +880,8 @@ function renderPlanning(){
   el.innerHTML = L.map(({ id, d }) => {
     const [et, cl] = ETATS[d.statut] || [d.statut, ''];
     const res = (d.reseaux || []).map(r => {
-      const x = (d.resultats || {})[r];
-      const v = !x ? '<span class="st">à venir</span>' : x.ok ? `<span class="st ok">publié</span>${x.url && /^https:\/\//.test(x.url) ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">voir ↗</a>` : ''}` : `<span class="st ko">échec</span> ${esc(x.erreur || '')}`;
+      const x = (d.resultats || {})[r], hr = (d.horaires || {})[r];
+      const v = !x ? `<span class="st">à venir</span>${hr ? ' ' + esc(joli(hr)) : ''}` : x.ok ? `<span class="st ok">publié</span>${x.url && /^https:\/\//.test(x.url) ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">voir ↗</a>` : ''}` : `<span class="st ko">échec</span> ${esc(x.erreur || '')}`;
       return `<li>${RES[r] || esc(r)} : ${v}</li>`;
     }).join('');
     const annulable = d.statut === 'planifie';
@@ -874,7 +892,7 @@ function renderPlanning(){
 $('#planifier').addEventListener('click', ouvrirPlan);
 $('#pm-ferme').addEventListener('click', () => $('#pm').classList.remove('on'));
 $('#pm-ok').addEventListener('click', planifier);
-['pm-quand','pm-li','pm-ig','pm-fb','pm-leg-meta','pm-leg-li'].forEach(i => $('#' + i).addEventListener('input', alertePlan));
+['pm-jour','pm-creneau','pm-li','pm-ig','pm-fb','pm-leg-meta','pm-leg-li'].forEach(i => $('#' + i).addEventListener('input', alertePlan));
 $('#planning').addEventListener('click', () => { if (mode !== 'db'){ toast('Le planning marche seulement dans le studio en ligne.'); return; } renderPlanning(); $('#pl').classList.add('on'); });
 $('#pl-ferme').addEventListener('click', () => $('#pl').classList.remove('on'));
 ['pm','pl'].forEach(i => $('#' + i).addEventListener('click', e => { if (e.target.id === i) $('#' + i).classList.remove('on'); }));
