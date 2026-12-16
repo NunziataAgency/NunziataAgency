@@ -216,10 +216,7 @@ input[type=range]{width:100%;accent-color:#d4a900}
 <div id="pm" class="mod" role="dialog" aria-modal="true" aria-labelledby="pmt"><div class="boite">
   <h2 id="pmt">Planifier ce carrousel</h2>
   <p class="aide" style="margin:0">Les slides sont figées telles qu’elles sont maintenant, puis publiées toutes seules aux meilleures heures de chaque réseau.</p>
-  <label for="pm-jour">Jour</label><input type="date" id="pm-jour">
-  <label for="pm-creneau">Heure Instagram et Facebook</label>
-  <select id="pm-creneau" class="f"><option value="18:30" selected>18 h 30 · le meilleur créneau (sortie du travail)</option><option value="12:30">12 h 30 · pause déjeuner</option></select>
-  <p class="aide" id="pm-heures" style="margin:4px 0 0"></p>
+  <p id="pm-heures" style="margin:10px 0 0;font-weight:600"></p>
   <fieldset><legend>Où publier</legend>
     <label class="chk"><input type="checkbox" id="pm-li" checked> LinkedIn · ton profil <small>(carrousel PDF)</small></label>
     <label class="chk"><input type="checkbox" id="pm-ig" checked> Instagram</label>
@@ -789,12 +786,23 @@ let planning = [];
 const RES = { linkedin_perso: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' };
 const pad2 = n => String(n).padStart(2, '0');
 const versLocal = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-// Meilleures heures (Paris) : LinkedIn le matin, Instagram et Facebook à 12 h 30 ou 18 h 30. Le robot passe à ces heures-là.
-const H_LINKEDIN = '08:30';
+// Meilleures heures (Paris), choisies toutes seules : le prochain créneau libre.
+// Instagram et Facebook : 18 h 30 d'abord, sinon 12 h 30. LinkedIn : 8 h 30. Un seul carrousel par créneau.
+// Le robot passe à 8 h 26, 12 h 26 et 18 h 26.
+const CRENEAUX = { meta: [[18, 30], [12, 30]], linkedin_perso: [[8, 30]] };
 function horairesPlan(){
-  const j = $('#pm-jour').value; if (!j) return null;
-  const meta = new Date(`${j}T${$('#pm-creneau').value}`), li = new Date(`${j}T${H_LINKEDIN}`);
-  if (isNaN(meta) || isNaN(li)) return null;
+  const pris = new Set();
+  planning.forEach(({ d }) => { if (d.statut !== 'annule') Object.values(d.horaires || {}).forEach(h => pris.add(new Date(h).getTime())); });
+  const marge = Date.now() + 20 * 60000;
+  const prochain = (liste) => {
+    for (let j = 0; j < 60; j++) for (const [h, m] of liste){
+      const d = new Date(); d.setDate(d.getDate() + j); d.setHours(h, m, 0, 0);
+      if (d.getTime() > marge && !pris.has(d.getTime())) return d;
+    }
+    return null;
+  };
+  const meta = prochain(CRENEAUX.meta), li = prochain(CRENEAUX.linkedin_perso);
+  if (!meta || !li) return null;
   return { linkedin_perso: li, instagram: meta, facebook: meta };
 }
 const joli = iso => { try { return new Date(iso).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); } catch { return iso; } };
@@ -808,26 +816,19 @@ function alertePlan(){
   if ($('#pm-leg-meta').value.length > 2200) m.push('La légende Instagram dépasse 2 200 caractères.');
   if ($('#pm-leg-li').value.length > 3000) m.push('Le texte LinkedIn dépasse 3 000 caractères.');
   const h = horairesPlan();
-  if (!h) m.push('Choisis un jour.');
-  else {
-    $('#pm-heures').textContent = `LinkedIn à ${joli(h.linkedin_perso.toISOString())}, Instagram et Facebook à ${joli(h.instagram.toISOString())}.`;
-    if (h.instagram < Date.now() - 60000) m.push('Ce créneau est déjà passé : choisis un autre jour.');
-    else if ($('#pm-li').checked && h.linkedin_perso < Date.now() - 60000) m.push('L’heure LinkedIn de ce jour est passée : LinkedIn partira au prochain passage du robot.');
-  }
+  if (h) $('#pm-heures').textContent = `Publication au meilleur moment : Instagram et Facebook ${joli(h.instagram.toISOString())}, LinkedIn ${joli(h.linkedin_perso.toISOString())}.`;
   $('#pm-alerte').textContent = m.join(' ');
   return m;
 }
 function ouvrirPlan(){
   if (!data || !data.slides.length){ toast('Ouvre d’abord un carrousel.'); return; }
   if (mode !== 'db'){ toast('La planification marche seulement dans le studio en ligne.'); return; }
-  const d = new Date(); d.setDate(d.getDate() + 1);
-  $('#pm-jour').value = versLocal(d).slice(0, 10);
   $('#pm-leg-meta').value = data.legende || '';
   $('#pm-leg-li').value = data.legende_linkedin || data.legende || '';
   $('#pm-titre-li').value = (data.titre || '').slice(0, 100);
   $('#pmt').textContent = `Planifier « ${data.titre || 'carrousel'} »`;
   alertePlan();
-  $('#pm').classList.add('on'); $('#pm-jour').focus();
+  $('#pm').classList.add('on'); $('#pm-ok').focus();
 }
 async function versJPEG(png){
   const bmp = await createImageBitmap(png), cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
@@ -838,8 +839,7 @@ async function planifier(){
   const reseaux = [['pm-li','linkedin_perso'],['pm-ig','instagram'],['pm-fb','facebook']].filter(([i]) => $('#' + i).checked).map(([,r]) => r);
   if (!reseaux.length){ toast('Coche au moins un réseau.'); return; }
   const h = horairesPlan();
-  if (!h){ toast('Choisis un jour.'); return; }
-  if (h.instagram < Date.now() - 60000){ toast('Ce créneau est déjà passé.'); return; }
+  if (!h){ toast('Aucun créneau libre trouvé.'); return; }
   const horaires = {}; reseaux.forEach(r => horaires[r] = h[r].toISOString());
   const q = new Date(Math.min(...reseaux.map(r => h[r].getTime())));
   if (reseaux.includes('instagram') && (data.slides.length > 10 || data.slides.length < 2)){ toast('Instagram : il faut entre 2 et 10 slides.'); return; }
@@ -892,7 +892,7 @@ function renderPlanning(){
 $('#planifier').addEventListener('click', ouvrirPlan);
 $('#pm-ferme').addEventListener('click', () => $('#pm').classList.remove('on'));
 $('#pm-ok').addEventListener('click', planifier);
-['pm-jour','pm-creneau','pm-li','pm-ig','pm-fb','pm-leg-meta','pm-leg-li'].forEach(i => $('#' + i).addEventListener('input', alertePlan));
+['pm-li','pm-ig','pm-fb','pm-leg-meta','pm-leg-li'].forEach(i => $('#' + i).addEventListener('input', alertePlan));
 $('#planning').addEventListener('click', () => { if (mode !== 'db'){ toast('Le planning marche seulement dans le studio en ligne.'); return; } renderPlanning(); $('#pl').classList.add('on'); });
 $('#pl-ferme').addEventListener('click', () => $('#pl').classList.remove('on'));
 ['pm','pl'].forEach(i => $('#' + i).addEventListener('click', e => { if (e.target.id === i) $('#' + i).classList.remove('on'); }));
