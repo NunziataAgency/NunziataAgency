@@ -14,7 +14,9 @@ Variables d'environnement (à mettre dans les réglages, jamais dans le chat) :
   META_PAGE_TOKEN   jeton de la page Facebook (longue durée)
   META_PAGE_ID      id de la page Facebook Order & Chaos
   IG_USER_ID        id du compte Instagram pro relié à la page
-  LINKEDIN_TOKEN    jeton LinkedIn (60 jours, permissions openid profile w_member_social)
+  BUFFER_API_KEY    clé API Buffer : LinkedIn passe par Buffer quand LINKEDIN_TOKEN est absent
+  BUFFER_LINKEDIN_PERSO  optionnel, id du canal Buffer (sinon : le profil LinkedIn perso du compte)
+  LINKEDIN_TOKEN    optionnel, jeton LinkedIn direct (60 jours, openid profile w_member_social)
   LINKEDIN_AUTHOR   optionnel, urn:li:person:XXXX (sinon lu via /v2/userinfo)
   META_GRAPH_VERSION, LINKEDIN_VERSION  optionnels
 """
@@ -40,7 +42,7 @@ class Erreur(Exception):
 
 
 def env(nom):
-    v = os.environ.get(nom, '').strip()
+    v = os.environ.get(nom, '').strip().rstrip('.')  # tolère un point collé par erreur
     if not v:
         raise Erreur(f'variable {nom} absente des réglages')
     return v
@@ -50,7 +52,8 @@ def verifier_reponse(r, quoi):
     if r.status_code >= 400:
         try:
             j = r.json()
-            msg = (j.get('error') or {}).get('message') or j.get('message') or r.text
+            err = j.get('error')
+            msg = (err.get('message') if isinstance(err, dict) else None) or j.get('message') or err or r.text
         except ValueError:
             msg = r.text
         raise Erreur(f'{quoi} : HTTP {r.status_code} {str(msg)[:300]}')
@@ -200,6 +203,79 @@ def publier_linkedin(images, texte, titre):
     verifier_reponse(r, 'LinkedIn création du post')
 
 
+# ---------------- Buffer (LinkedIn) ----------------
+
+BUFFER = 'https://api.buffer.com'
+BUFFER_UPLOADS = 'https://uploads.buffer.com/uploads'
+
+
+def buffer_gql(requete, variables=None):
+    r = requests.post(BUFFER, json={'query': requete, 'variables': variables or {}},
+                      headers={'Authorization': 'Bearer ' + env('BUFFER_API_KEY')}, timeout=TIMEOUT)
+    j = verifier_reponse(r, 'Buffer').json()
+    if j.get('errors'):
+        raise Erreur('Buffer : ' + '; '.join(e.get('message', '') for e in j['errors'])[:300])
+    return j['data']
+
+
+def buffer_org():
+    orgs = buffer_gql('query { account { organizations { id } } }')['account']['organizations']
+    if not orgs:
+        raise Erreur('Buffer : aucune organisation')
+    return orgs[0]['id']
+
+
+def buffer_canal_linkedin(org, type_canal='profile'):
+    fixe = os.environ.get('BUFFER_LINKEDIN_PERSO', '').strip() if type_canal == 'profile' else ''
+    if fixe:
+        return fixe, None
+    canaux = buffer_gql('query($o: OrganizationId!) { channels(input: {organizationId: $o}) '
+                        '{ id service type displayName isDisconnected } }', {'o': org})['channels']
+    for c in canaux:
+        if c['service'] == 'linkedin' and c['type'] == type_canal and not c['isDisconnected']:
+            return c['id'], c['displayName']
+    raise Erreur(f'Buffer : aucun LinkedIn ({type_canal}) connecté')
+
+
+def buffer_envoyer_fichier(contenu, nom, org):
+    meta = lambda v: __import__('base64').b64encode(v.encode()).decode()
+    r = requests.post(BUFFER_UPLOADS, data=contenu, timeout=TIMEOUT * 3, headers={
+        'Authorization': 'Bearer ' + env('BUFFER_API_KEY'),
+        'Tus-Resumable': '1.0.0',
+        'Upload-Length': str(len(contenu)),
+        'Upload-Metadata': f'filename {meta(nom)},organizationId {meta(org)}',
+        'Content-Type': 'application/offset+octet-stream',
+    })
+    a = verifier_reponse(r, 'Buffer envoi du fichier').json()
+    attente = 5
+    while a.get('status') not in ('ready', None):
+        if a.get('status') in ('failed', 'error'):
+            raise Erreur(f'Buffer : fichier refusé ({a})')
+        time.sleep(attente)
+        attente = min(attente * 2, 60)
+        a = buffer_gql('query($o: OrganizationId!, $i: [AssetId!]) { assets(input: {organizationId: $o, ids: $i}) '
+                       '{ id status } }', {'o': org, 'i': [a['id']]})['assets'][0]
+    return a['id']
+
+
+def publier_linkedin_buffer(images, texte, titre):
+    org = buffer_org()
+    canal, _ = buffer_canal_linkedin(org)
+    doc = buffer_envoyer_fichier(faire_pdf(images), 'carrousel.pdf', org)
+    d = buffer_gql('mutation($in: CreatePostInput!) { createPost(input: $in) { '
+                   '... on PostActionSuccess { post { id } } ... on MutationError { message } } }',
+                   {'in': {'channelId': canal, 'text': texte, 'mode': 'shareNow', 'schedulingType': 'automatic',
+                           'needsApproval': False,
+                           'assets': [{'document': {'id': doc, 'title': (titre or 'Carrousel')[:100]}}]}})['createPost']
+    if d.get('message'):
+        raise Erreur('Buffer création du post : ' + d['message'][:300])
+    return None  # Buffer ne donne pas l'URL LinkedIn tout de suite
+
+
+def linkedin_par_buffer():
+    return not os.environ.get('LINKEDIN_TOKEN', '').strip()
+
+
 # ---------------- commandes ----------------
 
 def verifier():
@@ -217,7 +293,11 @@ def verifier():
         ok = False
         print('Meta ✗', e)
     try:
-        print('LinkedIn : auteur', li_auteur(), '✓')
+        if linkedin_par_buffer():
+            _, nom = buffer_canal_linkedin(buffer_org())
+            print(f'LinkedIn (via Buffer) : {nom} ✓')
+        else:
+            print('LinkedIn : auteur', li_auteur(), '✓')
     except Erreur as e:
         ok = False
         print('LinkedIn ✗', e)
@@ -265,7 +345,8 @@ def publier(dossier, reseaux=None, essai=False):
             elif r == 'instagram':
                 noter(r, True, publier_instagram([url_photo(p) for p in photo_ids], leg.get('meta', '')))
             elif r == 'linkedin_perso':
-                noter(r, True, publier_linkedin(images, leg.get('linkedin', ''), leg.get('titre_linkedin', '')))
+                f = publier_linkedin_buffer if linkedin_par_buffer() else publier_linkedin
+                noter(r, True, f(images, leg.get('linkedin', ''), leg.get('titre_linkedin', '')))
             else:
                 noter(r, False, erreur='réseau inconnu')
         except (Erreur, requests.RequestException) as e:
