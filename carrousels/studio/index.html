@@ -91,6 +91,23 @@ input[type=range]{width:100%;accent-color:#d4a900}
 #modal.on{display:flex}
 #modal div{background:var(--pan);border-radius:14px;padding:20px;width:min(720px,100%)}
 #modal textarea{min-height:300px;font-family:ui-monospace,monospace;font-size:13px}
+.mod{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.mod.on{display:flex}
+.mod .boite{background:var(--pan);border-radius:14px;padding:20px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.mod h2{margin:0 0 6px;font-size:18px}
+.mod fieldset{border:1px solid var(--line);border-radius:10px;padding:4px 12px 12px;margin:12px 0 0}
+.mod legend{font-size:13px;color:var(--mut);padding:0 4px}
+.mod .chk small{color:var(--mut)}
+#pm-alerte{color:#d97706;font-weight:600}
+#pl-liste{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pli{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start}
+.pli b{font-size:15px}
+.pli .q{font-size:13px;color:var(--mut)}
+.pli ul{margin:4px 0 0;padding:0;list-style:none;font-size:13px}
+.pli li{margin:2px 0}
+.pli a{color:inherit}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--fld)}
+.st.ok{background:#16a34a;color:#fff}.st.ko{background:#dc2626;color:#fff}.st.go{background:var(--j);color:#111}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;border-left:4px solid var(--j);opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90vw}
 #toast.on{opacity:1}
 #off{position:fixed;left:-30000px;top:0}
@@ -172,7 +189,9 @@ input[type=range]{width:100%;accent-color:#d4a900}
   <span class="sp"></span>
   <span id="etat">Chargement…</span>
   <button id="annuler" title="Ctrl+Z">↶ Annuler</button>
-  <button id="toutdl" class="p">Tout télécharger (.zip)</button>
+  <button id="toutdl">Tout télécharger (.zip)</button>
+  <button id="planning">Planning</button>
+  <button id="planifier" class="p">Planifier</button>
 </header>
 <main>
   <aside id="films"><div id="liste"></div>
@@ -193,6 +212,27 @@ input[type=range]{width:100%;accent-color:#d4a900}
   <p class="aide" style="margin:0 0 10px">Colle le JSON que Claude t'a donné : il s'ouvre comme un nouveau carrousel.</p>
   <textarea id="mjson" spellcheck="false"></textarea>
   <div class="rang" style="margin-top:12px"><button id="mok" class="p">Ouvrir</button><button id="mcopie">Copier le JSON actuel</button><button id="mferme">Fermer</button></div>
+</div></div>
+<div id="pm" class="mod" role="dialog" aria-modal="true" aria-labelledby="pmt"><div class="boite">
+  <h2 id="pmt">Planifier ce carrousel</h2>
+  <p class="aide" style="margin:0">Les slides sont figées telles qu’elles sont maintenant, puis publiées toutes seules à l’heure choisie.</p>
+  <label for="pm-quand">Date et heure (heure de Paris)</label><input type="datetime-local" id="pm-quand" step="900">
+  <fieldset><legend>Où publier</legend>
+    <label class="chk"><input type="checkbox" id="pm-li" checked> LinkedIn · ton profil <small>(carrousel PDF)</small></label>
+    <label class="chk"><input type="checkbox" id="pm-ig" checked> Instagram</label>
+    <label class="chk"><input type="checkbox" id="pm-fb" checked> Facebook · page Order &amp; Chaos</label>
+  </fieldset>
+  <label for="pm-leg-meta">Légende Instagram et Facebook</label><textarea id="pm-leg-meta" style="min-height:110px"></textarea>
+  <label for="pm-leg-li">Texte du post LinkedIn</label><textarea id="pm-leg-li" style="min-height:110px"></textarea>
+  <label for="pm-titre-li">Titre du document LinkedIn</label><input type="text" id="pm-titre-li" maxlength="100">
+  <p class="aide" id="pm-alerte"></p>
+  <div class="rang" style="margin-top:12px"><button id="pm-ok" class="p">Planifier</button><button id="pm-ferme">Fermer</button></div>
+</div></div>
+<div id="pl" class="mod" role="dialog" aria-modal="true" aria-labelledby="plt"><div class="boite">
+  <h2 id="plt">Planning</h2>
+  <p class="aide" style="margin:0">Le robot passe toutes les 30 minutes et publie ce qui est dû. Le statut se met à jour ici.</p>
+  <div id="pl-liste"></div>
+  <div class="rang" style="margin-top:12px"><button id="pl-ferme">Fermer</button></div>
 </div></div>
 <div id="toast" role="status"></div>
 <div id="off"></div>
@@ -741,6 +781,112 @@ $('#cadre').addEventListener('pointermove', e => {
 $('#cadre').addEventListener('pointerup', () => { if (!drag) return; drag = null; majThumb(sel); if ($('#px')){ $('#px').value = data.slides[sel].image.x; $('#py').value = data.slides[sel].image.y; } changed(); });
 new ResizeObserver(() => renderStage()).observe($('#stage'));
 
+// ---------- planification ----------
+let planning = [];
+const RES = { linkedin_perso: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' };
+const pad2 = n => String(n).padStart(2, '0');
+const versLocal = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const joli = iso => { try { return new Date(iso).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); } catch { return iso; } };
+function alertePlan(){
+  if (!data) return;
+  const m = [], n = data.slides.length;
+  if ($('#pm-ig').checked && n > 10) m.push(`Instagram accepte 10 slides au maximum par l’API : ce carrousel en a ${n}.`);
+  if ($('#pm-ig').checked && n < 2) m.push('Instagram demande au moins 2 slides pour un carrousel.');
+  const manque = data.slides.filter(s => s.image && !aPhoto(s)).length;
+  if (manque) m.push(`${manque} slide(s) n’ont pas encore de photo.`);
+  if ($('#pm-leg-meta').value.length > 2200) m.push('La légende Instagram dépasse 2 200 caractères.');
+  if ($('#pm-leg-li').value.length > 3000) m.push('Le texte LinkedIn dépasse 3 000 caractères.');
+  const q = new Date($('#pm-quand').value);
+  if (isNaN(q) || q < Date.now() - 60000) m.push('Choisis une date à venir (ou maintenant pour publier au prochain passage).');
+  $('#pm-alerte').textContent = m.join(' ');
+  return m;
+}
+function ouvrirPlan(){
+  if (!data || !data.slides.length){ toast('Ouvre d’abord un carrousel.'); return; }
+  if (mode !== 'db'){ toast('La planification marche seulement dans le studio en ligne.'); return; }
+  const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0);
+  $('#pm-quand').value = versLocal(d);
+  $('#pm-leg-meta').value = data.legende || '';
+  $('#pm-leg-li').value = data.legende_linkedin || data.legende || '';
+  $('#pm-titre-li').value = (data.titre || '').slice(0, 100);
+  $('#pmt').textContent = `Planifier « ${data.titre || 'carrousel'} »`;
+  alertePlan();
+  $('#pm').classList.add('on'); $('#pm-quand').focus();
+}
+async function versJPEG(png){
+  const bmp = await createImageBitmap(png), cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0);
+  return await new Promise(r => cv.toBlob(r, 'image/jpeg', .92));
+}
+async function planifier(){
+  const reseaux = [['pm-li','linkedin_perso'],['pm-ig','instagram'],['pm-fb','facebook']].filter(([i]) => $('#' + i).checked).map(([,r]) => r);
+  if (!reseaux.length){ toast('Coche au moins un réseau.'); return; }
+  const q = new Date($('#pm-quand').value);
+  if (isNaN(q)){ toast('Date illisible.'); return; }
+  if (q < Date.now() - 60000){ toast('Cette date est passée.'); return; }
+  if (reseaux.includes('instagram') && (data.slides.length > 10 || data.slides.length < 2)){ toast('Instagram : il faut entre 2 et 10 slides.'); return; }
+  const bt = $('#pm-ok'); bt.disabled = true;
+  try {
+    // les slides figées partent dans la base en morceaux (un document est limité à 256 Ko) : envoi/<pid>/m/<NN>-<k>
+    const pid = 'p' + Date.now().toString(36) + uid(), n = data.slides.length, morceaux = [];
+    for (let i = 0; i < n; i++){
+      bt.textContent = `Slides ${i+1}/${n}…`;
+      const jpg = await versJPEG(await rendrePNG(i));
+      const b64 = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(jpg); });
+      const NN = String(i + 1).padStart(2, '0'), T = 180000, nb = Math.ceil(b64.length / T);
+      for (let k = 0; k < nb; k++){
+        await db.doc(`envoi/${pid}/m/${NN}-${k}`).set({ slide: i + 1, k, nb, b64: b64.slice(k * T, (k + 1) * T) });
+        morceaux.push(`${NN}-${k}`);
+      }
+    }
+    data.legende = $('#pm-leg-meta').value; data.legende_linkedin = $('#pm-leg-li').value; changed();
+    await db.doc('planning/' + pid).set({
+      carrousel: cur, titre: data.titre || '', quand: q.toISOString(), reseaux, nb_slides: n, morceaux,
+      legendes: { meta: $('#pm-leg-meta').value, linkedin: $('#pm-leg-li').value, titre_linkedin: $('#pm-titre-li').value || data.titre || '' },
+      statut: 'planifie', resultats: {}, cree: Date.now()
+    });
+    $('#pm').classList.remove('on');
+    toast(`Planifié pour ${joli(q.toISOString())} ✓`);
+  } catch (e) { toast('Planification impossible : ' + (e && e.message || e)); }
+  bt.disabled = false; bt.textContent = 'Planifier';
+}
+const ETATS = { planifie: ['Planifié', 'go'], en_cours: ['En cours', 'go'], publie: ['Publié', 'ok'], partiel: ['En partie publié', 'ko'], echec: ['Échec', 'ko'], annule: ['Annulé', ''] };
+function renderPlanning(){
+  const el = $('#pl-liste'); if (!el) return;
+  if (!planning.length){ el.innerHTML = '<p class="aide">Rien de planifié pour l’instant.</p>'; return; }
+  const L = [...planning].sort((a, b) => {
+    const fa = a.d.statut === 'planifie' || a.d.statut === 'en_cours', fb = b.d.statut === 'planifie' || b.d.statut === 'en_cours';
+    if (fa !== fb) return fa ? -1 : 1;
+    return fa ? a.d.quand.localeCompare(b.d.quand) : b.d.quand.localeCompare(a.d.quand);
+  });
+  el.innerHTML = L.map(({ id, d }) => {
+    const [et, cl] = ETATS[d.statut] || [d.statut, ''];
+    const res = (d.reseaux || []).map(r => {
+      const x = (d.resultats || {})[r];
+      const v = !x ? '<span class="st">à venir</span>' : x.ok ? `<span class="st ok">publié</span>${x.url && /^https:\/\//.test(x.url) ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">voir ↗</a>` : ''}` : `<span class="st ko">échec</span> ${esc(x.erreur || '')}`;
+      return `<li>${RES[r] || esc(r)} : ${v}</li>`;
+    }).join('');
+    const annulable = d.statut === 'planifie';
+    return `<div class="pli"><div><b>${esc(d.titre || d.carrousel)}</b><div class="q">${esc(joli(d.quand))} · ${d.nb_slides || 0} slides</div><ul>${res}</ul></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="st ${cl}">${et}</span>${annulable ? `<button data-annule="${esc(id)}">Annuler</button>` : ''}</div></div>`;
+  }).join('');
+}
+$('#planifier').addEventListener('click', ouvrirPlan);
+$('#pm-ferme').addEventListener('click', () => $('#pm').classList.remove('on'));
+$('#pm-ok').addEventListener('click', planifier);
+['pm-quand','pm-li','pm-ig','pm-fb','pm-leg-meta','pm-leg-li'].forEach(i => $('#' + i).addEventListener('input', alertePlan));
+$('#planning').addEventListener('click', () => { if (mode !== 'db'){ toast('Le planning marche seulement dans le studio en ligne.'); return; } renderPlanning(); $('#pl').classList.add('on'); });
+$('#pl-ferme').addEventListener('click', () => $('#pl').classList.remove('on'));
+['pm','pl'].forEach(i => $('#' + i).addEventListener('click', e => { if (e.target.id === i) $('#' + i).classList.remove('on'); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ $('#pm').classList.remove('on'); $('#pl').classList.remove('on'); } });
+$('#pl-liste').addEventListener('click', async e => {
+  const b = e.target.closest('[data-annule]'); if (!b) return;
+  const it = planning.find(x => x.id === b.dataset.annule); if (!it || it.d.statut !== 'planifie') return;
+  b.disabled = true;
+  try { await db.doc('planning/' + it.id).set({ ...it.d, statut: 'annule' }); toast('Publication annulée.'); }
+  catch (er) { toast('Annulation impossible : ' + (er && er.message || er)); b.disabled = false; }
+});
+
 // ---------- démarrage ----------
 renderPanel(); renderStage();
 function demarrerLocal(){
@@ -761,6 +907,7 @@ function demarrerLocal(){
   mode = 'db';
   let premier = true;
   db.doc('style/regles').onSnapshot(sn => { const v = sn.exists ? sn.data() : null; if (v && Array.isArray(v.regles)){ regles = v.regles.filter(x => typeof x === 'string'); if (!document.activeElement || !document.activeElement.closest('#panel')) renderPanel(); } }, () => {});
+  db.collection('planning').onSnapshot(sn => { planning = sn.docs.map(d => ({ id: d.id, d: d.data() || {} })).filter(x => x.d && x.d.quand); if ($('#pl').classList.contains('on')) renderPlanning(); }, () => {});
   db.collection('carrousels').onSnapshot(sn => {
     if (sn.metadata.fromCache && premier && sn.empty) return;
     fini = true; clearTimeout(minuteur);
