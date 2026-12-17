@@ -6,7 +6,7 @@ Usage :
       Vérifie les jetons et affiche les comptes reliés (sans rien publier).
   python3 publier.py publier DOSSIER [--reseaux linkedin_perso,instagram,facebook] [--essai]
       DOSSIER contient 01.jpg, 02.jpg… et post.json :
-        {"reseaux": [...], "legendes": {"meta": "...", "linkedin": "...", "titre_linkedin": "..."}}
+        {"reseaux": [...], "legendes": {"meta": "... (Instagram)", "facebook": "...", "linkedin": "...", "titre_linkedin": "..."}}
       Écrit DOSSIER/resultats.json : {reseau: {"ok": bool, "url": ..., "erreur": ...}}
       --essai : prépare tout sans rien envoyer.
 
@@ -341,7 +341,7 @@ def publier(dossier, reseaux=None, essai=False):
             continue  # l'envoi des photos a échoué, déjà noté
         try:
             if r == 'facebook':
-                noter(r, True, publier_facebook(photo_ids, leg.get('meta', '')))
+                noter(r, True, publier_facebook(photo_ids, leg.get('facebook') or leg.get('meta', '')))
             elif r == 'instagram':
                 noter(r, True, publier_instagram([url_photo(p) for p in photo_ids], leg.get('meta', '')))
             elif r == 'linkedin_perso':

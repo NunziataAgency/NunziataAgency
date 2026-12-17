@@ -163,12 +163,15 @@ input[type=range]{width:100%;accent-color:#d4a900}
 .sl.citation blockquote{font-family:Caladea,serif;font-style:italic;font-weight:700;font-size:96px;line-height:1.05}
 .sl.citation .src{margin-top:24px;font-family:Caladea,serif;font-style:italic;font-size:28px;color:#ccc}
 .sl.citation .voile{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.95) 100%)}
-.sl.cta{background:#fff;color:#111;text-align:center}
-.sl.cta h2{font-size:66px;line-height:1.12;font-weight:900;letter-spacing:-.02em;padding:90px 90px 0}
+.sl.cta{background:#fff;color:#111}
+.sl.cta .bloc{position:absolute;left:520px;right:70px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.sl.cta h2{font-size:56px;line-height:1.12;font-weight:850;letter-spacing:-.02em;text-wrap:balance}
 .sl.cta h2 em.j{color:#111;background:linear-gradient(transparent 60%,#FED730 60%,#FED730 94%,transparent 94%)}
-.sl.cta .txt{padding:30px 110px 0}
-.sl.cta .txt p{font-size:36px;line-height:1.45;color:#333;margin-bottom:26px}
+.sl.cta .txt p{font-size:32px;line-height:1.45;color:#555;margin:28px 0 0}
+.sl.cta .txt p:nth-child(2){color:#111}
+.sl.cta .txt p:nth-child(3){font-size:28px;color:#777;margin-top:20px}
 .sl.cta .txt b{color:#111}
+.sl.cta .tel{left:270px;bottom:auto;top:310px;transform:translateX(-50%) rotate(-4deg) scale(1.05);box-shadow:0 24px 60px rgba(0,0,0,.18)}
 .sl .tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;width:370px;height:740px;border-radius:52px;background:#111;padding:13px;box-shadow:0 28px 60px rgba(0,0,0,.22)}
 .sl .encoche{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#111;z-index:2}
 .sl .ecran{width:100%;height:100%;border-radius:44px;background:#fff;overflow:hidden;padding:46px 22px 0;text-align:center}
@@ -222,7 +225,8 @@ input[type=range]{width:100%;accent-color:#d4a900}
     <label class="chk"><input type="checkbox" id="pm-ig" checked> Instagram</label>
     <label class="chk"><input type="checkbox" id="pm-fb" checked> Facebook · page Order &amp; Chaos</label>
   </fieldset>
-  <label for="pm-leg-meta">Légende Instagram et Facebook</label><textarea id="pm-leg-meta" style="min-height:110px"></textarea>
+  <label for="pm-leg-meta">Légende Instagram</label><textarea id="pm-leg-meta" style="min-height:110px"></textarea>
+  <label for="pm-leg-fb">Texte Facebook <small>(avec le lien du site)</small></label><textarea id="pm-leg-fb" style="min-height:110px"></textarea>
   <label for="pm-leg-li">Texte du post LinkedIn</label><textarea id="pm-leg-li" style="min-height:110px"></textarea>
   <label for="pm-titre-li">Titre du document LinkedIn</label><input type="text" id="pm-titre-li" maxlength="100">
   <p class="aide" id="pm-alerte"></p>
@@ -286,7 +290,7 @@ function slideHTML(s, d){
     case 'texte': { const blanc = (s.fond || d.fond_defaut || 'noir') === 'blanc';
       return `<div class="sl texte${blanc ? ' blanc' : ''}"><div class="txt">${s.intertitre ? `<h2>${inline(s.intertitre)}</h2>` : ''}${paras(s.texte)}</div>${photo(s, blanc ? 'net' : 'fondu')}${MARQUE}</div>`; }
     case 'citation': return `<div class="sl citation">${photo(s,'plein')}<div class="voile"></div><div class="cit">${s.texte ? `<div class="txt">${paras(s.texte)}</div>` : ''}<blockquote>${inline(s.citation)}</blockquote>${s.source ? `<div class="src">${inline(s.source)}</div>` : ''}</div>${MARQUE}</div>`;
-    case 'cta': return `<div class="sl cta">${s.titre ? `<h2>${inline(s.titre)}</h2>` : ''}<div class="txt">${paras(s.texte)}</div><div class="tel"><div class="encoche"></div><div class="ecran">${ecran(s.une)}</div></div></div>`;
+    case 'cta': return `<div class="sl cta"><div class="tel"><div class="encoche"></div><div class="ecran">${ecran(s.une)}</div></div><div class="bloc">${s.titre ? `<h2>${inline(s.titre)}</h2>` : ''}<div class="txt">${paras(s.texte)}</div></div></div>`;
   }
   return `<div class="sl"></div>`;
 }
@@ -365,7 +369,8 @@ function verif(){
   const r = sl.getBoundingClientRect();
   sl.querySelectorAll('.bas,.cit').forEach(e => { if (e.getBoundingClientRect().top < r.top + r.height * .12) m = '⚠ Titre trop long : il sort par le haut.'; });
   const tel = sl.querySelector('.tel'), ct = sl.querySelector('.cta .txt') || sl.querySelector('.txt');
-  if (tel && ct && ct.getBoundingClientRect().bottom > tel.getBoundingClientRect().top - 6) m = '⚠ Le texte touche le téléphone.';
+  if (tel && ct){ const a = ct.getBoundingClientRect(), b = tel.getBoundingClientRect(); if (a.bottom > b.top - 6 && a.left < b.right && a.right > b.left) m = '⚠ Le texte touche le téléphone.'; }
+  if (sl.classList.contains('cta')){ const bl = sl.querySelector('.bloc'); if (bl && bl.scrollHeight > bl.clientHeight + 2) m = '⚠ Texte trop long pour la dernière slide.'; }
   $('#alerte').textContent = m;
 }
 function rafraichir(){ renderStage(); majThumb(sel); }
@@ -546,7 +551,7 @@ async function dlTout(){
 
 // ---------- Claude ----------
 const REGLES = `Tu écris des carrousels Instagram (1080×1350) pour Order & Chaos, newsletter business & IA (11 000 lecteurs, mardi et vendredi).
-STYLE : la voix de la newsletter. Vouvoiement sur les slides (« On vous explique → »), sauf la dernière slide qui tutoie. Phrases courtes, concrètes, chiffrées. Amorce en gras suivie de deux-points (« **Le but :** », « **Musk contre Musk :** »). Petites piques ironiques bienvenues (« Une bagatelle. »). Pas de jargon, pas de formules creuses, pas de « Bref. », pas d'emojis sauf sur la dernière slide.
+STYLE : la voix de la newsletter. Vouvoiement partout (« On vous explique → », « Commentez CHAOS »). Phrases courtes, concrètes, chiffrées. Amorce en gras suivie de deux-points (« **Le but :** », « **Musk contre Musk :** »). Petites piques ironiques bienvenues (« Une bagatelle. »). Pas de jargon, pas de formules creuses, pas de « Bref. », pas d'emojis sauf sur la dernière slide.
 MISE EN FORME dans les textes : **gras**, ==surligné jaune== (avec parcimonie), ligne vide = nouveau paragraphe, « → » en début de paragraphe = puce.
 TYPES DE SLIDES (champs autorisés) :
 - couverture : titre (≤ 60 caractères, accrocheur), sous_titre (ex. « On vous explique → »), etiquette (optionnel, très court, ex. « BREAKING »), image
@@ -621,7 +626,7 @@ async function demanderClaude(){
   consigne(q);
   const prompt = portee === 'slide'
     ? `${R}\n\nCARROUSEL ACTUEL (pour le contexte) :\n${JSON.stringify(contexte)}\n\nSLIDE À MODIFIER (n° ${sel+1}) :\n${JSON.stringify(pourClaude(s0))}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec l'objet JSON de cette slide modifiée (même uid ; tu peux changer son type si la consigne le demande).`
-    : `${R}\n\nCARROUSEL ACTUEL :\n${JSON.stringify({ ...contexte, legende: data.legende || '' })}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec un objet JSON {"titre": "...", "legende": "légende Instagram (accroche, 2-3 phrases, Commente CHAOS, 3-5 hashtags)", "slides": [...]}. Garde la couverture en premier et la slide cta en dernier.`;
+    : `${R}\n\nCARROUSEL ACTUEL :\n${JSON.stringify({ ...contexte, legende: data.legende || '' })}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec un objet JSON {"titre": "...", "legende": "légende Instagram (accroche, 2-3 phrases, puis la ligne exacte « 💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques. », puis 3-5 hashtags)", "slides": [...]}. Garde la couverture en premier et la slide cta en dernier.`;
   iaCtl = new AbortController(); go.disabled = true; stop.hidden = false; out.textContent = 'Claude réfléchit…';
   try {
     const r = await sample.json(prompt, { signal: iaCtl.signal, modelTier: 'default', cache: false, onText: ({ text }) => { out.textContent = text && text !== 'Thinking...' ? `Claude écrit… (${text.length} caractères)` : 'Claude réfléchit…'; } });
@@ -662,7 +667,7 @@ function vierge(){
   return { titre: 'Nouveau carrousel', fond_defaut: 'blanc', slides: [
     { type: 'couverture', titre: 'Titre de la couverture', sous_titre: 'On vous explique →', image: { description: 'Photo de couverture' } },
     { type: 'texte', texte: '**Accroche :** première phrase de la newsletter.', image: { description: 'Photo' } },
-    { type: 'cta', titre: "Prends un coup d'avance en ==Business & IA==", texte: '**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès.', une: ["1/ Qui gagne vraiment la guerre de l'IA ?", "2/ Le business le plus scandaleux d'Internet"] } ] };
+    { type: 'cta', titre: 'Bénéficiez gratuitement de nos ==rapports stratégiques==', texte: 'Tendances et opportunités en business & IA, décryptées chaque mardi et vendredi.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.\n\n📈 Ou directement sur **orderchaos.eu**', une: ["1/ Qui gagne vraiment la guerre de l'IA ?", "2/ Le business le plus scandaleux d'Internet"] } ] };
 }
 async function creer(d){
   const id = 'c' + Date.now().toString(36);
@@ -814,16 +819,31 @@ function alertePlan(){
   const manque = data.slides.filter(s => s.image && !aPhoto(s)).length;
   if (manque) m.push(`${manque} slide(s) n’ont pas encore de photo.`);
   if ($('#pm-leg-meta').value.length > 2200) m.push('La légende Instagram dépasse 2 200 caractères.');
+  if ($('#pm-ig').checked && !/CHAOS/i.test($('#pm-leg-meta').value)) m.push('La légende Instagram ne dit pas de commenter CHAOS.');
   if ($('#pm-leg-li').value.length > 3000) m.push('Le texte LinkedIn dépasse 3 000 caractères.');
   const h = horairesPlan();
   if (h) $('#pm-heures').textContent = `Publication au meilleur moment : Instagram et Facebook ${joli(h.instagram.toISOString())}, LinkedIn ${joli(h.linkedin_perso.toISOString())}.`;
   $('#pm-alerte').textContent = m.join(' ');
   return m;
 }
+const CTA_IG = '💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques.';
+const CTA_FB = '📈 Pour garder un coup d’avance en business et IA : https://orderchaos.eu/?utm_source=facebook';
+const sansHashtags = t => String(t || '').split('\n').filter(l => !/^\s*(#\S+\s*)+$/.test(l)).join('\n');
+const sansChaos = t => String(t || '').split('\n').filter(l => !/commente\w*\s*[«"“]?\s*chaos/i.test(l)).join('\n');
+// Instagram : la légende finit toujours par « Commentez CHAOS… » (avant les hashtags)
+function legendeInsta(t){
+  t = sansChaos(t).replace(/\n{3,}/g, '\n\n').trim();
+  const L = t.split('\n'); let i = L.length; while (i > 0 && /^\s*(#\S+\s*)*$/.test(L[i-1])) i--;
+  const corps = L.slice(0, i).join('\n').trim(), tags = L.slice(i).join('\n').trim();
+  return [corps, CTA_IG, tags].filter(Boolean).join('\n\n');
+}
+// Facebook : comme les anciens posts Buffer, texte puis le lien du site
+const legendeFacebook = t => [sansChaos(sansHashtags(t)).replace(/\n{3,}/g, '\n\n').trim(), CTA_FB].filter(Boolean).join('\n\n');
 function ouvrirPlan(){
   if (!data || !data.slides.length){ toast('Ouvre d’abord un carrousel.'); return; }
   if (mode !== 'db'){ toast('La planification marche seulement dans le studio en ligne.'); return; }
-  $('#pm-leg-meta').value = data.legende || '';
+  $('#pm-leg-meta').value = legendeInsta(data.legende);
+  $('#pm-leg-fb').value = data.legende_facebook || legendeFacebook(data.legende);
   $('#pm-leg-li').value = data.legende_linkedin || data.legende || '';
   $('#pm-titre-li').value = (data.titre || '').slice(0, 100);
   $('#pmt').textContent = `Planifier « ${data.titre || 'carrousel'} »`;
@@ -857,10 +877,10 @@ async function planifier(){
         morceaux.push(`${NN}-${k}`);
       }
     }
-    data.legende = $('#pm-leg-meta').value; data.legende_linkedin = $('#pm-leg-li').value; changed();
+    data.legende = $('#pm-leg-meta').value; data.legende_facebook = $('#pm-leg-fb').value; data.legende_linkedin = $('#pm-leg-li').value; changed();
     await db.doc('planning/' + pid).set({
       carrousel: cur, titre: data.titre || '', quand: q.toISOString(), horaires, reseaux, nb_slides: n, morceaux,
-      legendes: { meta: $('#pm-leg-meta').value, linkedin: $('#pm-leg-li').value, titre_linkedin: $('#pm-titre-li').value || data.titre || '' },
+      legendes: { meta: $('#pm-leg-meta').value, facebook: $('#pm-leg-fb').value, linkedin: $('#pm-leg-li').value, titre_linkedin: $('#pm-titre-li').value || data.titre || '' },
       statut: 'planifie', resultats: {}, cree: Date.now()
     });
     $('#pm').classList.remove('on');
@@ -892,7 +912,7 @@ function renderPlanning(){
 $('#planifier').addEventListener('click', ouvrirPlan);
 $('#pm-ferme').addEventListener('click', () => $('#pm').classList.remove('on'));
 $('#pm-ok').addEventListener('click', planifier);
-['pm-li','pm-ig','pm-fb','pm-leg-meta','pm-leg-li'].forEach(i => $('#' + i).addEventListener('input', alertePlan));
+['pm-li','pm-ig','pm-fb','pm-leg-meta','pm-leg-fb','pm-leg-li'].forEach(i => $('#' + i).addEventListener('input', alertePlan));
 $('#planning').addEventListener('click', () => { if (mode !== 'db'){ toast('Le planning marche seulement dans le studio en ligne.'); return; } renderPlanning(); $('#pl').classList.add('on'); });
 $('#pl-ferme').addEventListener('click', () => $('#pl').classList.remove('on'));
 ['pm','pl'].forEach(i => $('#' + i).addEventListener('click', e => { if (e.target.id === i) $('#' + i).classList.remove('on'); }));
@@ -947,6 +967,6 @@ function demarrerLocal(){
 })();
 }
 </script>
-<script type="application/json" id="exemple">{"titre":"Exemple · Dans quel camp de l'IA êtes-vous ?","fond_defaut":"blanc","slides":[{"type":"couverture","titre":"Dans quel camp de l'IA êtes-vous ?","sous_titre":"Faites le test →","image":{"description":"Main humaine face à une main de robot","recherche":"robot hand human hand"}},{"type":"texte","texte":"**Aujourd'hui, on va s'embrouiller :** pour certains, l'IA, c'est « accélère ou crève ». Pour d'autres, c'est la fin de l'humanité.","image":{"description":"Repas de Noël en famille","recherche":"christmas family dinner"}},{"type":"cta","titre":"Prends un coup d'avance en ==Business & IA==","texte":"**+11 000 fondateurs** reçoivent chaque mardi et vendredi **nos rapports stratégiques gratuitement**. 5 min de lecture.\n\n💬 Commente « **CHAOS** » pour y avoir accès.","une":["1/ Qui gagne vraiment la guerre de l'IA ?","2/ Le business le plus scandaleux d'Internet"]}]}</script>
+<script type="application/json" id="exemple">{"titre":"Exemple · Dans quel camp de l'IA êtes-vous ?","fond_defaut":"blanc","slides":[{"type":"couverture","titre":"Dans quel camp de l'IA êtes-vous ?","sous_titre":"Faites le test →","image":{"description":"Main humaine face à une main de robot","recherche":"robot hand human hand"}},{"type":"texte","texte":"**Aujourd'hui, on va s'embrouiller :** pour certains, l'IA, c'est « accélère ou crève ». Pour d'autres, c'est la fin de l'humanité.","image":{"description":"Repas de Noël en famille","recherche":"christmas family dinner"}},{"type":"cta","titre":"Bénéficiez gratuitement de nos ==rapports stratégiques==","texte":"Tendances et opportunités en business & IA, décryptées chaque mardi et vendredi.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.\n\n📈 Ou directement sur **orderchaos.eu**","une":["1/ Qui gagne vraiment la guerre de l'IA ?","2/ Le business le plus scandaleux d'Internet"]}]}</script>
 </body>
 </html>
