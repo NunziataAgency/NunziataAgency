@@ -1,0 +1,96 @@
+{
+ "titre": "Sylvain Tesson n'a pas de smartphone",
+ "fond_defaut": "blanc",
+ "slides": [
+  {
+   "uid": "s1",
+   "type": "couverture",
+   "titre": "Sylvain Tesson n'a pas de smartphone. Et il a raison.",
+   "sous_titre": "On vous explique →",
+   "image": {
+    "description": "Portrait de Sylvain Tesson",
+    "recherche": "@Sylvain Tesson|Sylvain Tesson portrait|Sylvain Tesson écrivain"
+   }
+  },
+  {
+   "uid": "s2",
+   "type": "texte",
+   "texte": "**On adore Sylvain Tesson :** cet écrivain voyageur vit selon un principe simple. Un intellectuel doit aussi être concret, sinon il devient un être abstrait.\n\nSes livres naissent de ses aventures. Un grand baroudeur, qui en porte les cicatrices jusque sur le visage.",
+   "image": {
+    "description": "Randonneur seul face à une montagne sauvage",
+    "recherche": "lone hiker wild mountains|Lake Baikal winter|siberian taiga"
+   }
+  },
+  {
+   "uid": "s3",
+   "type": "texte",
+   "texte": "**Pas de smartphone, pas de réseaux sociaux :** il se décrit lui-même comme « un faux déconnecté, un ermite d'opérette ».\n\nPour lui, refuser le tout-numérique, c'est peut-être **la vraie rébellion de notre époque**.",
+   "image": {
+    "description": "Cabane isolée dans la forêt enneigée",
+    "recherche": "wooden cabin snowy forest|hut lake Baikal|log cabin wilderness"
+   }
+  },
+  {
+   "uid": "s4",
+   "type": "texte",
+   "fond": "noir",
+   "intertitre": "La fable du chien et du loup",
+   "texte": "Pour Tesson, le numérique nous fait la même offre que le chien au loup chez La Fontaine : **viens, tu auras ta pâtée tous les soirs.**\n\nTout est plus simple, plus rapide, plus confortable.",
+   "image": {
+    "description": "Loup dans la neige",
+    "recherche": "wolf in snow|grey wolf portrait|wolf forest"
+   }
+  },
+  {
+   "uid": "s5",
+   "type": "texte",
+   "texte": "Mais le loup remarque le cou pelé du chien, usé par le collier.\n\n**Le prix de la pâtée, c'est la laisse.**",
+   "image": {
+    "description": "Chien tenu en laisse, collier en gros plan",
+    "recherche": "dog on leash|dog collar close up|chained dog"
+   }
+  },
+  {
+   "uid": "s6",
+   "type": "texte",
+   "texte": "**Nous sommes serviles :** le smartphone promet de tout nous faciliter. En échange, il prend notre attention, notre mémoire, nos données.\n\nEt on signe sans lire.",
+   "image": {
+    "description": "Passagers du métro tous penchés sur leur téléphone",
+    "recherche": "people staring at phones subway|commuters smartphones|crowd looking at phones"
+   }
+  },
+  {
+   "uid": "s7",
+   "type": "citation",
+   "texte": "**La rébellion du XXIᵉ siècle** ne se fait pas dans la rue. Elle se fait…",
+   "citation": "en mode avion.",
+   "source": "« Je ne veux pas que mon destin soit gouverné par des puces. » Sylvain Tesson",
+   "image": {
+    "description": "Téléphone posé face contre table / hublot d'avion, ambiance sombre",
+    "recherche": "phone face down on table|airplane window night|turned off phone"
+   }
+  },
+  {
+   "uid": "s8",
+   "type": "texte",
+   "texte": "**Préparez-vous :** l'anti-système de demain sera anti-numérique. De nouvelles idéologies et de nouveaux groupes vont naître en opposition à l'IA.\n\n**Alors vendez de la déconnexion si vous pouvez, elle vous rendra riche !**",
+   "image": {
+    "description": "Retraite digitale detox : téléphones déposés dans un panier, nature",
+    "recherche": "digital detox|phones in a basket|camping campfire friends"
+   }
+  },
+  {
+   "uid": "s9",
+   "type": "cta",
+   "titre": "Bénéficiez gratuitement de nos ==rapports stratégiques==",
+   "texte": "Les meilleures **tendances et opportunités** en business & IA, décryptées en 5 min.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.",
+   "une": [
+    "1/ Ode à l'anti-numérique",
+    "2/ La fin des smartphones"
+   ]
+  }
+ ],
+ "legende": "💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques.\n\n#SylvainTesson #smartphone #déconnexion #IA #business #tech",
+ "legende_facebook": "📈 Pour garder un coup d’avance en business et IA : https://orderchaos.eu/?utm_source=facebook",
+ "legende_linkedin": "💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques."
+}

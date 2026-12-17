@@ -268,7 +268,7 @@ const LSR = 'oc-regles';
 function photo(s, cls){
   const img = s.image; if (!img) return '';
   const ann = img.annotation ? `<div class="annot">${esc(img.annotation)} ↓</div>` : '';
-  const cred = img.credit ? `<div class="credit">${esc(img.credit)}</div>` : '';
+  const cred = ''; // plus de crédit écrit sur l'image (demande du 17/12)
   const cand = okCand(img.cand) && cur ? `cand/${cur}/${img.cand}` : '';
   const url = expUrls[s.uid] || tmpUrls[s.uid] || (okId(img.asset) ? '/_blob/' + img.asset : '') || cand;
   if (url){
@@ -628,7 +628,7 @@ async function demanderClaude(){
   consigne(q);
   const prompt = portee === 'slide'
     ? `${R}\n\nCARROUSEL ACTUEL (pour le contexte) :\n${JSON.stringify(contexte)}\n\nSLIDE À MODIFIER (n° ${sel+1}) :\n${JSON.stringify(pourClaude(s0))}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec l'objet JSON de cette slide modifiée (même uid ; tu peux changer son type si la consigne le demande).`
-    : `${R}\n\nCARROUSEL ACTUEL :\n${JSON.stringify({ ...contexte, legende: data.legende || '' })}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec un objet JSON {"titre": "...", "legende": "légende Instagram (accroche, 2-3 phrases, puis la ligne exacte « 💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques. », puis 3-5 hashtags)", "slides": [...]}. Garde la couverture en premier et la slide cta en dernier.`;
+    : `${R}\n\nCARROUSEL ACTUEL :\n${JSON.stringify({ ...contexte, legende: data.legende || '' })}\n\nCONSIGNE : ${q}\n\nRéponds uniquement avec un objet JSON {"titre": "...", "legende": "légende Instagram : uniquement la ligne exacte « 💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques. » puis 3-5 hashtags, sans autre texte", "slides": [...]}. Garde la couverture en premier et la slide cta en dernier.`;
   iaCtl = new AbortController(); go.disabled = true; stop.hidden = false; out.textContent = 'Claude réfléchit…';
   try {
     const r = await sample.json(prompt, { signal: iaCtl.signal, modelTier: 'default', cache: false, onText: ({ text }) => { out.textContent = text && text !== 'Thinking...' ? `Claude écrit… (${text.length} caractères)` : 'Claude réfléchit…'; } });
@@ -828,25 +828,25 @@ function alertePlan(){
   $('#pm-alerte').textContent = m.join(' ');
   return m;
 }
-const CTA_IG = '💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques.\n📈 Ou directement sur orderchaos.eu';
+const CTA_IG = '💬 Commentez « CHAOS » pour obtenir nos rapports stratégiques.';
 const CTA_FB = '📈 Pour garder un coup d’avance en business et IA : https://orderchaos.eu/?utm_source=facebook';
 const sansHashtags = t => String(t || '').split('\n').filter(l => !/^\s*(#\S+\s*)+$/.test(l)).join('\n');
 const sansChaos = t => String(t || '').split('\n').filter(l => !/commente\w*\s*[«"“]?\s*chaos/i.test(l)).join('\n');
-// Instagram : la légende finit toujours par « Commentez CHAOS… » (avant les hashtags)
+// Instagram : « Commentez CHAOS… » puis les hashtags, sans autre texte
 function legendeInsta(t){
   t = sansChaos(t).split('\n').filter(l => !/directement sur orderchaos/i.test(l)).join('\n').replace(/\n{3,}/g, '\n\n').trim();
   const L = t.split('\n'); let i = L.length; while (i > 0 && /^\s*(#\S+\s*)*$/.test(L[i-1])) i--;
   const corps = L.slice(0, i).join('\n').trim(), tags = L.slice(i).join('\n').trim();
-  return [corps, CTA_IG, tags].filter(Boolean).join('\n\n');
+  return [CTA_IG, tags].filter(Boolean).join('\n\n'); // format choisi le 17/12 : CHAOS + hashtags seulement
 }
 // Facebook : comme les anciens posts Buffer, texte puis le lien du site
-const legendeFacebook = t => [sansChaos(sansHashtags(t)).replace(/\n{3,}/g, '\n\n').trim(), CTA_FB].filter(Boolean).join('\n\n');
+const legendeFacebook = () => CTA_FB; // FB : seulement le lien du site (format choisi le 17/12)
 function ouvrirPlan(){
   if (!data || !data.slides.length){ toast('Ouvre d’abord un carrousel.'); return; }
   if (mode !== 'db'){ toast('La planification marche seulement dans le studio en ligne.'); return; }
   $('#pm-leg-meta').value = legendeInsta(data.legende);
   $('#pm-leg-fb').value = data.legende_facebook || legendeFacebook(data.legende);
-  $('#pm-leg-li').value = data.legende_linkedin || data.legende || '';
+  $('#pm-leg-li').value = data.legende_linkedin || CTA_IG;
   $('#pm-titre-li').value = (data.titre || '').slice(0, 100);
   $('#pmt').textContent = `Planifier « ${data.titre || 'carrousel'} »`;
   alertePlan();
