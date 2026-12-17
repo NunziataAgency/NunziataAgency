@@ -92,7 +92,7 @@ def assembler(f_planning, f_morceaux, dossier):
     tous = [r for r in plan.get('reseaux') or [] if r in ('linkedin_perso', 'instagram', 'facebook')]
     reseaux = [r for r in reseaux_dus(plan) if r in tous]
     leg = plan.get('legendes') or {}
-    post = {'reseaux': reseaux, 'tous': tous, 'legendes': {k: str(leg.get(k, '')) for k in ('meta', 'linkedin', 'titre_linkedin')}}
+    post = {'reseaux': reseaux, 'tous': tous, 'legendes': {k: str(leg.get(k, '')) for k in ('meta', 'facebook', 'linkedin', 'titre_linkedin')}}
     # reprendre les réseaux déjà publiés lors d'un passage précédent : jamais deux fois le même post
     deja = {r: v for r, v in (plan.get('resultats') or {}).items() if isinstance(v, dict) and v.get('ok')}
     if deja and not (d / 'resultats.json').exists():
