@@ -167,9 +167,11 @@ input[type=range]{width:100%;accent-color:#d4a900}
 .sl.cta .bloc{position:absolute;left:520px;right:70px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:left}
 .sl.cta h2{font-size:56px;line-height:1.12;font-weight:850;letter-spacing:-.02em;text-wrap:balance}
 .sl.cta h2 em.j{color:#111;background:linear-gradient(transparent 60%,#FED730 60%,#FED730 94%,transparent 94%)}
-.sl.cta .txt p{font-size:32px;line-height:1.45;color:#555;margin:28px 0 0}
-.sl.cta .txt p:nth-child(2){color:#111}
-.sl.cta .txt p:nth-child(3){font-size:28px;color:#777;margin-top:20px}
+.sl.cta .txt p{font-size:34px;line-height:1.45;color:#555;margin:28px 0 0}
+.sl.cta .txt p:last-child{color:#111}
+.sl.cta .txt em.j{color:#111;background:linear-gradient(transparent 58%,#FED730 58%,#FED730 92%,transparent 92%)}
+.sl.cta .txt p.puce{color:#111;margin-top:14px;padding-left:38px}
+.sl.cta .txt p.puce::before{content:'→';left:0;font-weight:700}
 .sl.cta .txt b{color:#111}
 .sl.cta .tel{left:270px;bottom:auto;top:310px;transform:translateX(-50%) rotate(-4deg) scale(1.05);box-shadow:0 24px 60px rgba(0,0,0,.18)}
 .sl .tel{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;width:370px;height:740px;border-radius:52px;background:#111;padding:13px;box-shadow:0 28px 60px rgba(0,0,0,.22)}
@@ -667,7 +669,7 @@ function vierge(){
   return { titre: 'Nouveau carrousel', fond_defaut: 'blanc', slides: [
     { type: 'couverture', titre: 'Titre de la couverture', sous_titre: 'On vous explique →', image: { description: 'Photo de couverture' } },
     { type: 'texte', texte: '**Accroche :** première phrase de la newsletter.', image: { description: 'Photo' } },
-    { type: 'cta', titre: 'Bénéficiez gratuitement de nos ==rapports stratégiques==', texte: 'Tendances et opportunités en business & IA, décryptées chaque mardi et vendredi.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.\n\n📈 Ou directement sur **orderchaos.eu**', une: ["1/ Qui gagne vraiment la guerre de l'IA ?", "2/ Le business le plus scandaleux d'Internet"] } ] };
+    { type: 'cta', titre: 'Bénéficiez gratuitement de nos ==rapports stratégiques==', texte: 'Les meilleures **tendances et opportunités** en business & IA, décryptées en 5 min.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.', une: ["1/ Qui gagne vraiment la guerre de l'IA ?", "2/ Le business le plus scandaleux d'Internet"] } ] };
 }
 async function creer(d){
   const id = 'c' + Date.now().toString(36);
@@ -967,6 +969,6 @@ function demarrerLocal(){
 })();
 }
 </script>
-<script type="application/json" id="exemple">{"titre":"Exemple · Dans quel camp de l'IA êtes-vous ?","fond_defaut":"blanc","slides":[{"type":"couverture","titre":"Dans quel camp de l'IA êtes-vous ?","sous_titre":"Faites le test →","image":{"description":"Main humaine face à une main de robot","recherche":"robot hand human hand"}},{"type":"texte","texte":"**Aujourd'hui, on va s'embrouiller :** pour certains, l'IA, c'est « accélère ou crève ». Pour d'autres, c'est la fin de l'humanité.","image":{"description":"Repas de Noël en famille","recherche":"christmas family dinner"}},{"type":"cta","titre":"Bénéficiez gratuitement de nos ==rapports stratégiques==","texte":"Tendances et opportunités en business & IA, décryptées chaque mardi et vendredi.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.\n\n📈 Ou directement sur **orderchaos.eu**","une":["1/ Qui gagne vraiment la guerre de l'IA ?","2/ Le business le plus scandaleux d'Internet"]}]}</script>
+<script type="application/json" id="exemple">{"titre":"Exemple · Dans quel camp de l'IA êtes-vous ?","fond_defaut":"blanc","slides":[{"type":"couverture","titre":"Dans quel camp de l'IA êtes-vous ?","sous_titre":"Faites le test →","image":{"description":"Main humaine face à une main de robot","recherche":"robot hand human hand"}},{"type":"texte","texte":"**Aujourd'hui, on va s'embrouiller :** pour certains, l'IA, c'est « accélère ou crève ». Pour d'autres, c'est la fin de l'humanité.","image":{"description":"Repas de Noël en famille","recherche":"christmas family dinner"}},{"type":"cta","titre":"Bénéficiez gratuitement de nos ==rapports stratégiques==","texte":"Les meilleures **tendances et opportunités** en business & IA, décryptées en 5 min.\n\n💬 Commentez « **CHAOS** » et on vous envoie le lien.","une":["1/ Qui gagne vraiment la guerre de l'IA ?","2/ Le business le plus scandaleux d'Internet"]}]}</script>
 </body>
 </html>
